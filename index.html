@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أكاديمية ريان التعليمية</title>
+<title>Rio &amp; Lily: أكاديمية تعليمية</title>
 <meta name="claude:search" content="تطبيق تعليمي تفاعلي للصف الخامس الابتدائي في مصر يغطي 9 مواد للترمين: الدراسات الاجتماعية والعلوم والرياضيات وICT والإنجليزي والفرنسي والعربي. يرافق الطالب بطل كرتوني يتغير تعبيره بين الترحيب والتفكير والاحتفال، مع دروس قصصية ورسوم متحركة وأسئلة توقف ومحاكي امتحانات وشهادة تقدير. يشبه منصات التعلم باللعب للأطفال.">
 <meta name="theme-color" content="#065f46">
-<meta name="description" content="أكاديمية ريان التعليمية: منصة تفاعلية للصف الخامس الابتدائي، 9 مواد للترمين.">
+<meta name="description" content="أكاديمية Rio &amp; Lily التعليمية: منصة تفاعلية لريان (الصف الخامس) وليليان (الصف الثاني)، المواد كاملة للترمين.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="أكاديمية ريان">
+<meta name="apple-mobile-web-app-title" content="Rio &amp; Lily">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ h1,h2,h3,h4,h5{margin:.2em 0 .4em;line-height:1.25}
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:var(--deep);color:#fff;box-shadow:0 2px 10px #0003}
 .top .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;text-decoration:none;margin-inline-end:auto}
 .top .brand img{width:34px;height:34px;border-radius:10px}
-@media(max-width:400px){.top{gap:6px;padding-inline:10px}.top .brand span{display:none}.pill{padding:4px 8px}}
+@media(max-width:400px){.top{gap:6px;padding-inline:10px}.pill{padding:4px 8px}}@media(max-width:560px){.top .brand span{display:none}}.top .brand span{white-space:nowrap}
 .pill{display:inline-flex;align-items:center;gap:4px;background:#ffffff1f;border-radius:99px;padding:4px 10px;font-weight:700}
 .pill svg{width:18px;height:18px;color:var(--gold)}
 .iconbtn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;border:0;background:#ffffff1f;color:inherit;cursor:pointer;text-decoration:none;flex:none}
@@ -53,17 +53,18 @@ main{max-width:1100px;margin:0 auto;padding:14px 14px 30px}
 .aav{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#3d2a00;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}.btn.sm{min-height:38px;padding:4px 12px;font-size:14px}.sst.err{color:#ffd0d0}.acctbox.light .acct{background:var(--soft)}.acctbox.light .sst.err{color:var(--red)}
 .cardtop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 </style>
-<header class="top"><a class="brand" href="#home"><img src="assets/icon-192.png" alt=""><span>أكاديمية ريان</span></a>
+<header class="top"><a class="brand" href="#profiles"><img src="assets/logo-round.png" alt=""><span dir="ltr">Rio &amp; Lily</span></a>
+<button class="pswitch" id="tProf" aria-label="تبديل الطالب"></button>
 <span class="pill" title="النقاط"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><b id="tXP">0</b></span>
 <span class="pill" title="النجوم"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></svg><b id="tStars">0</b></span>
 <button class="iconbtn" id="tVoice" aria-label="الشرح الصوتي"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 6a4 4 0 0 1 0 6M19.5 3.5a8 8 0 0 1 0 11"/></svg></button>
 <button class="iconbtn" id="tMute" aria-label="المؤثرات الصوتية"></button></header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:14px;align-items:end;background:linear-gradient(160deg,#059669,#065f46);color:#fff;border-radius:24px;padding:16px 16px 0;margin-bottom:14px;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:14px;align-items:end;background:var(--herobg);color:#fff;border-radius:24px;position:relative;padding:16px 16px 0;margin-bottom:14px;overflow:hidden}
 .heroimg{width:100%;max-height:250px;object-fit:contain;object-position:bottom;display:block}
 .herotxt{padding-bottom:16px}.hero h1{font-size:clamp(28px,6vw,44px);margin:0;line-height:1.1}
-.hello{display:inline-block;background:#fff;color:#065f46;border-radius:18px;padding:6px 12px;font-weight:700;margin:0 0 8px;position:relative}
+.hello{display:inline-block;background:#fff;color:var(--deep);border-radius:18px;padding:6px 12px;font-weight:700;margin:0 0 8px;position:relative}
 .lvl{margin:.2em 0;font-weight:600;opacity:.95}.hero .muted{color:#d6f5e8}
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.stats span,.stats a{display:inline-flex;align-items:center;gap:4px;background:#ffffff26;border-radius:99px;padding:4px 10px;text-decoration:none}.stats svg{width:18px;height:18px;color:var(--gold)}
 .progress{height:14px;border-radius:99px;background:light-dark(#e9e2d0,#24364f);overflow:hidden}.hero .progress{background:#ffffff33}
@@ -121,7 +122,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 14px 30px}
 .card{background:var(--card);border-radius:22px;padding:16px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
 .card h3{font-size:clamp(19px,4.6vw,25px)}
 .tag{display:inline-block;background:var(--blue2);color:var(--nile);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800;margin-bottom:6px}
-.tag.gold{background:#fff1c2;color:#8a6410}.tag.gray{background:#e6e8eb;color:#59606b}.tag.blue{background:#d6f5e8;color:#065f46}.tag.n{background:#dbe9ff;color:#0d47a1}.tag.h{background:#ffe0e0;color:#a12a2a}
+.tag.gold{background:#fff1c2;color:#8a6410}.tag.gray{background:#e6e8eb;color:#59606b}.tag.blue{background:var(--blue2);color:var(--deep)}.tag.n{background:#dbe9ff;color:#0d47a1}.tag.h{background:#ffe0e0;color:#a12a2a}
 .storytxt{font-size:clamp(18px,4.4vw,22px);font-weight:600;line-height:1.8;margin:.3em 0}
 .facts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .facts li{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:17px;animation:slide .4s both;border-inline-start:5px solid var(--gold)}
@@ -140,6 +141,56 @@ main{max-width:1100px;margin:0 auto;padding:14px 14px 30px}
 .yt svg{width:44px;height:44px;flex:none;stroke:#fff;fill:none;stroke-width:1.6}.yt small{display:block;font-weight:600;font-size:13px;opacity:.9}
 .fin-done{text-align:center;margin-top:12px}.bigstar svg{width:80px;height:80px;color:var(--gold);animation:pop .6s}
 .shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+:root{--herobg:linear-gradient(160deg,#059669,#065f46);--topbg:linear-gradient(90deg,#065f46,#047857)}
+:root[data-p=rio] .hero{box-shadow:inset 0 0 0 3px #f5b30166}
+:root[data-p=lily]{--nile:#db2777;--deep:#7c3aed;--gold:#fbbf24;--bg:light-dark(#fff4fa,#1c1028);--line:light-dark(#f6cfe3,#4a2a5c);--soft:light-dark(#fde7f3,#33183f);--blue2:light-dark(#fce7f3,#3b1a45);--herobg:linear-gradient(150deg,#ec4899,#db2777 45%,#8b5cf6);--topbg:linear-gradient(90deg,#db2777,#8b5cf6)}
+:root[data-p=both]{--topbg:linear-gradient(90deg,#065f46,#0f766e 40%,#be185d 70%,#7c3aed);--bg:light-dark(#fff8f0,#141a2a)}
+:root[data-p=lily] .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#fff 1.4px,transparent 2px) 12% 20%/90px 70px,radial-gradient(circle,#fde68a 1.6px,transparent 2.4px) 60% 35%/120px 90px;opacity:.75;animation:twinkle 2.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.35}to{opacity:.9}}
+.top{background:var(--topbg)!important}
+.nick{font-size:.55em;background:#ffffff2e;border-radius:99px;padding:2px 12px;vertical-align:middle;font-weight:800}
+.pswitch{display:inline-flex;align-items:center;gap:6px;border:2px solid #ffffff66;background:#ffffff1f;color:#fff;border-radius:99px;padding:2px 10px 2px 3px;min-height:44px;font-weight:800;cursor:pointer}
+.pswitch img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;background:#fff}
+.picker{text-align:center;padding:8px 0 20px}.plogo{width:min(220px,52vw);height:auto;filter:drop-shadow(0 8px 18px #0003)}
+.picker h1{font-size:clamp(24px,5vw,38px);margin:8px 0 0}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px;text-align:start}
+.pcard{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:end;gap:12px;border:0;border-radius:26px;padding:14px 16px 0;cursor:pointer;color:#fff;position:relative;overflow:hidden;min-height:210px;box-shadow:0 10px 26px #0002;transition:transform .15s}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-3px)}
+.pcard.rio{background:linear-gradient(150deg,#10b981,#059669 45%,#065f46);outline:4px solid #f5b30199;outline-offset:-4px}
+.pcard.lily{background:linear-gradient(150deg,#f472b6,#db2777 45%,#8b5cf6);outline:4px solid #fbbf2499;outline-offset:-4px}
+.pcard img{width:120px;height:190px;object-fit:contain;object-position:bottom}
+.pinfo{display:flex;flex-direction:column;gap:2px;padding-bottom:14px}.pinfo b{font-size:32px;line-height:1;color:#fde68a}.pinfo strong{font-size:22px}.pinfo small{opacity:.95;font-size:14px}
+.pst{display:inline-flex;align-items:center;gap:4px;margin-top:6px;background:#ffffff2b;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;width:max-content;max-width:100%}.pst svg{width:16px;height:16px;color:#fde68a}
+.pcard .go{position:absolute;top:12px;inset-inline-end:14px;background:#fff;color:#1b2638;border-radius:99px;padding:4px 14px;font-weight:800;font-size:14px}
+.confetti i.ht{color:#ec4899}
+.mtarget{font-size:19px;margin:6px 0}.price{color:var(--nile);font-size:1.15em}
+.mtray{min-height:58px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:2px dashed var(--line);border-radius:14px;padding:8px;margin:8px 0}
+.mnotes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.money{border:0;border-radius:10px;padding:10px 14px;min-height:46px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#bbf7d0,#86efac);color:#14532d;box-shadow:0 2px 0 #0002}
+.money:nth-child(3n){background:linear-gradient(135deg,#fde68a,#fbbf24);color:#713f12}.money:nth-child(3n+1){background:linear-gradient(135deg,#bfdbfe,#93c5fd);color:#1e3a8a}
+.money.coin{border-radius:50%;width:56px;height:56px;padding:0;background:radial-gradient(circle at 35% 35%,#fef3c7,#d4a017);color:#5b3c00}
+.money.sm{min-height:0;padding:4px 8px;font-size:14px}.money.coin.sm{width:34px;height:34px;display:inline-grid;place-items:center}
+.htarget{font-size:20px}.hcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hcol{background:var(--soft);border-radius:14px;padding:8px;text-align:center}.hcol .row{justify-content:center}
+.hblocks{min-height:96px;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:flex-end;padding:4px}
+.hblocks i{display:block;background:var(--nile);border-radius:2px}.hblocks .b0{width:26px;height:26px;background:repeating-linear-gradient(0deg,var(--nile) 0 2px,#fff5 2px 3px)}.hblocks .b1{width:6px;height:26px}.hblocks .b2{width:6px;height:6px;background:var(--gold)}
+.agrid{display:grid;gap:4px;justify-content:center;margin:12px 0;min-height:40px}.agrid i{font-style:normal;color:var(--gold);font-size:24px;line-height:28px;text-align:center;animation:pop .3s}
+.fshapes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.fsh{width:min(30%,150px);background:var(--card);border-radius:14px}
+.fsh [data-part]{fill:#fff;stroke:#7c3aed;stroke-width:2;cursor:pointer}.fsh [data-part].on{fill:#f472b6}.fsh [data-part].bad{fill:#fecaca}
+.tally{border-collapse:collapse;margin:6px auto}.tally th,.tally td{border:1px solid var(--line);padding:4px 10px;text-align:center}.tally td{font-family:monospace;font-size:20px;letter-spacing:1px;color:var(--deep)}
+.bg{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin:10px 0;flex-wrap:wrap}
+.bgc{display:flex;flex-direction:column;align-items:center;gap:4px;width:70px}.bgbar{height:150px;width:40px;background:var(--soft);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}.bgbar i{display:block;width:100%;background:var(--herobg);transition:height .2s}
+.ptools,.pcols{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.btn.on{outline:3px solid var(--gold)}
+.pc{width:36px;height:36px;border-radius:50%;border:2px solid #0003;cursor:pointer}.pc.on{outline:3px solid var(--nile);outline-offset:2px}
+.pcan{width:100%;max-width:600px;aspect-ratio:3/2;border:2px solid var(--line);border-radius:12px;background:#fff;touch-action:none;display:block}
+.cgwrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.cgr{display:grid;grid-template-columns:repeat(4,58px);grid-template-rows:repeat(4,58px);gap:3px;background:#a7f3d0;padding:4px;border-radius:12px}
+.cc{background:#ecfdf5;border-radius:8px;display:grid;place-items:center}.cc svg{width:46px;height:46px}
+.cprog{min-height:44px;display:flex;flex-wrap:wrap;gap:4px;border:2px dashed var(--line);border-radius:12px;padding:5px;margin-bottom:8px;min-width:200px}
+.cblocks{display:flex;gap:6px;flex-wrap:wrap}.cblk{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:62px;min-height:56px;border:0;border-radius:12px;background:#fbbf24;color:#3b2500;font-size:22px;cursor:pointer;box-shadow:0 3px 0 #b45309}.cblk small{font-size:12px;font-weight:700}.cblk.sm{width:34px;min-height:34px;font-size:16px;box-shadow:none}
+.tmodel{font-size:22px;font-weight:700;background:var(--soft);border-radius:12px;padding:8px 12px}.tin{width:100%;font-size:18px;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card)}
+.sldwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.sld{aspect-ratio:4/3;background:#fff;color:#1b2638;border:3px solid var(--nile);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px}.sld h4{margin:0;font-size:22px}.spic svg{width:90px;height:90px}.ssnd{font-weight:700;color:var(--deep)}
+.sld.play{animation:pop .6s}.sp svg{width:30px;height:30px}.sctl{display:flex;flex-direction:column;gap:8px}.sin{font-size:16px;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--card)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall var(--d) ease-in forwards;color:#f5b301;font-size:22px;font-style:normal;line-height:1}
 @keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
@@ -346,6 +397,7 @@ blockquote{margin:8px 0;padding:8px 12px;background:var(--soft);border-radius:12
 <nav class="nav">
 <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
 <a href="#badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M8 3l4 6 4-6"/></svg>الأوسمة</a>
+<a href="#profiles"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="16.5" cy="9" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 14.5c.8-.3 1.6-.5 2.5-.5 3 0 5.5 2.3 5.5 5.5"/></svg>الأبطال</a>
 </nav>
 <div id="printArea"></div>
 <script src="firebase-config.js"></script>
@@ -1468,6 +1520,662 @@ const CUR = {
 
 </script>
 <script>
+/* ===== مسار ليليان وليد: الصف الثاني الابتدائي لغات 2026 / 2027 =====
+   المحتوى مقصور على عناوين الوحدات والمفاهيم المقررة، بدون إثراء من خارج الكتاب. */
+const SUBJECTS_L = [
+  { id: 'lmath', n: 'Mathematics', sub: 'الرياضيات', lang: 'en', av: 'lv-math', c: '#db2777' },
+  { id: 'lcon', n: 'Connect 2', sub: 'English', lang: 'en', av: 'lv-english', c: '#ec4899' },
+  { id: 'lconp', n: 'Connect Plus 2', sub: 'English High Level 1', lang: 'en', av: 'lv-english', c: '#a855f7' },
+  { id: 'lodx', n: 'Oxford Discover 1', sub: 'English High Level 2', lang: 'en', av: 'lv-english', c: '#8b5cf6' },
+  { id: 'lfr', n: 'Français', sub: 'Alex et Zoé 1', lang: 'fr', av: 'lv-french', c: '#6366f1' },
+  { id: 'lar', n: 'اللغة العربية', sub: 'القواعد والإملاء والتعبير', lang: 'ar', av: 'lv-arabic', c: '#be185d' },
+  { id: 'ldis', n: 'Discover', sub: 'اكتشف', lang: 'en', av: 'lv-science', c: '#c026d3' },
+  { id: 'lict', n: 'ICT', sub: 'تكنولوجيا المعلومات والاتصالات', lang: 'en', av: 'lv-ict', c: '#7c3aed' }
+];
+const BADGES_L = [
+  { id: 'lfirst', n: 'أول نجمة', d: 'أنهِ أول درس في أي مادة' },
+  { id: 'lmath', n: 'نجمة الحساب', d: 'أكمل كل دروس الرياضيات في ترم' },
+  { id: 'leng', n: 'صديقة الإنجليزي', d: 'أكمل كل دروس كتاب إنجليزي في ترم' },
+  { id: 'lfr', n: 'Petite Française', d: 'أكمل كل دروس الفرنسي في ترم' },
+  { id: 'lar', n: 'حارسة لغة الضاد', d: 'أكمل كل دروس العربي في ترم' },
+  { id: 'ldis', n: 'المستكشفة الصغيرة', d: 'أكمل كل دروس Discover في ترم' },
+  { id: 'lict', n: 'المبرمجة الصغيرة', d: 'أكمل كل دروس ICT في ترم' },
+  { id: 'lexam', n: 'نجمة الامتحان', d: 'احصل على 18 من 20 في أي امتحان' },
+  { id: 'lstar', n: 'ملكة الامتحانات', d: '18 من 20 في ثلاثة امتحانات' },
+  { id: 'lall', n: 'بطلة الترم', d: 'أكمل كل مواد ترم كامل' }
+];
+
+Object.assign(CUR, {
+
+/* ================= Mathematics: Term 1 ================= */
+'lmath-1': { v: 'Math Grade 2 Term 1 المنهج الجديد لغات', L: [
+  { t: 'Bar Graphs and Picture Graphs', s: "Lily's class voted for their favorite fruit. How can we see the answer fast? Let's draw a graph!",
+    p: [['Picture graphs', ['A picture graph uses pictures to show data.', 'The key tells what each picture stands for.', 'Count the pictures in each row to read the graph.']],
+        ['Bar graphs and tally charts', ['A bar graph uses bars to show data.', 'The tallest bar shows the most. The shortest bar shows the least.', 'A tally chart helps us count. Four lines with one line across means 5.']]],
+    w: [{ type: 'bargraph', prompt: 'Favorite fruit in our class. Build the bar graph.', data: [['Apple', 4], ['Banana', 2], ['Orange', 5], ['Mango', 3]], ask: 'Orange has the most votes. Banana has the least.' }],
+    q: [['In a bar graph, the tallest bar shows...', 'the most', 'the least', 'zero', 'the key', 'Tall means big.'],
+        ['Key: each picture = 2 children. A row has 3 pictures. How many children?', '6', '3', '5', '2', 'Count by 2s: 2, 4, 6.'],
+        ['How many does this tally show: four lines with one line across?', '5', '4', '6', '1', 'The line across is the fifth one.']] },
+  { t: 'Mental Math: Doubles and Making 10', s: 'Lily has 8 pink beads and 5 purple beads. Can she add them in her head? Yes, with a trick!',
+    p: [['Doubles', ['A double adds a number to itself: 4 + 4 = 8.', 'Near doubles: 4 + 5 = 4 + 4 + 1 = 9.']],
+        ['Making 10', ['Number pairs that make 10: 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5.', 'Make 10 first: 8 + 5 = 8 + 2 + 3 = 10 + 3 = 13.']]],
+    w: [{ type: 'match', prompt: 'Match the numbers that make 10', pairs: [['1', '9'], ['2', '8'], ['3', '7'], ['4', '6']] }, { type: 'gap', items: [['Double 6 = ___', '12', '8'], ['7 + 3 = ___', '10', '11'], ['9 + 4 = 10 + ___', '3', '4'], ['5 + 6 = 5 + 5 + ___', '1', '2']] }],
+    q: [['Double 7 = ?', '14', '7', '12', '15', '7 + 7.'],
+        ['Which pair makes 10?', '6 + 4', '6 + 5', '3 + 6', '2 + 9', 'Count on from 6 to 10.'],
+        ['8 + 6 = 8 + 2 + ?', '4', '6', '2', '8', '6 is 2 and 4.']] },
+  { t: 'Place Value up to 999', s: 'Lily counts her stickers: 3 big boxes of 100, 4 strips of 10 and 7 single stickers. How many stickers?',
+    p: [['Hundreds, tens and ones', ['3-digit numbers have hundreds, tens and ones.', 'In 347: 3 hundreds, 4 tens, 7 ones.', 'Expanded form: 347 = 300 + 40 + 7.']],
+        ['Comparing numbers', ['Compare the hundreds first, then the tens, then the ones.', 'Use the symbols: > greater than, < less than, = equal to.', '532 > 523 because 3 tens is more than 2 tens.']]],
+    w: [{ type: 'hto' }],
+    q: [['In 472, the digit 7 is worth...', '70', '7', '700', '72', '7 is in the tens place.'],
+        ['605 = 600 + ___', '5', '50', '60', '0', 'There are 0 tens.'],
+        ['Which is true?', '418 > 381', '418 < 381', '418 = 381', '381 > 418', 'Compare the hundreds: 4 and 3.']] },
+  { t: 'Addition and Subtraction with Regrouping', s: 'Lily read 36 pages on Monday and 47 pages on Tuesday. The ones are too many! What should she do?',
+    p: [['Adding with regrouping', ['Add the ones first.', 'If the ones are 10 or more, regroup 10 ones as 1 ten.', '36 + 47: 6 + 7 = 13. Write 3 and carry 1 ten. 3 + 4 + 1 = 8. The answer is 83.']],
+        ['Subtracting with regrouping', ['Subtract the ones first.', 'If there are not enough ones, regroup 1 ten as 10 ones.', '52 − 17: 2 − 7 cannot. 12 − 7 = 5, then 4 − 1 = 3. The answer is 35.']]],
+    w: [{ type: 'gap', items: [['36 + 47 = ___', '83', '73'], ['52 − 17 = ___', '35', '45'], ['145 + 238 = ___', '383', '373'], ['300 − 120 = ___', '180', '280']] }],
+    q: [['28 + 15 = ?', '43', '33', '313', '42', '8 + 5 = 13. Carry 1 ten.'],
+        ['63 − 28 = ?', '35', '45', '25', '41', 'Regroup: 13 − 8 = 5.'],
+        ['When the ones are 10 or more, we...', 'regroup 10 ones as 1 ten', 'stop adding', 'subtract', 'write 10 in the ones', 'Ten ones make one ten.']] },
+  { t: '2D and 3D Shapes and Length', s: 'A box, a ball and a party hat are on the table. Are they flat or solid? And how long is the table?',
+    p: [['2D and 3D shapes', ['2D shapes are flat: circle, triangle, square, rectangle.', 'A triangle has 3 sides. A square and a rectangle have 4 sides. A circle has no straight sides.', '3D shapes are solid: cube, sphere, cylinder, cone.']],
+        ['Length: cm and m', ['We measure short things in centimeters (cm), like a pencil.', 'We measure long things in meters (m), like a room.', '1 m = 100 cm. Start measuring at 0 on the ruler.']]],
+    w: [{ type: 'sort', prompt: 'Is it a 2D shape or a 3D shape?', zones: ['2D (flat)', '3D (solid)'], items: [['Circle', 0], ['Triangle', 0], ['Rectangle', 0], ['Cube', 1], ['Sphere', 1], ['Cylinder', 1], ['Cone', 1]] }, { type: 'sort', prompt: 'Measure it in cm or m?', zones: ['cm', 'm'], items: [['A pencil', 0], ['An eraser', 0], ['A book', 0], ['A classroom', 1], ['A football field', 1], ['A tall tree', 1]] }],
+    q: [['How many sides does a triangle have?', '3', '4', '0', '5', 'Tri means three.'],
+        ['A ball is shaped like a...', 'sphere', 'cube', 'cone', 'cylinder', 'It is round all over.'],
+        ['1 m = ? cm', '100', '10', '1000', '50', 'One meter is one hundred centimeters.']] },
+  { t: 'Mass and Time', s: 'Which is heavier, a watermelon or a pencil? And what time does Lily go to school, AM or PM?',
+    p: [['Mass: g and kg', ['We measure light things in grams (g), like a pencil.', 'We measure heavy things in kilograms (kg), like a watermelon.', '1 kg = 1000 g.']],
+        ['Time: AM and PM', ['The short hand shows the hour. The long hand shows the minutes.', "When the long hand is on 12, it is o'clock. When it is on 6, it is half past.", 'AM is from midnight to noon (morning). PM is from noon to midnight (afternoon and night).']]],
+    w: [{ type: 'sort', prompt: 'Grams or kilograms?', zones: ['g', 'kg'], items: [['A pencil', 0], ['An eraser', 0], ['A spoon', 0], ['A watermelon', 1], ['A bag of rice', 1], ['A child', 1]] }, { type: 'sort', prompt: 'AM or PM?', zones: ['AM', 'PM'], items: [['Waking up', 0], ['Breakfast', 0], ['Going to school', 0], ['Dinner', 1], ['Watching the sunset', 1], ['Going to bed', 1]] }],
+    q: [['1 kg = ? g', '1000', '100', '10', '500', 'Kilo means one thousand.'],
+        ['Breakfast at 7 in the morning is...', '7 AM', '7 PM', '12 PM', '7 kg', 'Morning is AM.'],
+        ["The long hand is on 12 and the short hand is on 3. It is...", "3 o'clock", 'half past 3', "12 o'clock", 'half past 12', 'The short hand shows the hour.']] }],
+  B: { gen: 'l1',
+    tf: [['A circle has 4 sides.', false, 'A circle has no straight sides.'], ['1 m = 100 cm.', true], ['In 563, the digit 6 is worth 6.', false, 'The digit 6 is worth 60.'], ['5 + 5 is a double.', true], ['We measure a watermelon in grams.', false, 'We measure a watermelon in kilograms.'], ['A cube is a 3D shape.', true], ['8 PM is in the morning.', false, '8 PM is at night.']],
+    fl: [['1 kg = ___ g', '1000', '100', '10'], ['400 + 20 + 9 = ___', '429', '492', '4209'], ['7 + ___ = 10', '3', '4', '2'], ['A triangle has ___ sides.', '3', '4', '2'], ['The ___ bar in a bar graph shows the most.', 'tallest', 'shortest', 'thinnest']] } },
+
+/* ================= Mathematics: Term 2 ================= */
+'lmath-2': { v: 'Math Grade 2 Term 2 المنهج الجديد لغات', L: [
+  { t: 'Money: Egyptian Pounds', s: 'Lily wants a story book for 35 pounds. She has notes of 5, 10 and 20. Which notes should she use?',
+    p: [['Our money', ['Egyptian money is the pound (LE).', 'We have notes of 5, 10, 20, 50, 100 and 200 pounds, and a 1-pound coin.']],
+        ['Counting money', ['Start with the biggest note, then add the smaller ones.', '20 + 10 + 5 = 35 LE.', 'Two 50-pound notes make 100 LE.']]],
+    w: [{ type: 'coins' }],
+    q: [['20 LE + 20 LE + 5 LE = ?', '45 LE', '40 LE', '25 LE', '50 LE', 'Add 20 and 20, then 5.'],
+        ['How many 10-pound notes make 50 LE?', '5', '10', '4', '2', 'Count by 10s: 10, 20, 30, 40, 50.'],
+        ['Which note is the biggest?', '200 LE', '100 LE', '50 LE', '20 LE', 'Two hundred is the most.']] },
+  { t: 'Even and Odd Numbers and Arrays', s: 'Lily lines up her 12 dolls in rows. Can every doll have a partner? Let us find out!',
+    p: [['Even and odd', ['Even numbers can be put in pairs with none left over.', 'Even numbers end in 0, 2, 4, 6 or 8.', 'Odd numbers end in 1, 3, 5, 7 or 9.']],
+        ['Arrays', ['An array puts things in equal rows and columns.', '3 rows of 4 = 4 + 4 + 4 = 12.']]],
+    w: [{ type: 'arrays' }, { type: 'sort', prompt: 'Even or odd?', zones: ['Even', 'Odd'], items: [['14', 0], ['30', 0], ['8', 0], ['26', 0], ['9', 1], ['17', 1], ['23', 1], ['5', 1]] }],
+    q: [['Which number is even?', '18', '15', '21', '9', 'Even numbers end in 0, 2, 4, 6, 8.'],
+        ['2 rows of 5 = ?', '10', '7', '25', '12', '5 + 5.'],
+        ['Which number is odd?', '27', '20', '34', '12', 'Look at the ones digit.']] },
+  { t: 'Estimation and Rounding', s: 'Lily has 48 stickers. Is that about 40 or about 50? Rounding helps us say about how many!',
+    p: [['Rounding to the nearest 10', ['Look at the ones digit.', 'If it is 5 or more, round up. If it is less than 5, round down.', '48 rounds to 50. 43 rounds to 40.']],
+        ['Rounding to the nearest 100 and estimating', ['Look at the tens digit.', '370 rounds to 400. 320 rounds to 300.', 'Estimate a sum by rounding first: 48 + 31 is about 50 + 30 = 80.']]],
+    w: [{ type: 'gap', items: [['48 rounded to the nearest 10 is ___', '50', '40'], ['63 rounded to the nearest 10 is ___', '60', '70'], ['370 rounded to the nearest 100 is ___', '400', '300'], ['48 + 31 is about ___', '80', '70']] }],
+    q: [['Round 75 to the nearest 10.', '80', '70', '75', '100', 'The ones digit is 5, so round up.'],
+        ['Round 240 to the nearest 100.', '200', '300', '240', '250', 'The tens digit is 4, less than 5.'],
+        ['To round to the nearest 10, look at the...', 'ones digit', 'tens digit', 'hundreds digit', 'biggest digit', 'The digit just after the tens.']] },
+  { t: '3-Digit Addition, Subtraction and Fact Families', s: 'Lily knows 4 + 5 = 9. Can she find 9 − 4 without counting? Yes, with a fact family!',
+    p: [['Fact families', ['A fact family uses the same three numbers.', '4 + 5 = 9, 5 + 4 = 9, 9 − 4 = 5, 9 − 5 = 4.']],
+        ['3-digit addition and subtraction', ['Add or subtract the ones, then the tens, then the hundreds.', 'Regroup when you need to.', 'Check subtraction with addition: 500 − 230 = 270, and 270 + 230 = 500.']]],
+    w: [{ type: 'match', prompt: 'Match each fact with its partner in the same family', pairs: [['6 + 7 = 13', '13 − 6 = 7'], ['8 + 4 = 12', '12 − 8 = 4'], ['9 + 5 = 14', '14 − 9 = 5'], ['3 + 8 = 11', '11 − 3 = 8']] }, { type: 'gap', items: [['245 + 132 = ___', '377', '387'], ['568 − 245 = ___', '323', '313'], ['400 − 150 = ___', '250', '350']] }],
+    q: [['Which fact is in the family of 3, 6, 9?', '9 − 3 = 6', '9 + 3 = 12', '6 − 3 = 3', '3 + 3 = 6', 'Use only 3, 6 and 9.'],
+        ['325 + 241 = ?', '566', '565', '466', '576', 'Add ones, tens, then hundreds.'],
+        ['To check 700 − 300 = 400, add...', '400 + 300', '700 + 300', '400 + 700', '400 − 300', 'Add the answer to the number you took away.']] },
+  { t: 'Fractions: Halves, Thirds and Quarters', s: 'Lily shares a pizza with her brother Rayan. Is it fair? Only if the parts are equal!',
+    p: [['Equal parts', ['A fraction is a part of a whole.', 'The parts must be equal.']],
+        ['1/2, 1/3 and 1/4', ['1/2 (one half): 1 of 2 equal parts.', '1/3 (one third): 1 of 3 equal parts.', '1/4 (one quarter): 1 of 4 equal parts.', '1/2 of 8 apples = 4 apples.']]],
+    w: [{ type: 'fracshape' }],
+    q: [['A cake is cut into 4 equal parts. One part is...', '1/4', '1/2', '1/3', '4', 'Four equal parts.'],
+        ['1/2 of 10 = ?', '5', '10', '2', '20', 'Share 10 into 2 equal groups.'],
+        ['Which is a fair share?', 'equal parts', 'big and small parts', 'one big part', 'any parts', 'Fractions need equal parts.']] }],
+  B: { gen: 'l2',
+    tf: [['12 is an even number.', true], ['15 is an even number.', false, '15 is an odd number.'], ['The parts of a fraction must be equal.', true], ['56 rounded to the nearest 10 is 50.', false, '56 rounded to the nearest 10 is 60.'], ['Two 50-pound notes make 100 LE.', true], ['1/3 means 1 of 4 equal parts.', false, '1/3 means 1 of 3 equal parts.']],
+    fl: [['2 rows of 4 = 4 + 4 = ___', '8', '6', '24'], ['1/2 of 6 = ___', '3', '2', '12'], ['10 + 10 + 5 = ___ LE', '25', '20', '15'], ['If 7 + 8 = 15, then 15 − 8 = ___', '7', '8', '15'], ['Even numbers end in 0, 2, 4, 6 or ___', '8', '9', '5']] } },
+
+/* ================= Connect 2: Term 1 ================= */
+'lcon-1': { v: 'Connect 2 primary 2 term 1', L: [
+  { t: 'Unit 1: Family and Greetings', s: 'Lily meets her new friend at school. What does she say? Hello! Let us learn to greet and to talk about our family.',
+    p: [['Greetings', ['Hello! Hi! Good morning! Goodbye!', 'How are you? I am fine, thank you.', 'What is your name? My name is Lily.']],
+        ['My family', ['mother, father, brother, sister, grandma, grandpa', 'This is my brother. This is my grandma.']]],
+    w: [{ type: 'match', prompt: 'Match the question with the answer', pairs: [['How are you?', 'I am fine, thank you.'], ['What is your name?', 'My name is Lily.'], ['Good morning!', 'Good morning!'], ['Who is this?', 'This is my sister.']] }],
+    q: [['How are you?', 'I am fine, thank you.', 'My name is Lily.', 'This is my mother.', 'Goodbye!', 'Say how you feel.'],
+        ['Your father\'s mother is your...', 'grandma', 'sister', 'brother', 'grandpa', 'She is old and kind.']] },
+  { t: 'Unit 2: Body Parts and Animals', s: 'A giraffe has a long neck and a rabbit has long ears. What do you have? Let us learn our body parts!',
+    p: [['My body', ['head, eyes, ears, nose, mouth, hands, arms, legs, feet', 'I have two eyes. I have one nose.']],
+        ['Animals', ['It has a long neck. (giraffe)', 'It has a long trunk. (elephant)', 'It has long ears. (rabbit)']]],
+    w: [{ type: 'match', prompt: 'Match the animal with its body part', pairs: [['giraffe', 'a long neck'], ['elephant', 'a long trunk'], ['rabbit', 'long ears'], ['bird', 'two wings']] }],
+    q: [['I see with my...', 'eyes', 'ears', 'nose', 'feet', 'Look!'],
+        ['It has a long trunk. It is an...', 'elephant', 'rabbit', 'giraffe', 'fish', 'A very big animal.']] },
+  { t: 'Unit 3: Clothes and Possessive Pronouns', s: 'There is a pink hat on the floor. Whose hat is it? Is it mine or yours?',
+    p: [['Clothes', ['T-shirt, dress, skirt, trousers, jacket, hat, shoes', 'I am wearing a pink dress.']],
+        ['mine, yours, his, hers', ['Whose hat is this? It is mine.', 'Is this your bag? Yes, it is mine.', 'The red shoes are his. The pink dress is hers.']]],
+    w: [{ type: 'gap', items: [['This is my hat. It is ___.', 'mine', 'his'], ['That is Omar\'s bag. It is ___.', 'his', 'hers'], ['This is Mona\'s dress. It is ___.', 'hers', 'his'], ['Is this your pen? Is it ___?', 'yours', 'mine']] }],
+    q: [['This is Lily\'s skirt. It is...', 'hers', 'his', 'mine', 'yours', 'Lily is a girl.'],
+        ['We wear ___ on our feet.', 'shoes', 'a hat', 'a T-shirt', 'a jacket', 'Feet are at the bottom.']] },
+  { t: 'Unit 4: Sports and Can / Can\'t', s: 'Can a fish run? No, it can\'t! But it can swim. What can you do?',
+    p: [['Sports and actions', ['swim, run, jump, ride a bike, play football, kick, throw, catch']],
+        ['can and can\'t', ['I can swim. I can\'t ride a horse.', 'Can you jump? Yes, I can. / No, I can\'t.']]],
+    w: [{ type: 'build', items: ['I can ride a bike.', 'Can you swim?', 'She can\'t play tennis.'] }],
+    q: [['Can you swim? Yes, I...', 'can', 'can\'t', 'am', 'do', 'A short yes answer.'],
+        ['We play football with our...', 'feet', 'ears', 'eyes', 'nose', 'We kick the ball.']] },
+  { t: 'Unit 5: Daily Routines and Time', s: 'Lily gets up at seven o\'clock. Then what does she do? Let us follow her day.',
+    p: [['My day', ['get up, brush my teeth, have breakfast, go to school, have lunch, go to bed']],
+        ['Telling the time', ['What time is it? It is seven o\'clock.', 'I get up at seven o\'clock. I go to bed at nine o\'clock.']]],
+    w: [{ type: 'order', prompt: 'Put Lily\'s day in order', items: ['I get up.', 'I brush my teeth.', 'I have breakfast.', 'I go to school.', 'I go to bed.'] }],
+    q: [['What time is it? It is eight...', 'o\'clock', 'clock', 'time', 'morning', 'We say o\'clock.'],
+        ['I ___ my teeth.', 'brush', 'have', 'go', 'get', 'We use a toothbrush.']] },
+  { t: 'Unit 6: Healthy Food and Would You Like...?', s: 'Lily is hungry. Mum asks: Would you like some fruit? What should Lily say?',
+    p: [['Healthy food', ['apples, bananas, carrots, milk, fish, rice, water', 'Fruit and vegetables are healthy. Too many sweets are not healthy.']],
+        ['Would you like...?', ['Would you like some milk?', 'Yes, please. / No, thank you.']]],
+    w: [{ type: 'sort', prompt: 'Healthy or not healthy?', zones: ['Healthy', 'Not healthy'], items: [['apple', 0], ['carrots', 0], ['milk', 0], ['fish', 0], ['sweets', 1], ['chips', 1], ['cola', 1]] }],
+    q: [['Would you like a banana? Yes, ...', 'please', 'thank', 'no', 'sorry', 'A polite yes.'],
+        ['Which food is healthy?', 'carrots', 'sweets', 'chips', 'cola', 'A vegetable.']] }],
+  B: {
+    tf: [['We say Good morning in the morning.', true], ['A giraffe has a long trunk.', false, 'A giraffe has a long neck.'], ['This is Lily\'s hat. It is his.', false, 'It is hers.'], ['Fruit is healthy food.', true], ['Can you swim? Yes, I can\'t.', false, 'Yes, I can.'], ['I brush my teeth in the morning.', true]],
+    fl: [['How are you? I am ___, thank you.', 'fine', 'five', 'name'], ['I hear with my ___.', 'ears', 'eyes', 'hands'], ['Would you like some milk? No, ___ you.', 'thank', 'please', 'yes'], ['I go to bed at nine ___.', 'o\'clock', 'clock', 'time'], ['This is my bag. It is ___.', 'mine', 'hers', 'his']],
+    es: [['Write two sentences about your family.', 'This is my mother. This is my brother.'], ['Write what you can do.', 'I can swim. I can run.'], ['Write about your morning.', 'I get up at seven o\'clock. I have breakfast.'], ['Answer: Would you like an apple?', 'Yes, please.']] } },
+
+/* ================= Connect 2: Term 2 ================= */
+'lcon-2': { v: 'Connect 2 primary 2 term 2', L: [
+  { t: 'Unit 7: Nature and There Is / There Are', s: 'Lily is in the garden. She sees one tree and three birds. How do we say it?',
+    p: [['Nature', ['tree, flower, grass, river, bird, butterfly, sun']],
+        ['There is / There are', ['There is one tree. (one thing)', 'There are three birds. (more than one)']]],
+    w: [{ type: 'gap', items: [['There ___ a river.', 'is', 'are'], ['There ___ five flowers.', 'are', 'is'], ['There ___ two butterflies.', 'are', 'is'], ['There ___ a big tree.', 'is', 'are']] }],
+    q: [['There ___ four birds.', 'are', 'is', 'am', 'be', 'Four is more than one.'],
+        ['A ___ has colorful wings.', 'butterfly', 'tree', 'river', 'grass', 'It flies from flower to flower.']] },
+  { t: 'Unit 8: At the Store and How Much...?', s: 'Lily wants a ball. How does she ask about the price?',
+    p: [['At the store', ['ball, book, pen, bag, doll', 'shop assistant, customer']],
+        ['How much...?', ['How much is the ball? It is ten pounds.', 'Here you are. Thank you!']]],
+    w: [{ type: 'build', items: ['How much is the doll?', 'It is five pounds.', 'Here you are.'] }],
+    q: [['How much is the book? It is ___ pounds.', 'twenty', 'blue', 'big', 'good', 'Say a price.'],
+        ['We use ___ to ask about the price.', 'How much', 'Where', 'Who', 'What time', 'Price means money.']] },
+  { t: 'Unit 9: Farm Animals', s: 'Grandpa has a farm! Moo, baa, quack! Which animals live there?',
+    p: [['On the farm', ['cow, sheep, goat, horse, donkey, duck, hen']],
+        ['What they give us', ['The cow gives us milk.', 'The hen gives us eggs.', 'The sheep gives us wool.']]],
+    w: [{ type: 'match', prompt: 'Match the animal with what it gives us', pairs: [['cow', 'milk'], ['hen', 'eggs'], ['sheep', 'wool']] }],
+    q: [['The hen gives us...', 'eggs', 'milk', 'wool', 'honey', 'We eat them for breakfast.'],
+        ['Which animal says quack?', 'duck', 'cow', 'horse', 'sheep', 'It swims in the pond.']] },
+  { t: 'Unit 10: My Home and Furniture', s: 'Lily shows Rayan her new home. Where is the sofa? Where is the bed?',
+    p: [['Rooms', ['bedroom, kitchen, bathroom, living room']],
+        ['Furniture', ['bed, table, chair, sofa, fridge, cooker', 'Where is the fridge? It is in the kitchen.']]],
+    w: [{ type: 'sort', prompt: 'Which room is it in?', zones: ['Kitchen', 'Bedroom', 'Living room'], items: [['fridge', 0], ['cooker', 0], ['bed', 1], ['wardrobe', 1], ['sofa', 2], ['TV', 2]] }],
+    q: [['The bed is in the...', 'bedroom', 'kitchen', 'bathroom', 'garden', 'We sleep there.'],
+        ['Where is the cooker? It is in the...', 'kitchen', 'bedroom', 'living room', 'school', 'We cook food there.']] },
+  { t: 'Unit 11: Toys and Adjectives', s: 'Lily has a big teddy bear and a small doll. Let us describe our toys!',
+    p: [['Toys', ['doll, ball, kite, teddy bear, robot, car']],
+        ['Describing words', ['big / small, long / short, old / new', 'My kite is big. My doll is new.']]],
+    w: [{ type: 'match', prompt: 'Match the opposites', pairs: [['big', 'small'], ['long', 'short'], ['old', 'new']] }],
+    q: [['The opposite of big is...', 'small', 'long', 'new', 'old', 'Think of a tiny ant.'],
+        ['My teddy bear is not old. It is...', 'new', 'small', 'short', 'big', 'The opposite of old.']] },
+  { t: 'Unit 12: Places in Town and Directions', s: 'Lily wants to go to the park. How can she get there? Let us give directions!',
+    p: [['Places in town', ['school, hospital, park, supermarket, library, police station']],
+        ['Directions', ['Go straight on.', 'Turn left. Turn right.', 'The park is next to the school.']]],
+    w: [{ type: 'match', prompt: 'Match the place with what we do there', pairs: [['library', 'read books'], ['hospital', 'see a doctor'], ['park', 'play'], ['supermarket', 'buy food']] }, { type: 'directions' }],
+    q: [['We read books in the...', 'library', 'park', 'hospital', 'kitchen', 'It is quiet there.'],
+        ['Go straight on, then turn ___.', 'left', 'big', 'fast', 'up', 'Left or right.']] }],
+  B: {
+    tf: [['There are a tree.', false, 'There is a tree.'], ['The cow gives us milk.', true], ['The bed is in the kitchen.', false, 'The bed is in the bedroom.'], ['The opposite of long is short.', true], ['We buy food at the hospital.', false, 'We buy food at the supermarket.'], ['How much is the pen? It is five pounds.', true]],
+    fl: [['There ___ three flowers.', 'are', 'is', 'am'], ['How ___ is the ball?', 'much', 'many', 'old'], ['The hen gives us ___.', 'eggs', 'milk', 'wool'], ['My kite is not small. It is ___.', 'big', 'short', 'old'], ['Turn ___ at the school.', 'right', 'big', 'new']],
+    es: [['Write about your garden using There is and There are.', 'There is a tree. There are two birds.'], ['Ask about the price of a doll and answer.', 'How much is the doll? It is ten pounds.'], ['Write two farm animals and what they give us.', 'The cow gives us milk. The hen gives us eggs.'], ['Describe your favorite toy.', 'My teddy bear is big and new.']] } },
+
+/* ================= Connect Plus 2: Term 1 ================= */
+'lconp-1': { v: 'Connect Plus 2 term 1', L: [
+  { t: 'Unit 1: Daily Routines and the Present Simple', s: 'Every day Lily gets up early. Every day her brother gets up early too. Listen to the small s!',
+    p: [['Daily routines', ['get up, wash my face, have breakfast, go to school, do my homework, go to bed']],
+        ['Present simple', ['We use it for things we do every day.', 'I get up at six. She gets up at six. (add s with he, she, it)', 'Rayan goes to school by bus.']]],
+    w: [{ type: 'gap', items: [['She ___ up at six.', 'gets', 'get'], ['I ___ my homework.', 'do', 'does'], ['He ___ to school by bus.', 'goes', 'go'], ['They ___ breakfast at seven.', 'have', 'has']] }],
+    q: [['My sister ___ her face every morning.', 'washes', 'wash', 'washing', 'washed', 'Add es with she.'],
+        ['We use the present simple for...', 'things we do every day', 'things we did yesterday', 'things we will do tomorrow', 'questions only', 'Every day.']] },
+  { t: 'Unit 2: My Body and Plurals', s: 'One tooth, two... tooths? No! Some words change in the plural. Let us find them!',
+    p: [['Body parts', ['head, shoulders, knees, hands, fingers, feet, teeth']],
+        ['Plurals', ['Most words add s: one hand, two hands.', 'Special plurals: one foot, two feet. One tooth, many teeth.']]],
+    w: [{ type: 'match', prompt: 'Match one with many', pairs: [['foot', 'feet'], ['tooth', 'teeth'], ['hand', 'hands'], ['finger', 'fingers']] }],
+    q: [['One foot, two...', 'feet', 'foots', 'feets', 'footes', 'A special plural.'],
+        ['We brush our...', 'teeth', 'tooths', 'feet', 'knees', 'The plural of tooth.']] },
+  { t: 'Unit 3: Jobs and In / On / At', s: 'Lily\'s uncle is a doctor. He works on Sunday at eight o\'clock in the morning. Which little words do we use?',
+    p: [['Jobs', ['doctor, teacher, farmer, pilot, chef, police officer', 'A doctor helps sick people. A farmer grows food.']],
+        ['Time words: in, on, at', ['in the morning, in the afternoon, in the evening', 'on Monday, on Friday', 'at eight o\'clock, at night']]],
+    w: [{ type: 'sort', prompt: 'in, on or at?', zones: ['in', 'on', 'at'], items: [['the morning', 0], ['the evening', 0], ['Monday', 1], ['Friday', 1], ['seven o\'clock', 2], ['night', 2]] }, { type: 'match', prompt: 'Match the job with the work', pairs: [['doctor', 'helps sick people'], ['pilot', 'flies a plane'], ['chef', 'cooks food'], ['farmer', 'grows food']] }],
+    q: [['I go to school ___ Sunday.', 'on', 'in', 'at', 'to', 'Use on with days.'],
+        ['A ___ flies a plane.', 'pilot', 'chef', 'farmer', 'teacher', 'In the sky.'],
+        ['We have dinner ___ the evening.', 'in', 'on', 'at', 'by', 'Use in with parts of the day.']] },
+  { t: 'Unit 4: The Solar System and Comparatives', s: 'The Sun is big, but is it bigger than the Earth? Let us compare things in space!',
+    p: [['The Solar System', ['The Sun is a star. The planets go around the Sun.', 'We live on planet Earth. The Moon goes around the Earth.']],
+        ['Comparatives', ['big → bigger, small → smaller, hot → hotter', 'The Sun is bigger than the Earth.', 'The Sun is hotter than the Moon.']]],
+    w: [{ type: 'gap', items: [['The Sun is ___ than the Earth.', 'bigger', 'big'], ['The Moon is ___ than the Earth.', 'smaller', 'smallest'], ['The Sun is ___ than the Moon.', 'hotter', 'hot']] }],
+    q: [['The Sun is a...', 'star', 'planet', 'moon', 'cloud', 'It gives us light.'],
+        ['The Earth is ___ than the Moon.', 'bigger', 'big', 'biggest', 'more big', 'Add er and than.']] },
+  { t: 'Unit 5: Animals of the Nile and There Is / Are', s: 'Lily takes a boat on the Nile. What can she see in the water and by the river?',
+    p: [['Nile animals', ['crocodile, hippo, fish, frog, duck, bird']],
+        ['There is / There are', ['There is a crocodile in the river.', 'There are many fish in the Nile.']]],
+    w: [{ type: 'gap', items: [['There ___ a hippo in the water.', 'is', 'are'], ['There ___ many fish.', 'are', 'is'], ['There ___ two frogs.', 'are', 'is']] }],
+    q: [['There ___ three ducks on the Nile.', 'are', 'is', 'am', 'be', 'More than one.'],
+        ['Which animal lives in the Nile?', 'fish', 'camel', 'lion', 'giraffe', 'It swims.']] },
+  { t: 'Unit 6: Egyptian Monuments and Was / Were', s: 'Long ago, King Khufu was a great king. The pyramids were his work. Let us talk about the past!',
+    p: [['Monuments of Egypt', ['the Pyramids, the Sphinx, temples in Luxor', 'They are very old and famous.']],
+        ['was and were', ['I, he, she, it → was. We, you, they → were.', 'Khufu was a king. The pyramids were very big.']]],
+    w: [{ type: 'gap', items: [['Khufu ___ a king.', 'was', 'were'], ['The temples ___ big.', 'were', 'was'], ['I ___ at the Pyramids yesterday.', 'was', 'were'], ['We ___ happy.', 'were', 'was']] }],
+    q: [['They ___ at the Sphinx yesterday.', 'were', 'was', 'is', 'are', 'They goes with were.'],
+        ['The Pyramids are in...', 'Egypt', 'France', 'England', 'Japan', 'Our country.']] }],
+  B: {
+    tf: [['She get up at six.', false, 'She gets up at six.'], ['The plural of tooth is teeth.', true], ['I play on the morning.', false, 'I play in the morning.'], ['The Sun is bigger than the Earth.', true], ['Khufu were a king.', false, 'Khufu was a king.'], ['There are many fish in the Nile.', true]],
+    fl: [['One foot, two ___.', 'feet', 'foots', 'feets'], ['I go to bed ___ nine o\'clock.', 'at', 'on', 'in'], ['The Sun is ___ than the Moon.', 'hotter', 'hot', 'hottest'], ['The pyramids ___ very big.', 'were', 'was', 'is'], ['He ___ to school by bus.', 'goes', 'go', 'going']],
+    es: [['Write two sentences about your day.', 'I get up at six o\'clock. I go to school in the morning.'], ['Write about a job.', 'A doctor helps sick people.'], ['Compare the Sun and the Earth.', 'The Sun is bigger than the Earth.'], ['Write about a monument using was or were.', 'The Pyramids were very big.']] } },
+
+/* ================= Connect Plus 2: Term 2 ================= */
+'lconp-2': { v: 'Connect Plus 2 term 2', L: [
+  { t: 'Unit 7: Materials and Recycling', s: 'Lily\'s chair is made of wood and her bottle is made of plastic. What can we do with old bottles?',
+    p: [['Materials', ['wood, metal, plastic, glass, paper', 'The chair is made of wood. The window is made of glass.']],
+        ['Recycling', ['We can recycle paper, plastic, glass and metal.', 'Put them in the recycling bins. Recycling helps our planet.']]],
+    w: [{ type: 'sort', prompt: 'What is it made of?', zones: ['wood', 'plastic', 'glass', 'metal'], items: [['a table', 0], ['a pencil', 0], ['a water bottle', 1], ['a toy car', 1], ['a window', 2], ['a jar', 2], ['a spoon', 3], ['a can', 3]] }],
+    q: [['A window is made of...', 'glass', 'wood', 'paper', 'wool', 'We can see through it.'],
+        ['Recycling helps...', 'our planet', 'make more rubbish', 'break toys', 'nothing', 'It keeps Earth clean.']] },
+  { t: 'Unit 8: Maps and Compass Directions', s: 'Lily finds a treasure map! It says: walk north, then east. Which way is north?',
+    p: [['The compass', ['A compass shows four directions: north, south, east, west.', 'North is at the top of a map. South is at the bottom.']],
+        ['Maps', ['A map shows places from above.', 'The school is north of the park.']]],
+    w: [{ type: 'match', prompt: 'Match the compass letter with the direction', pairs: [['N', 'north'], ['S', 'south'], ['E', 'east'], ['W', 'west']] }, { type: 'gap', items: [['North is at the ___ of a map.', 'top', 'bottom'], ['The opposite of north is ___.', 'south', 'east'], ['The opposite of east is ___.', 'west', 'south']] }],
+    q: [['On a map, north is at the...', 'top', 'bottom', 'left', 'right', 'Look up.'],
+        ['The opposite of east is...', 'west', 'north', 'south', 'up', 'The Sun sets there.']] },
+  { t: 'Unit 9: Egyptian Cities and the Past Simple', s: 'Last summer Lily visited Alexandria. She played on the beach and watched the sea. What did you do?',
+    p: [['Cities of Egypt', ['Cairo, Alexandria, Luxor, Aswan', 'Alexandria is on the sea. Luxor and Aswan are on the Nile.']],
+        ['Past simple: add ed', ['visit → visited, play → played, watch → watched', 'Yesterday I visited my grandma.']]],
+    w: [{ type: 'gap', items: [['Last year we ___ Luxor.', 'visited', 'visit'], ['Yesterday I ___ football.', 'played', 'play'], ['She ___ TV last night.', 'watched', 'watches']] }],
+    q: [['Yesterday Lily ___ with her doll.', 'played', 'play', 'plays', 'playing', 'Yesterday means past.'],
+        ['Alexandria is on the...', 'sea', 'desert', 'mountain', 'Moon', 'It has beaches.']] },
+  { t: 'Unit 10: Food Containers and How Many / How Much', s: 'Mum wrote a shopping list: a bottle of water and a box of cereal. How many? How much?',
+    p: [['Containers', ['a bottle of water, a box of cereal, a carton of milk, a jar of honey, a bag of rice, a can of juice']],
+        ['How many / How much', ['How many for things we can count: How many apples?', 'How much for things we cannot count: How much milk?']]],
+    w: [{ type: 'match', prompt: 'Match the container with the food', pairs: [['a bottle of', 'water'], ['a carton of', 'milk'], ['a jar of', 'honey'], ['a bag of', 'rice']] }, { type: 'gap', items: [['How ___ apples are there?', 'many', 'much'], ['How ___ milk is there?', 'much', 'many'], ['How ___ eggs do you want?', 'many', 'much']] }],
+    q: [['How ___ bananas?', 'many', 'much', 'old', 'big', 'We can count bananas.'],
+        ['a ___ of honey', 'jar', 'carton', 'can', 'bag', 'Honey is in a glass container.']] },
+  { t: 'Unit 11: Musical Instruments and Adverbs', s: 'Lily plays the piano quietly and Rayan plays the drum loudly. How do they play?',
+    p: [['Instruments', ['drum, guitar, piano, flute, violin']],
+        ['Adverbs: how we do it', ['quiet → quietly, loud → loudly, slow → slowly, quick → quickly', 'She plays the piano quietly. He runs quickly.']]],
+    w: [{ type: 'gap', items: [['He plays the drum ___.', 'loudly', 'loud'], ['The turtle walks ___.', 'slowly', 'quickly'], ['She sings ___.', 'quietly', 'quiet']] }],
+    q: [['A turtle walks...', 'slowly', 'quickly', 'loudly', 'quick', 'Turtles are not fast.'],
+        ['We hit a ___ to play it.', 'drum', 'flute', 'piano', 'violin', 'Boom boom!']] },
+  { t: 'Unit 12: Protecting Nature and Going To', s: 'Lily and her friends have a plan. They are going to plant trees and clean the park!',
+    p: [['Protecting nature', ['plant trees, clean the beach, save water, put rubbish in the bin']],
+        ['going to for plans', ['I am going to plant a tree.', 'We are going to clean the park.', 'She is going to save water.']]],
+    w: [{ type: 'build', items: ['I am going to plant a tree.', 'We are going to clean the beach.'] }],
+    q: [['We ___ going to clean the park.', 'are', 'is', 'am', 'be', 'We goes with are.'],
+        ['To protect nature, we should...', 'put rubbish in the bin', 'cut all the trees', 'waste water', 'throw rubbish in the river', 'Keep it clean.']] }],
+  B: {
+    tf: [['The chair is made of wood.', true], ['How many milk do you want?', false, 'How much milk do you want?'], ['Yesterday I play football.', false, 'Yesterday I played football.'], ['North is at the top of a map.', true], ['He plays the drum loud.', false, 'He plays the drum loudly.'], ['We are going to plant a tree.', true]],
+    fl: [['The window is made of ___.', 'glass', 'wood', 'paper'], ['How ___ apples are there?', 'many', 'much', 'old'], ['Last week we ___ Aswan.', 'visited', 'visit', 'visits'], ['The opposite of north is ___.', 'south', 'east', 'west'], ['I am ___ to clean my room.', 'going', 'go', 'goes']],
+    es: [['Write what a bottle can be made of.', 'A bottle can be made of glass or plastic.'], ['Write what you did yesterday.', 'Yesterday I visited my grandma and played with my brother.'], ['Ask about milk and apples.', 'How much milk? How many apples?'], ['Write your plan to protect nature.', 'I am going to plant a tree.']] } },
+
+/* ================= Oxford Discover 1: Term 1 ================= */
+'lodx-1': { v: 'Oxford Discover 1 unit', L: [
+  { t: 'Units 1–2: Family and the Verb To Be', s: 'Who is in Lily\'s family? She is a sister. They are a happy family!',
+    p: [['Family', ['mom, dad, brother, sister, grandma, grandpa, baby']],
+        ['Verb to be', ['I am Lily. You are my friend.', 'He is my brother. She is my mom. It is a cat.', 'We are a family. They are happy.']]],
+    w: [{ type: 'gap', items: [['I ___ Lily.', 'am', 'is'], ['She ___ my sister.', 'is', 'are'], ['They ___ my grandparents.', 'are', 'is'], ['You ___ my friend.', 'are', 'am']] }],
+    q: [['He ___ my dad.', 'is', 'am', 'are', 'be', 'Use is with he.'],
+        ['We ___ a family.', 'are', 'is', 'am', 'be', 'Use are with we.']] },
+  { t: 'Units 3–4: Colors and This, That, These, Those', s: 'This flower is pink. That kite is blue, far away in the sky! Near or far, one or many?',
+    p: [['Colors', ['red, blue, yellow, green, pink, purple, orange, black, white']],
+        ['this, that, these, those', ['this: one thing near me. that: one thing far away.', 'these: many things near me. those: many things far away.', 'This is a red apple. Those are blue birds.']]],
+    w: [{ type: 'sort', prompt: 'Near or far? One or many?', zones: ['this', 'that', 'these', 'those'], items: [['one pen in my hand', 0], ['one bird in the sky', 1], ['many crayons on my desk', 2], ['many stars in the sky', 3]] }],
+    q: [['Many flowers near me: ___ are pink.', 'These', 'That', 'This', 'Those', 'Near and many.'],
+        ['One kite far away: ___ is a kite.', 'That', 'This', 'These', 'Those', 'Far and one.']] },
+  { t: 'Units 5–6: Animal Homes and Where + Prepositions', s: 'Where is the bird? It is in the nest! Where do other animals live?',
+    p: [['Animal homes', ['A bird lives in a nest. A bee lives in a hive.', 'A spider lives on a web. A rabbit lives in a burrow under the ground.']],
+        ['Where + in, on, under', ['Where is the bird? It is in the nest.', 'Where is the spider? It is on the web.', 'Where is the cat? It is under the table.']]],
+    w: [{ type: 'match', prompt: 'Match the animal with its home', pairs: [['bird', 'nest'], ['bee', 'hive'], ['spider', 'web'], ['rabbit', 'burrow']] }, { type: 'gap', items: [['The bird is ___ the nest.', 'in', 'under'], ['The spider is ___ the web.', 'on', 'under'], ['The cat is ___ the table.', 'under', 'in']] }],
+    q: [['A bee lives in a...', 'hive', 'nest', 'web', 'burrow', 'Bees make honey there.'],
+        ['___ is the bird? It is in the tree.', 'Where', 'What', 'Who', 'How', 'Ask about a place.']] }],
+  B: {
+    tf: [['She are my mom.', false, 'She is my mom.'], ['We use those for many things far away.', true], ['A bird lives in a hive.', false, 'A bird lives in a nest.'], ['I am a student.', true], ['This is for many things.', false, 'This is for one thing near me.'], ['A spider lives on a web.', true]],
+    fl: [['They ___ my brothers.', 'are', 'is', 'am'], ['___ is a pink pencil in my hand.', 'This', 'Those', 'These'], ['A rabbit lives in a ___.', 'burrow', 'web', 'hive'], ['The ball is ___ the chair.', 'under', 'where', 'what'], ['I ___ happy.', 'am', 'is', 'are']],
+    es: [['Write about your family using am, is and are.', 'I am Lily. She is my mom. They are happy.'], ['Write about colors near you using this or these.', 'This is a pink bag. These are blue crayons.'], ['Ask and answer where an animal lives.', 'Where is the bird? It is in the nest.']] } },
+
+/* ================= Oxford Discover 1: Term 2 ================= */
+'lodx-2': { v: 'Oxford Discover 1 unit', L: [
+  { t: 'Units 7–8: Seasons and Weather', s: 'In winter Lily wears a warm coat. In summer she goes to the beach. What is the weather like today?',
+    p: [['Seasons', ['spring, summer, fall, winter']],
+        ['Weather and the simple present', ['sunny, rainy, windy, cloudy, hot, cold', 'In summer it is hot. In winter it is cold.', 'I wear a coat in winter. She wears a hat in summer.']]],
+    w: [{ type: 'match', prompt: 'Match the season with the weather', pairs: [['summer', 'hot and sunny'], ['winter', 'cold and rainy'], ['fall', 'windy'], ['spring', 'warm with flowers']] }],
+    q: [['In winter it is...', 'cold', 'hot', 'sunny and hot', 'dry and hot', 'We wear coats.'],
+        ['She ___ a hat in summer.', 'wears', 'wear', 'wearing', 'are wear', 'Add s with she.']] },
+  { t: 'Units 9–10: Numbers 11–20 and the Verb Have', s: 'Lily has fifteen crayons. Her friend has twelve. Let us count to twenty!',
+    p: [['Numbers 11–20', ['eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty']],
+        ['have / has', ['I have twelve crayons. You have a red bag.', 'She has fifteen crayons. He has a ball.']]],
+    w: [{ type: 'match', prompt: 'Match the number with the word', pairs: [['11', 'eleven'], ['13', 'thirteen'], ['15', 'fifteen'], ['20', 'twenty']] }, { type: 'gap', items: [['I ___ two hands.', 'have', 'has'], ['She ___ a doll.', 'has', 'have'], ['We ___ a big garden.', 'have', 'has']] }],
+    q: [['What comes after sixteen?', 'seventeen', 'fifteen', 'eighteen', 'sixty', 'Count on by one.'],
+        ['He ___ a new bike.', 'has', 'have', 'having', 'is', 'Use has with he.']] },
+  { t: 'Units 11–12: Needs and Wants', s: 'Lily wants a new kite. But does she need it? We need food and water to live!',
+    p: [['Needs', ['Needs are things we must have to live.', 'We need food, water, clothes and a home.']],
+        ['Wants', ['Wants are things we would like, but we can live without them.', 'I want a new toy. He needs water. She wants a kite.']]],
+    w: [{ type: 'sort', prompt: 'Need or want?', zones: ['Need', 'Want'], items: [['water', 0], ['food', 0], ['a home', 0], ['clothes', 0], ['a new toy', 1], ['sweets', 1], ['a video game', 1]] }],
+    q: [['Which is a need?', 'water', 'a toy', 'sweets', 'a kite', 'We must have it to live.'],
+        ['She ___ a new doll.', 'wants', 'want', 'wanting', 'are want', 'Add s with she.']] }],
+  B: {
+    tf: [['In summer it is hot.', true], ['She have a cat.', false, 'She has a cat.'], ['Water is a want.', false, 'Water is a need.'], ['Twelve comes after eleven.', true], ['A toy is a need.', false, 'A toy is a want.'], ['I wear a coat in winter.', true]],
+    fl: [['In winter I wear a ___.', 'coat', 'swimsuit', 'sunhat'], ['He ___ ten pencils.', 'has', 'have', 'are'], ['Nineteen, ___', 'twenty', 'eighteen', 'twelve'], ['We ___ food to live.', 'need', 'want', 'needs'], ['It is ___ in summer.', 'hot', 'cold', 'snowy']],
+    es: [['Write about your favorite season.', 'I like summer. It is hot and sunny.'], ['Write what you have.', 'I have twelve crayons and a pink bag.'], ['Write one need and one want.', 'I need water. I want a new kite.']] } }
+});
+
+</script>
+<script>
+/* ===== مسار ليليان: الفرنسية والعربية واكتشف و ICT ===== */
+Object.assign(CUR, {
+
+/* ================= Français: Alex et Zoé 1, 1er trimestre ================= */
+'lfr-1': { v: 'Alex et Zoé 1', L: [
+  { t: 'Unité 1 : Bonjour ! Les chiffres de 1 à 10', s: "Lily arrive à l'école. Elle rencontre Zoé. Bonjour ! Comment tu t'appelles ?",
+    p: [['Les salutations', ['Bonjour ! Salut ! Au revoir !', "Comment tu t'appelles ? Je m'appelle Lily.", 'Ça va ? Ça va bien, merci.']],
+        ['Les chiffres de 1 à 10', ['un, deux, trois, quatre, cinq', 'six, sept, huit, neuf, dix']]],
+    w: [{ type: 'match', prompt: 'Relie le chiffre et le mot', pairs: [['1', 'un'], ['3', 'trois'], ['5', 'cinq'], ['8', 'huit'], ['10', 'dix']] }, { type: 'build', items: ["Je m'appelle Lily.", 'Ça va bien, merci.'] }],
+    q: [["Comment tu t'appelles ?", "Je m'appelle Lily.", 'Ça va bien.', 'Au revoir !', 'Merci !', 'On dit son prénom.'],
+        ['Quel chiffre vient après six ?', 'sept', 'cinq', 'huit', 'dix', 'Compte : cinq, six, ...'],
+        ['On dit ___ quand on part.', 'Au revoir', 'Bonjour', 'Merci', 'Ça va', 'On quitte ses amis.']] },
+  { t: "Unité 2 : Les animaux et le verbe avoir", s: "Zoé a un chat et Alex a un chien. Et toi ? Tu as quel âge ?",
+    p: [['Les animaux', ['un chat, un chien, un lapin, un poisson, un oiseau']],
+        ['Le verbe avoir', ["j'ai, tu as, il a, elle a", "J'ai un lapin. Elle a un chat.", "Tu as quel âge ? J'ai sept ans."]]],
+    w: [{ type: 'gap', items: [["J'___ un chien.", 'ai', 'as'], ['Tu ___ un chat.', 'as', 'ai'], ['Elle ___ un poisson.', 'a', 'as'], ["Tu as quel âge ? J'ai sept ___.", 'ans', 'chats']] }],
+    q: [['Il ___ un oiseau.', 'a', 'ai', 'as', 'est', 'Avec il, on dit a.'],
+        ['Tu as quel âge ?', "J'ai sept ans.", "Je m'appelle Lily.", "J'ai un chat.", 'Ça va.', 'On parle des ans.'],
+        ['Le ___ vit dans l\'eau.', 'poisson', 'chat', 'chien', 'lapin', 'Il nage.']] },
+  { t: "Unité 3 : Les fournitures scolaires et les couleurs", s: "Dans la trousse de Lily, il y a un crayon rose. Qu'est-ce que c'est ? C'est une gomme !",
+    p: [['Les fournitures scolaires', ['un crayon, un stylo, une gomme, une règle, un cahier, un livre, une trousse, un cartable']],
+        ["Les couleurs et Qu'est-ce que c'est ?", ['rouge, bleu, jaune, vert, rose, orange, blanc, noir', "Qu'est-ce que c'est ? C'est un crayon rouge."]]],
+    w: [{ type: 'sort', prompt: 'Un ou une ?', zones: ['un', 'une'], items: [['crayon', 0], ['stylo', 0], ['cahier', 0], ['livre', 0], ['gomme', 1], ['règle', 1], ['trousse', 1]] }],
+    q: [["Qu'est-ce que c'est ?", "C'est une règle.", 'Ça va bien.', "J'ai sept ans.", 'Au revoir.', 'On nomme un objet.'],
+        ['Le soleil est...', 'jaune', 'bleu', 'noir', 'vert', 'Comme le citron.'],
+        ['___ gomme', 'une', 'un', 'des', 'deux', 'Gomme est féminin.']] }],
+  B: {
+    tf: [['On dit Bonjour quand on arrive.', true], ['Huit vient après neuf.', false, 'Huit vient avant neuf.'], ["Tu ai un chat.", false, 'Tu as un chat.'], ["J'ai sept ans.", true], ['On dit un gomme.', false, 'On dit une gomme.'], ["Qu'est-ce que c'est ? C'est un livre.", true]],
+    fl: [["Je m'___ Lily.", 'appelle', 'appelles', 'ai'], ['Elle ___ un lapin.', 'a', 'ai', 'as'], ['un, deux, ___', 'trois', 'quatre', 'dix'], ['___ cahier', 'un', 'une', 'deux'], ['Ça va ___, merci.', 'bien', 'bon', 'beau']],
+    es: [['Présente-toi.', "Bonjour ! Je m'appelle Lily. J'ai sept ans."], ['Parle de ton animal.', "J'ai un chat. Il est blanc."], ["Réponds : Qu'est-ce que c'est ?", "C'est un crayon rose."]] } },
+
+/* ================= Français: Alex et Zoé 1, 2e trimestre ================= */
+'lfr-2': { v: 'Alex et Zoé 1', L: [
+  { t: "Unité 4 : Les animaux et les verbes en -er", s: 'Le lapin saute, le poisson nage et Lily chante ! Que fait chaque animal ?',
+    p: [['Les verbes en -er', ['chanter, danser, sauter, nager, marcher, aimer']],
+        ['Au présent', ['je chante, tu chantes, il chante, elle chante', "J'aime les animaux. Le lapin saute. Tu danses."]]],
+    w: [{ type: 'gap', items: [['Je ___ une chanson.', 'chante', 'chantes'], ['Tu ___ bien.', 'danses', 'danse'], ['Le poisson ___.', 'nage', 'nages'], ["J'___ les chats.", 'aime', 'aimes']] }, { type: 'match', prompt: "Relie l'animal et l'action", pairs: [['le poisson', 'nage'], ['le lapin', 'saute'], ["l'oiseau", 'chante']] }],
+    q: [['Tu ___ avec Zoé.', 'danses', 'danse', 'dansons', 'danser', 'Avec tu, on ajoute s.'],
+        ['Le lapin ___.', 'saute', 'sautes', 'sauter', 'nage', 'Il fait des bonds.']] },
+  { t: "Unité 5 : Joyeux anniversaire ! Les jouets", s: "C'est l'anniversaire de Lily ! Il y a un gâteau et des cadeaux. Qu'est-ce que tu veux ?",
+    p: [["L'anniversaire", ['Joyeux anniversaire !', 'un gâteau, des bougies, un cadeau']],
+        ["Les jouets et Qu'est-ce que tu veux ?", ['une poupée, un ballon, un vélo, un robot, une voiture', "Qu'est-ce que tu veux ? Je veux une poupée."]]],
+    w: [{ type: 'build', items: ['Je veux un ballon.', 'Joyeux anniversaire Lily !'] }],
+    q: [["Qu'est-ce que tu veux ?", 'Je veux un vélo.', "J'ai sept ans.", "C'est un crayon.", 'Ça va bien.', 'On dit ce qu\'on veut.'],
+        ['Pour un anniversaire, on mange un...', 'gâteau', 'cahier', 'vélo', 'ballon', 'Avec des bougies.']] },
+  { t: "Unité 6 : Les vêtements et le verbe porter", s: 'Aujourd\'hui, Lily porte une robe rose. Et Alex ? Il porte un pantalon bleu.',
+    p: [['Les vêtements', ['un pantalon, une jupe, une robe, un tee-shirt, un pull, un chapeau, des chaussures']],
+        ['Le verbe porter', ['je porte, tu portes, il porte, elle porte', 'Je porte une robe. Il porte un pull.']]],
+    w: [{ type: 'gap', items: [['Je ___ un chapeau.', 'porte', 'portes'], ['Tu ___ une jupe.', 'portes', 'porte'], ['Elle ___ une robe rose.', 'porte', 'portes']] }],
+    q: [['Il ___ un pantalon.', 'porte', 'portes', 'porter', 'porté', 'Avec il, pas de s.'],
+        ['On porte des ___ aux pieds.', 'chaussures', 'chapeaux', 'jupes', 'pulls', 'Pour marcher.']] }],
+  B: {
+    tf: [['Je chantes.', false, 'Je chante.'], ['Le poisson nage.', true], ["Qu'est-ce que tu veux ? Je veux une poupée.", true], ['Tu porte un pull.', false, 'Tu portes un pull.'], ['On porte un chapeau aux pieds.', false, 'On porte un chapeau sur la tête.'], ['Joyeux anniversaire !', true]],
+    fl: [['Tu ___ bien.', 'danses', 'danse', 'danser'], ['Je ___ un ballon.', 'veux', 'veut', 'ai'], ['Elle ___ une jupe.', 'porte', 'portes', 'porter'], ['Il y a des bougies sur le ___.', 'gâteau', 'vélo', 'robot'], ['Le lapin ___.', 'saute', 'nage', 'chante']],
+    es: [['Dis ce que tu aimes faire.', "J'aime danser et chanter."], ['Réponds : Qu\'est-ce que tu veux ?', 'Je veux une poupée.'], ['Dis ce que tu portes aujourd\'hui.', 'Je porte une robe rose.']] } },
+
+/* ================= اللغة العربية: الترم الأول ================= */
+'lar-1': { v: 'لغة عربية الصف الثاني الابتدائي الترم الأول', L: [
+  { t: 'الضمائر', s: 'قالت ليليان: أنا أحب القراءة. فقال أخوها: هو يحب الرسم. كلمات مثل أنا وهو نسميها ضمائر.',
+    p: [['ضمائر المتكلم والمخاطب', ['المتكلم: أنا، نحن. مثل: أنا تلميذة.', 'المخاطب: أنتَ للولد، أنتِ للبنت، أنتم للجماعة.']],
+        ['ضمائر الغائب', ['هو للولد، هي للبنت، هم للجماعة.', 'مثل: هو يلعب. هي ترسم. هم يقرؤون.']]],
+    w: [{ type: 'sort', prompt: 'صنّف الضمائر', zones: ['متكلم', 'مخاطب', 'غائب'], items: [['أنا', 0], ['نحن', 0], ['أنتَ', 1], ['أنتِ', 1], ['أنتم', 1], ['هو', 2], ['هي', 2], ['هم', 2]] }],
+    q: [['نتحدث عن البنت الغائبة فنقول:', 'هي', 'هو', 'أنا', 'أنتَ', 'البنت الغائبة ضميرها هي.'],
+        ['ضمير المتكلم في: (نحن نحب مدرستنا) هو:', 'نحن', 'مدرستنا', 'نحب', 'هم', 'من يتكلم عن نفسه وأصحابه.']] },
+  { t: 'أسماء الإشارة', s: 'أشارت ليليان إلى كتاب وقالت: هذا كتابي. وأشارت إلى وردة وقالت: هذه وردة جميلة.',
+    p: [['أسماء الإشارة للقريب', ['هذا للمفرد المذكر: هذا قلم.', 'هذه للمفردة المؤنثة: هذه حقيبة.']],
+        ['المثنى والجمع', ['هذان للمثنى المذكر، وهاتان للمثنى المؤنث.', 'هؤلاء للجمع: هؤلاء تلاميذ.']]],
+    w: [{ type: 'gap', items: [['___ قلمٌ جميل.', 'هذا', 'هذه'], ['___ شجرةٌ عالية.', 'هذه', 'هذا'], ['___ ولدان مجتهدان.', 'هذان', 'هاتان'], ['___ تلاميذُ نشيطون.', 'هؤلاء', 'هذا']] }],
+    q: [['نشير إلى البنت فنقول:', 'هذه بنت', 'هذا بنت', 'هؤلاء بنت', 'هذان بنت', 'البنت مؤنث.'],
+        ['نشير إلى بنتين فنقول:', 'هاتان', 'هذان', 'هذه', 'هؤلاء', 'مثنى مؤنث.']] },
+  { t: 'أسلوب النهي وأسلوب النفي', s: 'قالت الأم لليليان: لا تلعبي في الشارع. وقالت ليليان لصديقتها: أنا لا ألعب في الشارع.',
+    p: [['أسلوب النهي', ['النهي: طلب ترك الفعل، ويكون بـ(لا) قبل الفعل المضارع.', 'مثل: لا تُلقِ الورق على الأرض. لا تلعب في الشارع.']],
+        ['أسلوب النفي', ['النفي: نُخبر أن الفعل لم يحدث.', 'مثل: أنا لا أكذب. الطفل لا يلعب في الشارع.']]],
+    w: [{ type: 'sort', prompt: 'نهي أم نفي؟', zones: ['نهي', 'نفي'], items: [['لا تُلقِ الورق على الأرض', 0], ['لا تتأخر عن المدرسة', 0], ['لا تقطف الزهور', 0], ['أنا لا أكذب', 1], ['الطفل لا يتأخر', 1], ['أخي لا يحب الحلوى', 1]] }],
+    q: [['(لا تُسرف في الماء) أسلوب:', 'نهي', 'نفي', 'تعجب', 'نداء', 'فيه طلب ترك الفعل.'],
+        ['(أنا لا ألعب في الشارع) أسلوب:', 'نفي', 'نهي', 'استفهام', 'تعجب', 'أخبرنا أن الفعل لا يحدث.']] },
+  { t: 'الفعل الماضي والمضارع والأمر', s: 'كتبت ليليان درسها أمس، وتكتب الآن واجبها، وتقول لها معلمتها: اكتبي بخط جميل.',
+    p: [['الماضي والمضارع', ['الفعل الماضي: حدث وانتهى. مثل: كتبَ، لعبَ.', 'الفعل المضارع: يحدث الآن. مثل: يكتبُ، يلعبُ.']],
+        ['الأمر', ['فعل الأمر: نطلب به عمل شيء. مثل: اكتبْ، العبْ.', 'كتبَ ← يكتبُ ← اكتبْ.']]],
+    w: [{ type: 'sort', prompt: 'صنّف الأفعال', zones: ['ماضٍ', 'مضارع', 'أمر'], items: [['كتبَ', 0], ['شربَ', 0], ['يكتبُ', 1], ['يشربُ', 1], ['اكتبْ', 2], ['اشربْ', 2]] }],
+    q: [['الفعل (يلعبُ) فعل:', 'مضارع', 'ماضٍ', 'أمر', 'اسم', 'يحدث الآن.'],
+        ['الأمر من (فتحَ) هو:', 'افتحْ', 'يفتحُ', 'فتحَ', 'مفتوح', 'نطلب به الفعل.']] },
+  { t: 'حروف الجر والعطف وظرفا الزمان والمكان', s: 'ذهبت ليليان من البيت إلى المدرسة صباحاً، وجلست أمام السبورة مع صديقتها.',
+    p: [['حروف الجر والعطف', ['من حروف الجر: من، إلى، في، على، عن.', 'من حروف العطف: و، ثم. مثل: أكلتُ ثم شربتُ.']],
+        ['ظرف الزمان وظرف المكان', ['ظرف الزمان يدل على وقت حدوث الفعل: صباحاً، مساءً، ليلاً، يوم.', 'ظرف المكان يدل على مكان الفعل: فوق، تحت، أمام، خلف.']]],
+    w: [{ type: 'sort', prompt: 'ظرف زمان أم ظرف مكان؟', zones: ['زمان', 'مكان'], items: [['صباحاً', 0], ['مساءً', 0], ['ليلاً', 0], ['فوق', 1], ['تحت', 1], ['أمام', 1], ['خلف', 1]] }, { type: 'gap', items: [['ذهبتُ ___ المدرسة.', 'إلى', 'ثم'], ['الكتاب ___ المكتب.', 'على', 'ثم'], ['أكلتُ ___ شربتُ.', 'ثم', 'على']] }],
+    q: [['(صباحاً) ظرف:', 'زمان', 'مكان', 'حرف جر', 'فعل', 'يدل على وقت.'],
+        ['حرف الجر في (العصفور على الشجرة) هو:', 'على', 'العصفور', 'الشجرة', 'ثم', 'من حروف الجر.']] },
+  { t: 'المفرد والمثنى والجمع', s: 'في الفصل ولدٌ واحد عند الباب، وولدان عند النافذة، وأولادٌ كثيرون يقرؤون.',
+    p: [['المفرد والمثنى', ['المفرد يدل على واحد: معلم، معلمة.', 'المثنى يدل على اثنين: نزيد (ان): معلمان، معلمتان.']],
+        ['الجمع', ['الجمع يدل على أكثر من اثنين.', 'معلم ← معلمون، معلمة ← معلمات، ولد ← أولاد.']]],
+    w: [{ type: 'sort', prompt: 'مفرد أم مثنى أم جمع؟', zones: ['مفرد', 'مثنى', 'جمع'], items: [['زهرة', 0], ['تلميذ', 0], ['زهرتان', 1], ['تلميذان', 1], ['زهرات', 2], ['تلاميذ', 2]] }],
+    q: [['مثنى كلمة (قلم):', 'قلمان', 'أقلام', 'قلم', 'قلمات', 'نزيد ان.'],
+        ['جمع كلمة (معلمة):', 'معلمات', 'معلمتان', 'معلمون', 'معلم', 'نزيد ات.']] },
+  { t: 'اللام الشمسية والقمرية والتاء المربوطة', s: 'في كلمة (الشمس) لا ننطق اللام، وفي كلمة (القمر) ننطقها! تعالَ نعرف السر.',
+    p: [['اللام الشمسية والقمرية', ['اللام الشمسية تُكتب ولا تُنطق: الشمس، النور، الدرس.', 'اللام القمرية تُكتب وتُنطق: القمر، الكتاب، الباب.']],
+        ['التاء المربوطة', ['تأتي في آخر الكلمة وتُكتب (ة) أو (ـة): شجرة، مدرسة.', 'تُنطق تاءً عند الوصل، وهاءً عند الوقف.']]],
+    w: [{ type: 'sort', prompt: 'لام شمسية أم قمرية؟', zones: ['شمسية', 'قمرية'], items: [['الشمس', 0], ['النور', 0], ['الدرس', 0], ['السماء', 0], ['القمر', 1], ['الكتاب', 1], ['الباب', 1], ['البيت', 1]] }],
+    q: [['اللام في كلمة (النهر):', 'شمسية', 'قمرية', 'مربوطة', 'مفتوحة', 'لا ننطقها.'],
+        ['الكلمة التي تنتهي بتاء مربوطة:', 'مدرسة', 'بيت', 'كتب', 'صوت', 'تُكتب ة.']] },
+  { t: 'التعبير الكتابي: لافتة وسيرة ذاتية ووصف مكان', s: 'تريد ليليان أن تكتب لافتة لفصلها، وأن تعرّف نفسها، وأن تصف حديقة المدرسة.',
+    p: [['اللافتة والسيرة الذاتية', ['اللافتة: جملة قصيرة مفيدة. مثل: حافظ على نظافة مدرستك.', 'السيرة الذاتية: الاسم، العمر، الصف، الهواية.']],
+        ['وصف مكان', ['نذكر اسم المكان وما فيه وما نحبه فيه.', 'مثل: حديقة المدرسة واسعة، فيها أشجار وزهور ملونة.']]],
+    w: [{ type: 'order', prompt: 'رتّب سيرة ليليان الذاتية', items: ['اسمي ليليان.', 'عمري سبع سنوات.', 'أنا في الصف الثاني.', 'هوايتي الرسم.'] }],
+    q: [['أنسب لافتة للفصل:', 'حافظ على نظافة فصلك', 'أنا أحب اللعب', 'اسمي ليليان', 'ذهبتُ إلى الحديقة', 'جملة قصيرة فيها نصيحة.'],
+        ['في السيرة الذاتية نكتب:', 'الاسم والعمر والهواية', 'وصف الحديقة', 'أسماء الحيوانات', 'قصة مصورة', 'معلومات عن نفسك.']] }],
+  B: {
+    tf: [['(هو) ضمير متكلم.', false, '(هو) ضمير غائب.'], ['نقول: هذه شجرة.', true], ['(لا تُلقِ الورق) أسلوب نفي.', false, 'أسلوب نهي.'], ['الفعل (اكتبْ) فعل أمر.', true], ['(فوق) ظرف زمان.', false, '(فوق) ظرف مكان.'], ['اللام في (القمر) قمرية.', true], ['مثنى (ولد) أولاد.', false, 'مثنى (ولد) ولدان.']],
+    fl: [['___ تلميذةٌ مجتهدة.', 'هذه', 'هذا', 'هذان'], ['جمع (زهرة): ___', 'زهرات', 'زهرتان', 'زهور'], ['الماضي من (يلعبُ): ___', 'لعبَ', 'العبْ', 'لاعب'], ['ذهبتُ ___ البيت إلى المدرسة.', 'من', 'ثم', 'تحت'], ['اللام في (الشمس) لام ___.', 'شمسية', 'قمرية', 'مربوطة']],
+    es: [['اكتب لافتة تدعو إلى النظافة.', 'حافظ على نظافة مدرستك.'], ['اكتب سيرة ذاتية قصيرة عن نفسك.', 'اسمي ليليان، عمري سبع سنوات، أنا في الصف الثاني، هوايتي الرسم.'], ['صِف مكاناً تحبه في جملتين.', 'حديقة المدرسة واسعة. فيها أشجار وزهور ملونة.'], ['هاتِ مثالاً على أسلوب النهي.', 'لا تلعب في الشارع.']] } },
+
+/* ================= اللغة العربية: الترم الثاني ================= */
+'lar-2': { v: 'لغة عربية الصف الثاني الابتدائي الترم الثاني', L: [
+  { t: 'أسلوب التعجب', s: 'رأت ليليان حديقة مليئة بالزهور فقالت: ما أجملَ الحديقةَ!',
+    p: [['ما هو التعجب؟', ['نستخدمه عندما نندهش من شيء جميل أو كبير.', 'صيغته: ما + أفعلَ + الاسم + علامة التعجب (!)']],
+        ['أمثلة', ['ما أجملَ الوردةَ!', 'ما أنظفَ الفصلَ!', 'ما أطولَ النخلةَ!']]],
+    w: [{ type: 'build', items: ['ما أجملَ الحديقةَ !', 'ما أنظفَ الشارعَ !'] }],
+    q: [['(ما أجملَ السماءَ!) أسلوب:', 'تعجب', 'استفهام', 'نداء', 'نهي', 'فيه دهشة وعلامة !'],
+        ['علامة الترقيم في آخر جملة التعجب هي:', '!', '؟', '.', '،', 'علامة التعجب.']] },
+  { t: 'أسلوب الاستفهام', s: 'سألت المعلمة ليليان: أين كراستك؟ ومتى ذاكرتِ؟ كلمات مثل أين ومتى نسأل بها.',
+    p: [['أدوات الاستفهام', ['مَن: نسأل بها عن الشخص. ما / ماذا: عن الشيء.', 'متى: عن الزمان. أين: عن المكان. كيف: عن الحال. هل: جوابها نعم أو لا.']],
+        ['علامة الاستفهام', ['نضع في آخر السؤال علامة الاستفهام (؟).', 'مثل: أين تسكن؟ كيف حالك؟']]],
+    w: [{ type: 'match', prompt: 'صِل السؤال بالجواب', pairs: [['مَن معلمك؟', 'الأستاذ أحمد'], ['أين تسكن؟', 'في القاهرة'], ['متى تستيقظ؟', 'صباحاً'], ['كيف حالك؟', 'بخير والحمد لله']] }],
+    q: [['نسأل عن المكان بـ:', 'أين', 'متى', 'مَن', 'كيف', 'المكان: في البيت، في المدرسة.'],
+        ['___ ذهبتَ إلى النادي؟ يوم الجمعة.', 'متى', 'أين', 'مَن', 'ماذا', 'الجواب زمن.']] },
+  { t: 'أسلوب النداء', s: 'نادت ليليان أخاها: يا ريان، تعالَ نلعب! كلمة (يا) نسميها أداة نداء.',
+    p: [['النداء', ['النداء: طلب إقبال شخص علينا.', 'أداته: (يا). والاسم بعدها هو المنادى.']],
+        ['أمثلة', ['يا ريان، ساعدني.', 'يا معلمتي، شكراً لكِ.', 'يا أمي، أحبكِ.']]],
+    w: [{ type: 'gap', items: [['___ ليليان، أحضري الكتاب.', 'يا', 'هل'], ['يا ___، اجلسوا في أماكنكم.', 'تلاميذُ', 'أين'], ['___ أبي، شكراً لك.', 'يا', 'متى']] }],
+    q: [['أداة النداء في (يا سارة، تعالي) هي:', 'يا', 'سارة', 'تعالي', 'لا يوجد', 'ننادي بها.'],
+        ['المنادى في (يا ريان، اقرأ) هو:', 'ريان', 'يا', 'اقرأ', 'ليس فيها منادى', 'الاسم بعد يا.']] },
+  { t: 'الجملة الاسمية والجملة الفعلية', s: 'قالت ليليان: (الشمسُ مشرقةٌ) ثم قالت: (أشرقت الشمسُ). هل الجملتان من نوع واحد؟',
+    p: [['الجملة الاسمية', ['تبدأ باسم.', 'مثل: الشمسُ مشرقةٌ. العصفورُ جميلٌ.']],
+        ['الجملة الفعلية', ['تبدأ بفعل.', 'مثل: أشرقت الشمسُ. غرّد العصفورُ.']]],
+    w: [{ type: 'sort', prompt: 'اسمية أم فعلية؟', zones: ['جملة اسمية', 'جملة فعلية'], items: [['الجوُّ جميلٌ', 0], ['القطةُ صغيرةٌ', 0], ['المدرسةُ نظيفةٌ', 0], ['ذهب الولدُ', 1], ['يلعبُ الطفلُ', 1], ['شربت البنتُ اللبنَ', 1]] }],
+    q: [['(الفصلُ نظيفٌ) جملة:', 'اسمية', 'فعلية', 'استفهام', 'نداء', 'بدأت باسم.'],
+        ['(كتبَ الولدُ الدرسَ) جملة:', 'فعلية', 'اسمية', 'تعجب', 'نهي', 'بدأت بفعل.']] },
+  { t: 'ياء الملكية وأسماء الإشارة للبعيد والأسماء الموصولة', s: 'قالت ليليان: هذا قلمي، وذلك قلم ريان الذي على المكتب البعيد.',
+    p: [['ياء الملكية', ['ياء نضيفها لآخر الاسم لتدل على أنه ملكي.', 'كتاب ← كتابي، حقيبة ← حقيبتي.']],
+        ['الإشارة للبعيد والأسماء الموصولة', ['للبعيد: ذلك للمذكر، تلك للمؤنث، أولئك للجمع.', 'الأسماء الموصولة: الذي للمذكر، التي للمؤنث، الذين للجمع.', 'مثل: جاء الولدُ الذي فاز. هذه البنتُ التي رسمت.']]],
+    w: [{ type: 'gap', items: [['___ نجمٌ بعيد في السماء.', 'ذلك', 'تلك'], ['___ شجرةٌ بعيدة.', 'تلك', 'ذلك'], ['نجحت البنتُ ___ ذاكرت.', 'التي', 'الذي'], ['فاز الولدُ ___ تدرّب.', 'الذي', 'التي']] }],
+    q: [['(حقيبتي) فيها:', 'ياء الملكية', 'تاء مربوطة', 'لام شمسية', 'أداة نداء', 'الحقيبة ملكي.'],
+        ['نشير إلى البنت البعيدة بـ:', 'تلك', 'ذلك', 'هذه', 'أولئك', 'مؤنث بعيد.']] },
+  { t: 'التعبير الكتابي: دعوة ورسالة ومقال وقصة مصورة', s: 'عيد ميلاد ليليان قريب! تريد أن تكتب دعوة لصديقاتها ورسالة لجدتها.',
+    p: [['الدعوة والرسالة', ['الدعوة: نذكر المناسبة والمكان والموعد.', 'الرسالة: تبدأ بالتحية، ثم الموضوع، ثم الختام واسم الكاتب.']],
+        ['المقال المصغر والقصة المصورة', ['المقال المصغر: جمل قليلة مرتبة عن موضوع واحد.', 'القصة المصورة: نرتب الصور ونكتب جملة عن كل صورة: البداية ثم الأحداث ثم النهاية.']]],
+    w: [{ type: 'order', prompt: 'رتّب أجزاء الرسالة', items: ['عزيزتي جدتي، السلام عليكم', 'أنا بخير وأذاكر دروسي كل يوم.', 'أشتاق إليكِ كثيراً.', 'حفيدتك: ليليان'] }],
+    q: [['في الدعوة نذكر:', 'المناسبة والمكان والموعد', 'اسم الكتاب فقط', 'الأفعال الماضية', 'أدوات الاستفهام', 'ليعرف المدعو كل شيء.'],
+        ['تبدأ الرسالة بـ:', 'التحية', 'الختام', 'اسم الكاتب', 'التعجب', 'نسلّم أولاً.']] }],
+  B: {
+    tf: [['(ما أجملَ الوردةَ!) أسلوب تعجب.', true], ['نسأل عن الزمان بـ(أين).', false, 'نسأل عن الزمان بـ(متى).'], ['أداة النداء هي (يا).', true], ['(الجوُّ جميلٌ) جملة فعلية.', false, 'جملة اسمية لأنها بدأت باسم.'], ['نشير إلى البعيد المذكر بـ(ذلك).', true], ['الاسم الموصول للمؤنث هو (الذي).', false, 'الاسم الموصول للمؤنث هو (التي).']],
+    fl: [['___ أجملَ القمرَ!', 'ما', 'يا', 'هل'], ['___ تسكن؟ في الإسكندرية.', 'أين', 'متى', 'مَن'], ['___ أمي، أحبك.', 'يا', 'ما', 'هل'], ['كتاب ← ___ (ياء الملكية)', 'كتابي', 'كتابان', 'كتب'], ['جاءت البنتُ ___ رسمت.', 'التي', 'الذي', 'الذين']],
+    es: [['اكتب دعوة لحفل عيد ميلادك.', 'أدعوكِ لحضور حفل عيد ميلادي يوم الجمعة الساعة الخامسة في بيتنا.'], ['اكتب جملة تعجب عن حديقة.', 'ما أجملَ الحديقةَ!'], ['اكتب رسالة قصيرة لجدتك.', 'عزيزتي جدتي، السلام عليكم. أنا بخير وأشتاق إليكِ. حفيدتك ليليان.'], ['اكتب سؤالاً بـ(متى) وأجب عنه.', 'متى تذهب إلى المدرسة؟ أذهب صباحاً.']] } },
+
+/* ================= Discover: Term 1 ================= */
+'ldis-1': { v: 'Discover Grade 2 Term 1 لغات', L: [
+  { t: 'My Routine and Life Stages', s: 'Lily was a baby, and now she is a child. One day she will be an adult. How do people grow?',
+    p: [['My routine', ['A routine is what we do every day.', 'In the morning I wake up and go to school. At night I go to sleep.']],
+        ['Life stages', ['People grow and change.', 'baby → child → teenager → adult → old person']]],
+    w: [{ type: 'order', prompt: 'Put the life stages in order', items: ['baby', 'child', 'teenager', 'adult', 'old person'] }],
+    q: [['What stage comes after child?', 'teenager', 'baby', 'adult', 'old person', 'A big child.'],
+        ['A routine is...', 'what we do every day', 'a kind of food', 'a body organ', 'a place', 'Every day, again and again.']] },
+  { t: 'Healthy Food', s: 'Lily wants to grow strong. What should she put on her plate?',
+    p: [['Healthy choices', ['Fruit and vegetables help our bodies stay healthy.', 'Drink water every day.']],
+        ['Less healthy food', ['Sweets, chips and soda are less healthy.', 'We can eat them only sometimes.']]],
+    w: [{ type: 'sort', prompt: 'Healthy or less healthy?', zones: ['Healthy', 'Less healthy'], items: [['apple', 0], ['carrot', 0], ['water', 0], ['milk', 0], ['candy', 1], ['chips', 1], ['soda', 1]] }],
+    q: [['Which is a healthy drink?', 'water', 'soda', 'candy', 'chips', 'Plants and people need it.'],
+        ['We should eat sweets...', 'only sometimes', 'every meal', 'all day', 'instead of water', 'They are less healthy.']] },
+  { t: 'Organs of My Body', s: 'Put your hand on your chest. Can you feel it beating? That is your heart working!',
+    p: [['Heart and lungs', ['The heart pumps blood around the body.', 'The lungs help us breathe.']],
+        ['Stomach and skeleton', ['The stomach breaks down the food we eat.', 'The skeleton is made of bones. It holds up our body and protects the organs.']]],
+    w: [{ type: 'match', prompt: 'Match the organ with its job', pairs: [['heart', 'pumps blood'], ['lungs', 'help us breathe'], ['stomach', 'breaks down food'], ['skeleton', 'holds up the body']] }],
+    q: [['Which organ helps us breathe?', 'lungs', 'heart', 'stomach', 'bones', 'Breathe in, breathe out.'],
+        ['The skeleton is made of...', 'bones', 'blood', 'food', 'air', 'Hard and strong.']] },
+  { t: 'The Sun and the Moon', s: 'At night Lily sees the Moon. Why does it look different every few nights?',
+    p: [['The Sun', ['The Sun gives us light and heat.', 'We see the Sun in the day.']],
+        ['The Moon and its phases', ['The Moon shines with light from the Sun.', 'The Moon seems to change its shape. These shapes are called phases.', 'new moon → crescent → half moon → full moon']]],
+    w: [{ type: 'order', prompt: 'Put the moon phases in order', items: ['new moon', 'crescent', 'half moon', 'full moon'] }],
+    q: [['The Sun gives us...', 'light and heat', 'rain', 'snow', 'darkness', 'It is hot and bright.'],
+        ['The Moon looks like a full circle at...', 'full moon', 'new moon', 'crescent', 'noon', 'Full means complete.']] },
+  { t: 'Living and Non-living Things', s: 'Lily has a cat and a toy cat. Which one is living?',
+    p: [['Living things', ['Living things need food, water and air.', 'Living things grow. Plants, animals and people are living.']],
+        ['Non-living things', ['Non-living things do not need food, water or air.', 'They do not grow: a rock, a toy, a chair.']]],
+    w: [{ type: 'sort', prompt: 'Living or non-living?', zones: ['Living', 'Non-living'], items: [['cat', 0], ['tree', 0], ['fish', 0], ['baby', 0], ['rock', 1], ['toy', 1], ['chair', 1]] }],
+    q: [['Which one is living?', 'a flower', 'a rock', 'a pencil', 'a car', 'It grows and needs water.'],
+        ['Living things need...', 'food, water and air', 'only toys', 'nothing', 'batteries', 'To stay alive.']] },
+  { t: 'Habitats in Egypt', s: 'A camel lives in the desert and a fish lives in the sea. Where do other animals and plants live in Egypt?',
+    p: [['Desert and Nile', ['The desert is hot and dry. Camels and palm trees live there.', 'The Nile has fresh water. Fish and papyrus live there.']],
+        ['Farmland and sea', ['Farmland has crops like wheat. Cows live there.', 'The sea has salty water. Fish and coral live there.']]],
+    w: [{ type: 'sort', prompt: 'Which habitat?', zones: ['Desert', 'Nile', 'Farmland', 'Sea'], items: [['camel', 0], ['palm tree', 0], ['papyrus', 1], ['Nile fish', 1], ['cow', 2], ['wheat', 2], ['coral', 3], ['dolphin', 3]] }],
+    q: [['A camel lives in the...', 'desert', 'sea', 'Nile', 'farmland', 'Hot and dry.'],
+        ['Coral lives in the...', 'sea', 'desert', 'farmland', 'Nile', 'Salty water.']] }],
+  B: {
+    tf: [['The heart pumps blood.', true], ['A rock is a living thing.', false, 'A rock is a non-living thing.'], ['The Moon makes its own light.', false, 'The Moon shines with light from the Sun.'], ['Water is a healthy drink.', true], ['A camel lives in the sea.', false, 'A camel lives in the desert.'], ['A baby grows into a child.', true]],
+    fl: [['The ___ help us breathe.', 'lungs', 'bones', 'eyes'], ['The ___ gives us light and heat.', 'Sun', 'Moon', 'rock'], ['Living things need food, water and ___.', 'air', 'toys', 'rocks'], ['Child → teenager → ___', 'adult', 'baby', 'child'], ['Coral lives in the ___.', 'sea', 'desert', 'farm']],
+    es: [['Name two healthy foods.', 'Apples and carrots are healthy.'], ['What does the stomach do?', 'The stomach breaks down the food we eat.'], ['Name a living thing and a non-living thing.', 'A cat is living. A rock is non-living.'], ['Name a desert animal.', 'The camel lives in the desert.']] } },
+
+/* ================= Discover: Term 2 ================= */
+'ldis-2': { v: 'Discover Grade 2 Term 2 لغات', L: [
+  { t: 'Cities on the Nile', s: 'Lily takes a boat trip on the Nile from Aswan to Cairo. Why do so many people live near the river?',
+    p: [['Cities on the Nile', ['Aswan, Luxor and Cairo are cities on the Nile.', 'The Nile flows north to the Mediterranean Sea.']],
+        ['The Nile helps people', ['We use Nile water for drinking and farming.', 'Boats carry people and goods on the Nile. People catch fish too.']]],
+    w: [{ type: 'match', prompt: 'How do people use the Nile?', pairs: [['farmers', 'water the crops'], ['fishermen', 'catch fish'], ['boats', 'carry people and goods'], ['families', 'get drinking water']] }],
+    q: [['Which city is on the Nile?', 'Luxor', 'the desert', 'the Moon', 'the sea', 'It has old temples.'],
+        ['Farmers use Nile water to...', 'water the crops', 'build rockets', 'make clouds', 'play games', 'Plants need water.']] },
+  { t: 'The Water Cycle', s: 'Where does rain come from? The water goes on a trip: up to the sky and back down again!',
+    p: [['Up to the sky', ['The Sun heats the water. The water turns into vapor and goes up. This is evaporation.', 'The vapor cools and makes clouds. This is condensation.']],
+        ['Back to the ground', ['Water falls from the clouds as rain. This is precipitation.', 'The water collects in rivers and seas, and the cycle starts again.']]],
+    w: [{ type: 'order', prompt: 'Put the water cycle in order', items: ['The Sun heats the water.', 'Water vapor goes up (evaporation).', 'Clouds form (condensation).', 'Rain falls (precipitation).', 'Water collects in rivers and seas.'] }],
+    q: [['Water falling from clouds is called...', 'precipitation', 'evaporation', 'condensation', 'collection', 'Rain!'],
+        ['Clouds form when water vapor...', 'cools', 'heats', 'freezes into rocks', 'disappears', 'Cold air up high.']] },
+  { t: 'States of Matter', s: 'Lily puts an ice cube in the sun. It melts into water! Can water also become steam?',
+    p: [['Solids and liquids', ['A solid keeps its shape: a rock, an ice cube.', 'A liquid takes the shape of its container: water, juice, milk.']],
+        ['Gases and changing states', ['A gas spreads to fill all the space: air, steam.', 'Ice melts into water. Water boils into steam.']]],
+    w: [{ type: 'order', prompt: 'How does ice change? Put it in order', items: ['ice (solid)', 'it melts', 'water (liquid)', 'it boils', 'steam (gas)'] }, { type: 'sort', prompt: 'Solid, liquid or gas?', zones: ['Solid', 'Liquid', 'Gas'], items: [['rock', 0], ['ice cube', 0], ['book', 0], ['water', 1], ['juice', 1], ['air', 2], ['steam', 2]] }],
+    q: [['Juice is a...', 'liquid', 'solid', 'gas', 'rock', 'It takes the shape of the cup.'],
+        ['Ice melts into...', 'water', 'steam', 'rock', 'air', 'It gets warm.']] },
+  { t: 'Goods and Services, Needs and Wants', s: 'Lily buys bread from the baker and visits the doctor. One is a good and one is a service!',
+    p: [['Goods and services', ['Goods are things we can buy and use: bread, clothes, toys.', 'Services are jobs people do for us: a doctor, a teacher, a bus driver.']],
+        ['Needs and wants', ['Needs: things we must have to live, like food, water, clothes and a home.', 'Wants: things we would like to have, like toys and sweets.']]],
+    w: [{ type: 'sort', prompt: 'Goods or services?', zones: ['Goods', 'Services'], items: [['bread', 0], ['shoes', 0], ['a book', 0], ['a doctor helps you', 1], ['a teacher teaches', 1], ['a bus driver drives', 1]] }],
+    q: [['A teacher gives us a...', 'service', 'good', 'want', 'toy', 'It is work done for us.'],
+        ['Which is a need?', 'food', 'a video game', 'candy', 'a toy car', 'We cannot live without it.']] },
+  { t: 'Communication Then and Now', s: 'Long ago, people sent letters that took many days. Today Lily can call her grandma in seconds!',
+    p: [['Long ago', ['People wrote letters on paper.', 'Later, people used the telephone at home.']],
+        ['Today', ['We use mobile phones, e-mail and video calls.', 'Messages arrive very fast.']]],
+    w: [{ type: 'order', prompt: 'From long ago to today', items: ['a letter on paper', 'a home telephone', 'a mobile phone', 'a video call'] }],
+    q: [['Which is the newest way to communicate?', 'a video call', 'a paper letter', 'a home telephone', 'a drum', 'We see each other on the screen.'],
+        ['Long ago, people sent messages by...', 'letters', 'e-mail', 'video calls', 'mobile phones', 'On paper.']] },
+  { t: 'Digital Safety for Kids', s: 'A pop-up message asks Lily for her address. What should she do? Let us learn to stay safe online!',
+    p: [['Stay safe', ['Use the computer with a parent or teacher.', 'Do not share your name, address, phone number or passwords.']],
+        ['Be kind and tell', ['Use kind words online.', 'If something online makes you feel upset, tell a grown-up you trust.']]],
+    w: [{ type: 'sort', prompt: 'Safe or not safe?', zones: ['Safe', 'Not safe'], items: [['Ask a parent before going online', 0], ['Use kind words', 0], ['Tell a teacher about a scary message', 0], ['Share your home address', 1], ['Tell a stranger your password', 1], ['Send your phone number', 1]] }],
+    q: [['If a stranger asks for your address online, you should...', 'not answer and tell a grown-up', 'send it fast', 'share your password too', 'send a photo', 'Keep personal information private.'],
+        ['Online, we should use...', 'kind words', 'mean words', 'other people\'s passwords', 'scary pictures', 'Be nice to others.']] },
+  { t: 'Teamwork', s: 'Lily\'s class wants to plant a garden. One child digs, one plants and one waters. Together they finish fast!',
+    p: [['Working together', ['Teamwork means working together to reach a goal.', 'Each person has a job.']],
+        ['Good team members', ['Listen to others.', 'Share and help.', 'Respect everyone\'s ideas.']]],
+    w: [{ type: 'sort', prompt: 'Good teamwork or not?', zones: ['Good teamwork', 'Not good teamwork'], items: [['listen to friends', 0], ['share the tools', 0], ['help each other', 0], ['shout at others', 1], ['do not let others help', 1], ['laugh at ideas', 1]] }],
+    q: [['Teamwork means...', 'working together', 'working alone', 'fighting', 'stopping work', 'Together!'],
+        ['A good team member...', 'listens to others', 'shouts at friends', 'takes everything', 'laughs at ideas', 'Respect and listen.']] }],
+  B: {
+    tf: [['Cairo is on the Nile.', true], ['Rain is called evaporation.', false, 'Rain is called precipitation.'], ['A solid keeps its shape.', true], ['A doctor is a good.', false, 'A doctor gives us a service.'], ['We should share our password online.', false, 'We should never share our password.'], ['Teamwork means working together.', true]],
+    fl: [['Water vapor cools and makes ___.', 'clouds', 'rocks', 'sand'], ['Steam is a ___.', 'gas', 'solid', 'liquid'], ['Bread is a ___.', 'good', 'service', 'want'], ['Today we can talk to people by ___ call.', 'video', 'paper', 'letter'], ['The Nile flows ___ to the Mediterranean Sea.', 'north', 'south', 'west']],
+    es: [['How do people use the Nile?', 'We use the Nile for drinking water, farming and boats.'], ['Name the stages of the water cycle.', 'Evaporation, condensation, precipitation and collection.'], ['Give one safety rule for the internet.', 'Do not share your address or phone number.'], ['Why is teamwork good?', 'We finish our work faster and help each other.']] } },
+
+/* ================= ICT: Term 1 ================= */
+'lict-1': { v: 'ICT Grade 2 Term 1 المنهج الجديد لغات', L: [
+  { t: 'Computer Parts and Lab Rules', s: 'Lily visits the computer lab for the first time. What are all these parts called? And what are the rules?',
+    p: [['Computer parts', ['Monitor (screen): shows pictures and words.', 'Keyboard: we type with it. Mouse: we point and click.', 'System unit (CPU): the brain of the computer. Speakers: we hear sounds. Printer: prints on paper.']],
+        ['Lab safety rules', ['Keep food and drinks away from the computer.', 'Sit up straight in front of the screen.', 'Turn the computer on and off the right way.']]],
+    w: [{ type: 'match', prompt: 'Match the part with its job', pairs: [['monitor', 'shows pictures and words'], ['keyboard', 'type letters'], ['mouse', 'point and click'], ['speakers', 'play sounds'], ['printer', 'print on paper']] }, { type: 'sort', prompt: 'Good rule or bad habit?', zones: ['Good rule', 'Bad habit'], items: [['Sit up straight', 0], ['Wash your hands first', 0], ['Turn off the computer the right way', 0], ['Drink juice near the keyboard', 1], ['Eat chips at the computer', 1], ['Pull out the cable to turn it off', 1]] }],
+    q: [['We use the ___ to type letters.', 'keyboard', 'mouse', 'monitor', 'printer', 'It has many keys.'],
+        ['Which part is the brain of the computer?', 'system unit (CPU)', 'speakers', 'mouse', 'printer', 'It does all the work inside.'],
+        ['In the computer lab we should...', 'keep drinks away', 'eat at the keyboard', 'run around', 'pull the cables', 'Water can damage computers.']] },
+  { t: 'Operating System and Files', s: 'Lily turns on the computer and sees many small pictures. These are icons! Let us make a folder for her work.',
+    p: [['The desktop', ['The desktop is the first screen we see.', 'Icons are small pictures. Double-click an icon to open it.', 'The Start menu shows the programs on the computer.']],
+        ['Folders and files', ['A file is our work, like a drawing.', 'A folder keeps our files tidy.', 'Name your file and press Save so you do not lose it.']]],
+    w: [{ type: 'order', prompt: 'Save your drawing in your own folder', items: ['Make a new folder.', 'Name the folder with your name.', 'Open your drawing.', 'Click Save.', 'Choose your folder and name the file.'] }],
+    q: [['Small pictures on the desktop are called...', 'icons', 'folders', 'printers', 'keys', 'Double-click them to open.'],
+        ['To keep our work, we click...', 'Save', 'Close', 'Delete', 'Print', 'Do not lose your work!'],
+        ['A ___ keeps our files tidy.', 'folder', 'speaker', 'mouse', 'monitor', 'Like a box for papers.']] },
+  { t: 'Drawing and Coloring with Paint', s: 'Lily wants to draw a garden on the computer. Paint has tools like a pencil, a brush and a bucket of color!',
+    p: [['Drawing tools', ['Pencil: draws thin lines. Brush: draws thick lines.', 'Eraser: wipes away mistakes.']],
+        ['Color and shapes', ['Fill with color: colors a closed shape with one click.', 'Shapes: draw a rectangle or an oval quickly.']]],
+    w: [{ type: 'paint' }],
+    q: [['Which tool wipes away a mistake?', 'Eraser', 'Brush', 'Pencil', 'Fill', 'It cleans the page.'],
+        ['To color the inside of a shape fast, use...', 'Fill with color', 'Eraser', 'Pencil', 'Save', 'One click fills it.']] },
+  { t: 'Logical Thinking: Step by Step', s: 'A cat wants to reach a star. Can you tell it the steps in the right order? That is how we program!',
+    p: [['Algorithms', ['An algorithm is a list of steps in order.', 'Example: wash your hands: turn on the tap, wet your hands, use soap, rinse, dry.']],
+        ['Programming with blocks', ['In Scratch Jr we join blocks to move a character.', 'Arrow blocks move right, left, up and down.', 'If the steps are wrong, we fix them and try again.']]],
+    w: [{ type: 'codegrid' }, { type: 'order', prompt: 'Put the steps for brushing teeth in order', items: ['Take the toothbrush.', 'Put toothpaste on it.', 'Brush your teeth.', 'Rinse your mouth.'] }],
+    q: [['An algorithm is...', 'steps in the right order', 'a computer part', 'a color', 'a game only', 'Step by step.'],
+        ['If our program does not work, we...', 'fix the steps and try again', 'turn off the computer', 'cry', 'give up', 'Programmers fix mistakes.']] }],
+  B: {
+    tf: [['The monitor shows pictures and words.', true], ['We can drink juice near the keyboard.', false, 'Keep food and drinks away from the computer.'], ['Icons are small pictures on the desktop.', true], ['The eraser draws thick lines.', false, 'The brush draws thick lines.'], ['An algorithm is a list of steps in order.', true], ['We hear sounds from the printer.', false, 'We hear sounds from the speakers.']],
+    fl: [['We point and click with the ___.', 'mouse', 'monitor', 'printer'], ['Click ___ to keep your work.', 'Save', 'Close', 'Delete'], ['A ___ keeps files tidy.', 'folder', 'speaker', 'brush'], ['The ___ tool colors a shape with one click.', 'Fill', 'Eraser', 'Pencil'], ['In Scratch Jr we join ___ to move a character.', 'blocks', 'apples', 'cables']],
+    es: [['Name three parts of a computer.', 'Monitor, keyboard and mouse.'], ['Write two rules for the computer lab.', 'Keep drinks away and sit up straight.'], ['How do you save your work?', 'Click Save, choose my folder and name the file.']] } },
+
+/* ================= ICT: Term 2 ================= */
+'lict-2': { v: 'ICT Grade 2 Term 2 المنهج الجديد لغات', L: [
+  { t: 'Typing and Word Processing', s: 'Lily wants to type a sentence about her school in Word. Where are the special keys?',
+    p: [['Using the keyboard', ['Use both hands on the keyboard.', 'Spacebar: makes a space between words. Enter: starts a new line.', 'Backspace: deletes the letter before the cursor. Caps Lock: types capital letters.']],
+        ['Word', ['We can type sentences in Word.', 'We can change the font size and the font color.']]],
+    w: [{ type: 'typing', text: 'I love my school.' }, { type: 'match', prompt: 'Match the key with its job', pairs: [['Spacebar', 'a space between words'], ['Enter', 'a new line'], ['Backspace', 'delete a letter'], ['Caps Lock', 'capital letters']] }],
+    q: [['Which key makes a space between words?', 'Spacebar', 'Enter', 'Backspace', 'Caps Lock', 'The longest key.'],
+        ['To delete a wrong letter, press...', 'Backspace', 'Enter', 'Spacebar', 'Caps Lock', 'It goes back.'],
+        ['In Word we can change the font...', 'size and color', 'smell', 'weight in kg', 'taste', 'Bigger, smaller, pink...']] },
+  { t: 'Simple Charts and Data', s: 'Lily asks her friends: Which pet do you like? She puts the answers in a table and makes a chart.',
+    p: [['Tables', ['A table puts data in rows and columns.', 'We type names in one column and numbers in another.']],
+        ['Simple charts', ['The computer can turn a table into a chart.', 'A bar chart shows which is the most and the least, like the bar graphs in Math.']]],
+    w: [{ type: 'bargraph', prompt: 'Our favorite pets. Build the chart from the table.', data: [['Cat', 5], ['Dog', 3], ['Fish', 2], ['Bird', 4]], ask: 'Cat is the most popular pet. Fish is the least.' }],
+    q: [['A table puts data in...', 'rows and columns', 'circles', 'songs', 'folders only', 'Lines across and down.'],
+        ['In a bar chart, the longest bar shows...', 'the most', 'the least', 'nothing', 'the title', 'Long means many.']] },
+  { t: 'Multimedia and Presentations', s: 'Lily makes a slide about her garden with a title, a picture and a bird sound. That is multimedia!',
+    p: [['Multimedia', ['Multimedia means using text, pictures and sound together.']],
+        ['Slides', ['A presentation is made of slides.', 'On a slide we add a title, a picture and sound, then show it to others.']]],
+    w: [{ type: 'slides' }],
+    q: [['Multimedia uses...', 'text, pictures and sound', 'only numbers', 'only paper', 'only a printer', 'Many kinds of media.'],
+        ['A presentation is made of...', 'slides', 'folders', 'keys', 'cables', 'We show them one by one.']] },
+  { t: 'Digital Safety and Internet Basics', s: 'Lily uses an educational website with her teacher. A message asks for her phone number. What should she do?',
+    p: [['Using the internet', ['Use educational websites with a parent or teacher.', 'Ask a grown-up before you click or download.']],
+        ['Being safe and kind', ['Do not share personal information: name, address, phone number.', 'Be kind online, and tell a grown-up if something makes you feel upset.']]],
+    w: [{ type: 'sort', prompt: 'Is it safe to share?', zones: ['OK to share', 'Keep private'], items: [['my favorite color', 0], ['my favorite animal', 0], ['my home address', 1], ['my phone number', 1], ['my password', 1], ['my full name', 1]] }],
+    q: [['Which information should you keep private?', 'your phone number', 'your favorite color', 'your favorite food', 'your favorite game', 'Strangers must not know it.'],
+        ['We use the internet with...', 'a parent or teacher', 'strangers', 'no one ever', 'a stranger\'s password', 'Ask a grown-up.']] }],
+  B: {
+    tf: [['Enter starts a new line.', true], ['Backspace makes capital letters.', false, 'Caps Lock makes capital letters.'], ['A table has rows and columns.', true], ['Multimedia uses only text.', false, 'Multimedia uses text, pictures and sound.'], ['We can share our address with strangers online.', false, 'We keep our address private.'], ['We can change the font color in Word.', true]],
+    fl: [['Press ___ to delete a letter.', 'Backspace', 'Enter', 'Spacebar'], ['A presentation is made of ___.', 'slides', 'keys', 'folders'], ['Keep your ___ number private.', 'phone', 'favorite', 'lucky'], ['A ___ chart shows the most and the least.', 'bar', 'pie', 'paint'], ['Use the internet with a parent or ___.', 'teacher', 'stranger', 'robot']],
+    es: [['Name two special keys and their jobs.', 'Spacebar makes a space. Enter starts a new line.'], ['What can you add to a slide?', 'A title, a picture and a sound.'], ['Write one internet safety rule.', 'Do not share my phone number or address.']] } }
+});
+
+</script>
+<script>
 /* ===== أدوات عامة وحالة التطبيق ===== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1476,26 +2184,59 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const pick = (a, n) => shuffle(a).slice(0, n);
 const arNum = n => String(n);
 
-const KEY = 'rayan-ss5-term1-v1';
-const S = (() => {
-  let d = {};
-  try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { }
-  return Object.assign({ xp: 0, lessons: {}, checks: {}, badges: [], examBest: 0, mapBest: 0, explored: [], tasks: {}, wdone: {}, sub: {}, mute: false, voice: true }, d);
-})();
+/* ===== ملفّا Rio & Lily: لكل طالب تقدّم منفصل وثيم خاص ===== */
+const PROFILES = {
+  rio: { id: 'rio', nick: 'Rio', name: 'ريان وليد', short: 'ريان', en: 'Rayan', grade: 'الصف الخامس الابتدائي لغات', g: 'الصف الخامس الابتدائي', nsub: 9, img: 'rayan', key: 'rio_progress', old: 'rayan-ss5-term1-v1', theme: '#065f46', she: false },
+  lily: { id: 'lily', nick: 'Lily', name: 'ليليان وليد', short: 'ليليان', en: 'Lilian', grade: 'الصف الثاني الابتدائي لغات', g: 'الصف الثاني الابتدائي', nsub: 8, img: 'lilian', key: 'lily_progress', theme: '#7c3aed', she: true }
+};
+const DEMO = !!window.DEMO_MODE;
+let PID = DEMO ? 'rio' : (() => { try { return PROFILES[localStorage.getItem('rl_profile')] ? localStorage.getItem('rl_profile') : 'rio'; } catch (e) { return 'rio'; } })();
+const P = () => PROFILES[PID];
+let KEY = DEMO ? 'rio_math_demo' : P().key;
+const freshState = () => ({ xp: 0, lessons: {}, checks: {}, badges: [], examBest: 0, mapBest: 0, explored: [], tasks: {}, wdone: {}, sub: {}, mute: false, voice: true });
+function readState(id) {
+  const pr = PROFILES[id]; let d = null;
+  try { d = JSON.parse(localStorage.getItem(DEMO ? KEY : pr.key)); if (!d && pr.old && !DEMO) { d = JSON.parse(localStorage.getItem(pr.old)); if (d) localStorage.setItem(pr.key, JSON.stringify(d)); } } catch (e) { }
+  return Object.assign(freshState(), d || {});
+}
+const S = readState(PID);
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } renderTop(); if (window.cloudPush) window.cloudPush(); }
+/* تخصيص النص للطالب الحالي: الاسم والتأنيث */
+function pz(t) {
+  t = String(t);
+  if (PID !== 'lily') return t;
+  return t.replace(/تلميح من ريان/g, 'تلميح من ليليان').replace(/سيقرأ ريان/g, 'ستقرأ ليليان').replace(/Rayan's hint/g, "Lily's hint").replace(/Indice de Rayan/g, 'Indice de Lily').replace(/يا بطل(?!ة)/g, 'يا بطلة').replace(/يا مستكشف(?!ة)/g, 'يا مستكشفة').replace(/أنت بطل(?!ة)/g, 'أنتِ بطلة');
+}
+function applyTheme() {
+  const r = document.documentElement; r.dataset.p = PID;
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = P().theme;
+}
+function setProfile(id) {
+  if (!PROFILES[id] || DEMO) return;
+  if (id !== PID) {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
+    PID = id; KEY = P().key; const n = readState(id);
+    for (const k of Object.keys(S)) delete S[k]; Object.assign(S, n);
+    setIMG();
+  }
+  try { localStorage.setItem('rl_profile', id); } catch (e) { }
+  applyTheme(); renderTop();
+}
 
-const LEVELS = ['مستكشف مبتدئ', 'رحالة صغير', 'مغامر الخرائط', 'حارس الكنوز', 'عالم الحضارة', 'بطل الدراسات'];
+const LEVELS_R = ['مستكشف مبتدئ', 'رحالة صغير', 'مغامر الخرائط', 'حارس الكنوز', 'عالم الحضارة', 'بطل الدراسات'];
+const LEVELS_L = ['نجمة صغيرة', 'مستكشفة مرحة', 'فراشة المعرفة', 'أميرة الحروف', 'عالمة صغيرة', 'بطلة Lily'];
 const level = () => Math.floor(S.xp / 150) + 1;
-const levelName = () => LEVELS[Math.min(level() - 1, LEVELS.length - 1)];
+const levelName = () => { const L = PID === 'lily' ? LEVELS_L : LEVELS_R; return L[Math.min(level() - 1, L.length - 1)]; };
 const doneCount = () => Object.values(S.lessons).filter(l => l.status === 'done').length;
 const examStars = () => S.examBest >= 27 ? 3 : S.examBest >= 21 ? 2 : S.examBest >= 15 ? 1 : 0;
 const stars = () => doneCount() + examStars() + Object.values(S.sub || {}).reduce((a, d) => a + Object.values(d.st || {}).filter(x => x === 'done').length + (d.best >= 18 ? 3 : d.best >= 14 ? 2 : d.best >= 10 ? 1 : 0), 0);
 const progressPct = () => Math.round(doneCount() / 11 * 100);
 
 /* ===== ريان: تبديل حالات الأفاتار ===== */
-const IMG = { welcome: 'assets/rayan-welcome.png', thinking: 'assets/rayan-thinking.png', celebrate: 'assets/rayan-celebrate.png' };
-Object.values(IMG).forEach(src => { const i = new Image(); i.src = src; });
-const mascotImg = (state = 'welcome', cls = '') => `<img class="mascot ${cls}" data-mascot data-state="${state}" src="${IMG[state]}" alt="ريان وليد">`;
+const IMG = {};
+function setIMG() { for (const st of ['welcome', 'thinking', 'celebrate']) { IMG[st] = `assets/${P().img}-${st}.png`; const i = new Image(); i.src = IMG[st]; } }
+setIMG();
+const mascotImg = (state = 'welcome', cls = '') => `<img class="mascot ${cls}" data-mascot data-state="${state}" src="${IMG[state]}" alt="${P().name}">`;
 function mascot(state) {
   $$('[data-mascot]').forEach(i => {
     if (i.dataset.state === state) return;
@@ -1503,17 +2244,17 @@ function mascot(state) {
     i.classList.remove('pop'); void i.offsetWidth; i.classList.add('pop');
   });
 }
-function say(text) { $$('[data-say]').forEach(b => { b.textContent = text; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }); }
+function say(text) { text = pz(text); $$('[data-say]').forEach(b => { b.textContent = text; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }); }
 
 /* ===== احتفال: نجوم ذهبية وقصاصات ===== */
 function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const box = document.createElement('div'); box.className = 'confetti';
-  const cols = ['#f5b301', '#ffd54f', '#1565c0', '#2e9d5b', '#e0662b', '#d63384'];
+  const lily = PID === 'lily', cols = lily ? ['#fbbf24', '#f472b6', '#ec4899', '#8b5cf6', '#db2777', '#fde68a'] : ['#f5b301', '#ffd54f', '#059669', '#10b981', '#e0662b', '#0ea5e9'];
   let h = '';
   for (let i = 0; i < 46; i++) {
-    const star = i % 3 === 0;
-    h += `<i class="${star ? 'st' : ''}" style="left:${Math.random() * 100}%;--d:${(Math.random() * 1.2 + 1.3).toFixed(2)}s;--x:${(Math.random() * 160 - 80) | 0}px;--r:${(Math.random() * 720) | 0}deg;background:${star ? 'none' : cols[i % cols.length]};animation-delay:${(Math.random() * .3).toFixed(2)}s">${star ? '★' : ''}</i>`;
+    const star = i % 3 === 0, heart = lily && i % 3 === 1;
+    h += `<i class="${star || heart ? 'st' : ''}${heart ? ' ht' : ''}" style="left:${Math.random() * 100}%;--d:${(Math.random() * 1.2 + 1.3).toFixed(2)}s;--x:${(Math.random() * 160 - 80) | 0}px;--r:${(Math.random() * 720) | 0}deg;background:${star || heart ? 'none' : cols[i % cols.length]};animation-delay:${(Math.random() * .3).toFixed(2)}s">${star ? '★' : heart ? '♥' : ''}</i>`;
   }
   box.innerHTML = h; document.body.appendChild(box);
   setTimeout(() => box.remove(), 3000);
@@ -1533,7 +2274,7 @@ function pickVoice(l) {
   return null;
 }
 function speechText(t, l) {
-  t = String(t).replace(/<[^>]+>/g, ' ').replace(/_{3,}|\.{4,}|…{2,}/g, l === 'ar' ? ' فراغ ' : l === 'fr' ? ' blanc ' : ' blank ');
+  t = pz(t).replace(/<[^>]+>/g, ' ').replace(/_{3,}|\.{4,}|…{2,}/g, l === 'ar' ? ' فراغ ' : l === 'fr' ? ' blanc ' : ' blank ');
   if (l !== 'ar') t = t.replace(/\([^)]*[\u0600-\u06FF][^)]*\)/g, '').replace(/[\u0600-\u06FF]+/g, '');
   t = t.replace(/[₀-₉]/g, d => '₀₁₂₃₄₅₆₇₈₉'.indexOf(d)).replace(/[✓✗•→⟵]/g, ' ');
   if (l === 'ar') t = t.replace(/(\d+)°\s*(\d+)'/g, '$1 درجة و $2 دقيقة').replace(/°/g, ' درجة').replace(/ق\.م/g, 'قبل الميلاد').replace(/(\d)\s*م(?=[\s.,،)]|$)/g, '$1 ميلادية').replace(/م³/g, 'متر مكعب').replace(/كم²/g, 'كيلومتر مربع').replace(/×/g, ' ضرب ').replace(/÷/g, ' على ').replace(/=/g, ' يساوي ').replace(/−/g, ' ناقص ');
@@ -1600,10 +2341,17 @@ function addXP(n, from) {
   document.body.appendChild(f); setTimeout(() => f.remove(), 1400);
 }
 function unitDone(u) { return UNITS.find(x => x.id === u).lessons.every(id => S.lessons[id]?.status === 'done'); }
+const badgeList = () => PID === 'lily' ? BADGES_L : BADGES;
 function checkBadges() {
+  if (DEMO) return;
   const earned = [];
   const termDone = id => [1, 2].some(t => CUR[id + '-' + t] && CUR[id + '-' + t].L.every((_, k) => S.sub[id + '-' + t]?.st?.[k] === 'done'));
-  const want = {
+  const anyDone = Object.values(S.sub).some(d => Object.values(d.st || {}).includes('done'));
+  const want = PID === 'lily' ? {
+    lfirst: anyDone, lmath: termDone('lmath'), leng: ['lcon', 'lconp', 'lodx'].some(termDone), lfr: termDone('lfr'), lar: termDone('lar'), ldis: termDone('ldis'), lict: termDone('lict'),
+    lexam: Object.values(S.sub).some(d => d.best >= 18), lstar: Object.values(S.sub).filter(d => d.best >= 18).length >= 3,
+    lall: [1, 2].some(t => SUBJECTS_L.every(x => CUR[x.id + '-' + t].L.every((_, k) => S.sub[x.id + '-' + t]?.st?.[k] === 'done')))
+  } : {
     geo: unitDone(1), hist: unitDone(2), treasure: unitDone(3),
     map: S.mapBest >= 8, exam: S.examBest >= 24,
     builder: ['king', 'timeline', 'project'].every(k => S.tasks[k]),
@@ -1611,18 +2359,19 @@ function checkBadges() {
     eng: ['con', 'conp', 'odx'].some(termDone), fr: termDone('fr'), ar: termDone('ar'), ss2: termDone('ss'),
     star: Object.values(S.sub).filter(d => d.best >= 18).length >= 3
   };
-  for (const b of BADGES) if (want[b.id] && !S.badges.includes(b.id)) { S.badges.push(b.id); earned.push(b); }
+  for (const b of badgeList()) if (want[b.id] && !S.badges.includes(b.id)) { S.badges.push(b.id); earned.push(b); }
   if (earned.length) { save(); setTimeout(() => toast('وسام جديد: ' + earned.map(b => b.n).join('، ') + '!'), 700); }
 }
 function toast(msg) {
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = pz(msg);
   document.body.appendChild(t); setTimeout(() => t.classList.add('in'), 20);
   setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 400); }, 3200);
 }
 
 /* ===== الشريط العلوي ===== */
 function renderTop() {
-  const x = $('#tXP'), s = $('#tStars'), m = $('#tMute');
+  const x = $('#tXP'), s = $('#tStars'), m = $('#tMute'), pf = $('#tProf');
+  if (pf) { pf.innerHTML = `<img src="assets/${P().img}-welcome.png" alt=""><span>${P().nick}</span>`; pf.title = 'تبديل الطالب: ' + P().name; }
   if (x) x.textContent = S.xp;
   if (s) s.textContent = stars();
   if (m) { m.setAttribute('aria-pressed', S.mute); m.innerHTML = S.mute ? ICON.mute : ICON.sound; }
@@ -1686,7 +2435,7 @@ function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.class
 /* ===== خريطة مصر الفيكتورية (إسقاط بسيط بخطوط الطول والعرض) ===== */
 const MW = 516, MH = 444;
 const PX = (lon, lat) => [+((lon - 24.4) * 40).toFixed(1), +((32.4 - lat) * 40).toFixed(1)];
-const P = a => a.map(([x, y]) => PX(x, y).join(',')).join(' ');
+const PPTS = a => a.map(([x, y]) => PX(x, y).join(',')).join(' ');
 const PATH = a => 'M' + a.map(([x, y]) => PX(x, y).join(',')).join('L');
 
 const COAST_N = [[25.15, 31.57], [25.9, 31.62], [27.24, 31.35], [28.0, 31.1], [28.95, 30.83], [29.5, 30.95], [29.9, 31.2], [30.0, 31.25], [30.37, 31.47], [30.8, 31.55], [31.1, 31.6], [31.5, 31.55], [31.85, 31.52], [32.32, 31.27], [32.8, 31.1], [33.2, 31.15], [33.8, 31.13], [34.22, 31.3]];
@@ -1715,18 +2464,18 @@ const LAKES = [[29.95, 31.12, 6, 3], [30.2, 31.27, 5, 3], [30.85, 31.47, 10, 3.5
 
 function egyptBase({ regions = false, labels = true, nile = true, land = '#f3dca6' } = {}) {
   let h = `<rect width="${MW}" height="${MH}" class="m-out"/>`;
-  h += `<polygon points="${P(MED)}" class="m-sea"/><polygon points="${P(RED)}" class="m-sea"/>`;
-  if (regions) for (const [k, r] of Object.entries(REGIONS)) h += `<polygon points="${P(r.poly)}" fill="${r.fill}" class="m-reg" data-reg="${k}"/>`;
-  else h += `<polygon points="${P(EGYPT)}" fill="${land}" class="m-land"/>`;
+  h += `<polygon points="${PPTS(MED)}" class="m-sea"/><polygon points="${PPTS(RED)}" class="m-sea"/>`;
+  if (regions) for (const [k, r] of Object.entries(REGIONS)) h += `<polygon points="${PPTS(r.poly)}" fill="${r.fill}" class="m-reg" data-reg="${k}"/>`;
+  else h += `<polygon points="${PPTS(EGYPT)}" fill="${land}" class="m-land"/>`;
   if (nile) {
-    h += `<polygon points="${P(DELTA)}" class="m-green"/><path d="${PATH(NILE)}" class="m-valley"/>`;
+    h += `<polygon points="${PPTS(DELTA)}" class="m-green"/><path d="${PATH(NILE)}" class="m-valley"/>`;
     h += `<circle cx="${PX(30.8, 29.3)[0]}" cy="${PX(30.8, 29.3)[1]}" r="9" class="m-green"/>`;
-    h += `<polygon points="${P(NASSER)}" class="m-lake"/>`;
+    h += `<polygon points="${PPTS(NASSER)}" class="m-lake"/>`;
     h += `<path d="${PATH(NILE)}" class="m-river"/><path d="${PATH(ROSETTA)}" class="m-river"/><path d="${PATH(DAMIETTA)}" class="m-river"/><path d="${PATH(YOUSSEF)}" class="m-river thin"/>`;
     h += `<ellipse cx="${PX(30.55, 29.47)[0]}" cy="${PX(30.55, 29.47)[1]}" rx="6" ry="2.5" class="m-lake"/>`;
     for (const [lo, la, rx, ry] of LAKES) { const [x, y] = PX(lo, la); h += `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" class="m-lake"/>`; }
   }
-  h += `<polygon points="${P(EGYPT)}" class="m-border"/>`;
+  h += `<polygon points="${PPTS(EGYPT)}" class="m-border"/>`;
   if (labels) {
     h += `<text x="${PX(27.6, 32.05)[0]}" y="${PX(27.6, 32.05)[1]}" class="m-sealab">البحر المتوسط</text>`;
     h += `<text x="${PX(36.25, 24.3)[0]}" y="${PX(36.25, 24.3)[1]}" class="m-sealab" transform="rotate(-52 ${PX(36.25, 24.3).join(' ')})">البحر الأحمر</text>`;
@@ -2524,13 +3273,14 @@ longdiv: {
   init(r, w, c) {
     let steps = [], k = 0;
     const make = () => {
-      const d = rnd(3, 9), n = rnd(100, 999), s = String(n); steps = [`${n} ÷ ${d}`]; let cur = 0, q = '';
+      const d = w.two ? rnd(11, 35) : rnd(3, 9), n = w.two ? rnd(250, 999) : rnd(100, 999), s = String(n); steps = [`${n} ÷ ${d}`]; let cur = 0, q = '';
       for (const ch of s) {
         cur = cur * 10 + +ch; const qd = Math.floor(cur / d);
+        if (!q && !qd) { steps.push(`Bring down ${ch} → ${cur}. ${cur} is less than ${d}, so bring down the next digit too.`); continue; }
         steps.push(`Bring down ${ch} → ${cur}. Divide: ${cur} ÷ ${d} = ${qd}. Multiply: ${qd} × ${d} = ${qd * d}. Subtract: ${cur} − ${qd * d} = ${cur - qd * d}.`);
         q += qd; cur -= qd * d;
       }
-      const Q = +q; steps.push(`Answer: ${Q} R ${cur}. Check: ${Q} × ${d} + ${cur} = ${n} ✓ (Dividend = Quotient × Divisor + Remainder)`);
+      const Q = +q || 0; steps.push(`Answer: ${Q} R ${cur}. Check: ${Q} × ${d} + ${cur} = ${n} ✓ (Dividend = Quotient × Divisor + Remainder)`);
       k = 0; draw();
     };
     const draw = () => { $('.ld', r).innerHTML = steps.slice(0, k + 1).map((s, i) => `<p class="${i === k ? 'cur' : ''}">${s}</p>`).join(''); $('.ldstep', r).disabled = k >= steps.length - 1; };
@@ -2773,6 +3523,190 @@ pyramid: {
 
 </script>
 <script>
+/* ===== رسوم تفاعلية لمسار ليليان (الصف الثاني) ===== */
+const SVGI = {
+  sun: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="8" fill="#fbbf24"/><g stroke="#f59e0b" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g></svg>',
+  tree: '<svg viewBox="0 0 40 40"><rect x="17" y="24" width="6" height="12" fill="#92400e"/><circle cx="20" cy="17" r="12" fill="#22c55e"/></svg>',
+  cat: '<svg viewBox="0 0 40 40"><path d="M8 14l3-9 6 6h6l6-6 3 9v12a12 10 0 0 1-24 0z" fill="#f59e0b"/><circle cx="15" cy="20" r="2" fill="#1f2937"/><circle cx="25" cy="20" r="2" fill="#1f2937"/><path d="M18 26q2 2 4 0" stroke="#1f2937" fill="none" stroke-width="1.5"/></svg>',
+  star: '<svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1.5-9 8.5 2.5 12L20 30l-10.5 6 2.5-12-9-8.5L15 14z" fill="#fbbf24"/></svg>',
+  rock: '<svg viewBox="0 0 40 40"><path d="M6 30l5-14 10-6 11 7 3 13z" fill="#9ca3af"/></svg>'
+};
+Object.assign(W2, {
+
+/* ---------- المال المصري: كوّن المبلغ ---------- */
+coins: {
+  html: () => `<p class="lead">Make the price with Egyptian money. Tap the notes and coins.</p><div class="mtarget"></div><div class="mtray"></div><div class="mnotes"></div><div class="row"><button class="btn ghost mund">Undo</button><b class="mtot"></b><span class="muted mcount"></span></div>`,
+  init(r, w, c) {
+    const V = [1, 5, 10, 20, 50, 100, 200], G = shuffle([['A pen', 15], ['A story book', 35], ['A lunch box', 50], ['A toy car', 75], ['A football', 120], ['A school bag', 160]]).slice(0, 3), goals = G.map(g => g[1]), item = G.map(g => g[0]); let k = 0, got = [];
+    $('.mnotes', r).innerHTML = V.map(v => `<button class="money ${v < 5 ? 'coin' : ''}" data-v="${v}">${v} LE</button>`).join('');
+    const draw = () => {
+      const tot = got.reduce((a, b) => a + b, 0);
+      $('.mtarget', r).innerHTML = `<b>${item[k]}</b> costs <b class="price">${goals[k]} LE</b>`;
+      $('.mtray', r).innerHTML = got.map(v => `<span class="money sm ${v < 5 ? 'coin' : ''}">${v}</span>`).join('') || '<span class="muted">Your money goes here</span>';
+      $('.mtot', r).textContent = `Total: ${tot} LE`; $('.mcount', r).textContent = `${k + 1} / ${goals.length}`;
+      if (tot === goals[k]) { tone('ok'); mascot('celebrate'); if (S.voice) speak(`${tot} pounds. Well done!`, 'en'); setTimeout(() => { mascot('welcome'); got = []; if (++k < goals.length) draw(); else c.done(); }, 1100); }
+      else if (tot > goals[k]) { shake($('.mtray', r)); mascot('thinking'); }
+    };
+    $('.mnotes', r).onclick = e => { const b = e.target.closest('.money'); if (!b || k >= goals.length) return; got.push(+b.dataset.v); tone('tap'); draw(); };
+    $('.mund', r).onclick = () => { got.pop(); draw(); };
+    draw();
+  }
+},
+
+/* ---------- القيمة المكانية حتى 999 ---------- */
+hto: {
+  html: () => `<p class="lead">Build the number with hundreds, tens and ones.</p><div class="htarget"></div><div class="hcols">${['Hundreds', 'Tens', 'Ones'].map((n, i) => `<div class="hcol" data-c="${i}"><h5>${n}</h5><div class="hblocks"></div><div class="row"><button class="btn ghost sm" data-m="${i}">−</button><b class="hn">0</b><button class="btn sm" data-p="${i}">+</button></div></div>`).join('')}</div><p class="lead hres"></p>`,
+  init(r, w, c) {
+    const goals = shuffle([347, 509, 862, 615, 230, 974]).slice(0, 3), v = [0, 0, 0]; let k = 0;
+    const draw = () => {
+      const n = v[0] * 100 + v[1] * 10 + v[2];
+      $('.htarget', r).innerHTML = `Show <b class="price" dir="ltr">${goals[k]}</b> <span class="muted">(${k + 1} / 3)</span>`;
+      $$('.hcol', r).forEach((col, i) => { $('.hn', col).textContent = v[i]; $('.hblocks', col).innerHTML = Array.from({ length: v[i] }, () => `<i class="b${i}"></i>`).join(''); });
+      $('.hres', r).innerHTML = `${v[0]} hundreds + ${v[1]} tens + ${v[2]} ones = <b dir="ltr">${n}</b>`;
+      if (n === goals[k]) { tone('ok'); mascot('celebrate'); if (S.voice) speak(`${n}`, 'en'); setTimeout(() => { mascot('welcome'); v.fill(0); if (++k < 3) draw(); else c.done(); }, 1100); }
+    };
+    r.addEventListener('click', e => { const p = e.target.closest('[data-p]'), m = e.target.closest('[data-m]'); if (!p && !m) return; const i = +(p || m).dataset[p ? 'p' : 'm']; v[i] = Math.max(0, Math.min(9, v[i] + (p ? 1 : -1))); tone('tap'); draw(); });
+    draw();
+  }
+},
+
+/* ---------- المصفوفات والأعداد الزوجية والفردية ---------- */
+arrays: {
+  html: () => `<p class="lead aq"></p><div class="row"><span>Rows</span><button class="btn ghost sm" data-d="r-">−</button><b class="ar">1</b><button class="btn sm" data-d="r+">+</button><span>Columns</span><button class="btn ghost sm" data-d="c-">−</button><b class="ac">1</b><button class="btn sm" data-d="c+">+</button></div><div class="agrid"></div><p class="lead aeq" dir="ltr"></p>`,
+  init(r, w, c) {
+    const goals = [6, 8, 12]; let k = 0, R = 1, Cc = 1;
+    const draw = () => {
+      const n = R * Cc;
+      $('.aq', r).innerHTML = `Make an array with <b>${goals[k]}</b> stars. <span class="muted">(${k + 1} / 3)</span>`;
+      $('.ar', r).textContent = R; $('.ac', r).textContent = Cc;
+      $('.agrid', r).style.gridTemplateColumns = `repeat(${Cc}, 28px)`; $('.agrid', r).innerHTML = Array.from({ length: n }, () => '<i>★</i>').join('');
+      $('.aeq', r).textContent = `${R} rows of ${Cc} = ${Array(R).fill(Cc).join(' + ')} = ${n}  (${n % 2 ? 'odd' : 'even'})`;
+      if (n === goals[k]) { tone('ok'); mascot('celebrate'); if (S.voice) speak(`${R} rows of ${Cc} make ${n}. ${n} is an even number.`, 'en'); setTimeout(() => { mascot('welcome'); if (++k < 3) { R = 1; Cc = 1; draw(); } else c.done(); }, 1300); }
+    };
+    r.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const d = b.dataset.d; if (d === 'r+') R = Math.min(5, R + 1); if (d === 'r-') R = Math.max(1, R - 1); if (d === 'c+') Cc = Math.min(6, Cc + 1); if (d === 'c-') Cc = Math.max(1, Cc - 1); tone('tap'); draw(); });
+    draw();
+  }
+},
+
+/* ---------- الكسور: نصف وثلث وربع ---------- */
+fracshape: {
+  html: () => `<p class="lead fq"></p><div class="fshapes"></div><p class="note">Equal parts only! Tap one part of the right shape.</p>`,
+  init(r, w, c) {
+    const NAME = { 2: 'one half (1/2)', 3: 'one third (1/3)', 4: 'one quarter (1/4)' }, goals = shuffle([2, 3, 4]); let k = 0;
+    const circle = n => { let h = ''; for (let i = 0; i < n; i++) { const a1 = i / n * 2 * Math.PI - Math.PI / 2, a2 = (i + 1) / n * 2 * Math.PI - Math.PI / 2; h += `<path data-part d="M50,50 L${50 + 44 * Math.cos(a1)},${50 + 44 * Math.sin(a1)} A44,44 0 ${n === 1 ? 1 : 0},1 ${50 + 44 * Math.cos(a2)},${50 + 44 * Math.sin(a2)} Z"/>`; } return h; };
+    const rect = (parts) => { let x = 6, h = ''; parts.forEach(p => { h += `<rect data-part x="${x}" y="20" width="${88 * p}" height="60"/>`; x += 88 * p; }); return h; };
+    const draw = () => {
+      const g = goals[k];
+      $('.fq', r).innerHTML = `Color <b>${NAME[g]}</b> of a shape. <span class="muted">(${k + 1} / 3)</span>`;
+      const opts = shuffle([{ n: g, svg: k % 2 ? circle(g) : rect(Array(g).fill(1 / g)) }, { n: 0, svg: rect(g === 2 ? [.7, .3] : g === 3 ? [.5, .25, .25] : [.4, .2, .2, .2]) }, { n: g === 4 ? 2 : g + 1, svg: circle(g === 4 ? 2 : g + 1) }]);
+      $('.fshapes', r).innerHTML = opts.map(o => `<svg viewBox="0 0 100 100" class="fsh" data-n="${o.n}">${o.svg}</svg>`).join('');
+    };
+    r.addEventListener('click', e => {
+      const p = e.target.closest('[data-part]'); if (!p) return; const sh = p.closest('.fsh');
+      if (+sh.dataset.n === goals[k]) { p.classList.add('on'); tone('ok'); mascot('celebrate'); if (S.voice) speak(`Yes! This is ${NAME[goals[k]].split(' (')[0]}.`, 'en'); setTimeout(() => { mascot('welcome'); if (++k < 3) draw(); else c.done(); }, 1100); }
+      else { p.classList.add('bad'); setTimeout(() => p.classList.remove('bad'), 600); shake(sh); mascot('thinking'); }
+    });
+    draw();
+  }
+},
+
+/* ---------- الرسوم البيانية بالأعمدة ---------- */
+bargraph: {
+  html: (w) => `<p class="lead">${esc(w.prompt || 'Use the tally chart to build the bar graph.')}</p><table class="tally"><tr>${w.data.map(([n]) => `<th>${esc(n)}</th>`).join('')}</tr><tr>${w.data.map(([, v]) => `<td>${'|'.repeat(v).replace(/\|\|\|\|\|/g, '<s>||||</s> ')}</td>`).join('')}</tr></table><div class="bg"></div><button class="btn chk">Check</button><p class="lead res"></p>`,
+  init(r, w, c) {
+    const v = w.data.map(() => 0), max = 6;
+    const draw = () => { $('.bg', r).innerHTML = w.data.map(([n], i) => `<div class="bgc"><button class="btn sm" data-p="${i}">+</button><div class="bgbar"><i style="height:${v[i] / max * 100}%"></i></div><b>${v[i]}</b><small>${esc(n)}</small><button class="btn ghost sm" data-m="${i}">−</button></div>`).join(''); };
+    r.addEventListener('click', e => { const p = e.target.closest('[data-p]'), m = e.target.closest('[data-m]'); if (!p && !m) return; const i = +(p || m).dataset[p ? 'p' : 'm']; v[i] = Math.max(0, Math.min(max, v[i] + (p ? 1 : -1))); tone('tap'); draw(); });
+    $('.chk', r).onclick = () => { const ok = w.data.every(([, x], i) => v[i] === x); $('.res', r).textContent = ok ? c.t.allRight + ' ' + (w.ask || '') : c.t.tryAgain; if (ok) { if (S.voice && w.ask) speak(w.ask, 'en'); c.done(); } else { tone('bad'); mascot('thinking'); } };
+    draw();
+  }
+},
+
+/* ---------- برنامج الرسام ---------- */
+paint: {
+  html: () => `<p class="lead">Draw a picture! Use at least 3 tools: Pencil, Brush, Eraser, Fill, Shapes.</p><div class="ptools">${[['pencil', 'Pencil'], ['brush', 'Brush'], ['eraser', 'Eraser'], ['fill', 'Fill'], ['rect', 'Rectangle'], ['oval', 'Oval']].map(([k, n], i) => `<button class="btn ghost sm ${i ? '' : 'on'}" data-tool="${k}">${n}</button>`).join('')}</div><div class="pcols">${['#1f2937', '#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#ffffff'].map((c, i) => `<button class="pc ${i ? '' : 'on'}" data-col="${c}" style="background:${c}" aria-label="color ${c}"></button>`).join('')}</div><canvas class="pcan" width="600" height="400"></canvas><p class="muted puse"></p>`,
+  init(r, w, c) {
+    const cv = $('.pcan', r), x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 600, 400);
+    let tool = 'pencil', col = '#1f2937', down = false, st = null, snap = null; const used = new Set();
+    const pt = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * 600 / b.width, (e.clientY - b.top) * 400 / b.height]; };
+    const note = () => { $('.puse', r).textContent = `Tools used: ${[...used].join(', ') || 'none yet'}`; if (used.size >= 3 && !r._done) { r._done = 1; c.done(); } };
+    const fill = (sx, sy) => {
+      const im = x.getImageData(0, 0, 600, 400), d = im.data, i0 = (Math.round(sy) * 600 + Math.round(sx)) * 4, t = [d[i0], d[i0 + 1], d[i0 + 2]];
+      const f = [parseInt(col.slice(1, 3), 16), parseInt(col.slice(3, 5), 16), parseInt(col.slice(5, 7), 16)]; if (t.every((v, j) => Math.abs(v - f[j]) < 8)) return;
+      const q = [[Math.round(sx), Math.round(sy)]], seen = new Uint8Array(600 * 400);
+      while (q.length) { const [px, py] = q.pop(); if (px < 0 || py < 0 || px >= 600 || py >= 400) continue; const p = py * 600 + px; if (seen[p]) continue; seen[p] = 1; const i = p * 4; if (Math.abs(d[i] - t[0]) + Math.abs(d[i + 1] - t[1]) + Math.abs(d[i + 2] - t[2]) > 60) continue; d[i] = f[0]; d[i + 1] = f[1]; d[i + 2] = f[2]; q.push([px + 1, py], [px - 1, py], [px, py + 1], [px, py - 1]); }
+      x.putImageData(im, 0, 0);
+    };
+    cv.addEventListener('pointerdown', e => {
+      e.preventDefault(); cv.setPointerCapture(e.pointerId); const [px, py] = pt(e); used.add(tool); note();
+      if (tool === 'fill') { fill(px, py); tone('tap'); return; }
+      down = true; st = [px, py]; snap = x.getImageData(0, 0, 600, 400); x.beginPath(); x.moveTo(px, py);
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!down) return; e.preventDefault(); const [px, py] = pt(e);
+      x.lineCap = x.lineJoin = 'round'; x.strokeStyle = tool === 'eraser' ? '#fff' : col; x.lineWidth = tool === 'pencil' ? 3 : tool === 'brush' ? 14 : tool === 'eraser' ? 26 : 4;
+      if (tool === 'rect' || tool === 'oval') { x.putImageData(snap, 0, 0); x.beginPath(); if (tool === 'rect') x.rect(st[0], st[1], px - st[0], py - st[1]); else x.ellipse((st[0] + px) / 2, (st[1] + py) / 2, Math.abs(px - st[0]) / 2, Math.abs(py - st[1]) / 2, 0, 0, 7); x.stroke(); }
+      else { x.lineTo(px, py); x.stroke(); }
+    });
+    const up = () => { down = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    $('.ptools', r).onclick = e => { const b = e.target.closest('[data-tool]'); if (!b) return; tool = b.dataset.tool; $$('[data-tool]', r).forEach(z => z.classList.toggle('on', z === b)); tone('tap'); if (S.voice) speak(b.textContent, 'en'); };
+    $('.pcols', r).onclick = e => { const b = e.target.closest('[data-col]'); if (!b) return; col = b.dataset.col; $$('.pc', r).forEach(z => z.classList.toggle('on', z === b)); tone('tap'); };
+    note();
+  }
+},
+
+/* ---------- الخوارزميات: أوامر خطوة بخطوة ---------- */
+codegrid: {
+  html: () => `<p class="lead">Help the cat reach the star! Add arrow blocks in order, then press Go.</p><div class="cgwrap"><div class="cgr"></div><div><div class="cprog"></div><div class="cblocks">${[['R', '➡', 'Right'], ['L', '⬅', 'Left'], ['U', '⬆', 'Up'], ['D', '⬇', 'Down']].map(([k, a, n]) => `<button class="cblk" data-b="${k}" aria-label="${n}">${a}<small>${n}</small></button>`).join('')}</div><div class="row"><button class="btn" data-go>Go ▶</button><button class="btn ghost" data-clr>Clear</button><span class="muted clv"></span></div></div></div><p class="lead cres"></p>`,
+  init(r, w, c) {
+    const LV = [{ s: [0, 2], g: [3, 2], rocks: [] }, { s: [0, 3], g: [3, 0], rocks: [[1, 1], [2, 2], [1, 0]] }, { s: [0, 0], g: [3, 3], rocks: [[1, 0], [1, 1], [3, 1], [2, 3]] }];
+    let k = 0, prog = [], pos, busy = false; const D = { R: [1, 0], L: [-1, 0], U: [0, -1], D: [0, 1] }, A = { R: '➡', L: '⬅', U: '⬆', D: '⬇' };
+    const draw = () => { const L = LV[k]; let h = ''; for (let y = 0; y < 4; y++) for (let x2 = 0; x2 < 4; x2++) { const isR = L.rocks.some(q => q[0] === x2 && q[1] === y); h += `<div class="cc">${pos[0] === x2 && pos[1] === y ? SVGI.cat : L.g[0] === x2 && L.g[1] === y ? SVGI.star : isR ? SVGI.rock : ''}</div>`; } $('.cgr', r).innerHTML = h; $('.cprog', r).innerHTML = prog.map(b => `<span class="cblk sm">${A[b]}</span>`).join('') || '<span class="muted">Your program</span>'; $('.clv', r).textContent = `Level ${k + 1} / 3`; };
+    const reset = () => { pos = LV[k].s.slice(); draw(); };
+    $('.cblocks', r).onclick = e => { const b = e.target.closest('[data-b]'); if (!b || busy || prog.length >= 10) return; prog.push(b.dataset.b); tone('tap'); draw(); };
+    $('[data-clr]', r).onclick = () => { if (busy) return; prog = []; $('.cres', r).textContent = ''; reset(); };
+    $('[data-go]', r).onclick = async () => {
+      if (busy || !prog.length) return; busy = true; reset(); const L = LV[k];
+      for (const b of prog) { await new Promise(z => setTimeout(z, 420)); const nx = pos[0] + D[b][0], ny = pos[1] + D[b][1]; if (nx < 0 || ny < 0 || nx > 3 || ny > 3 || L.rocks.some(q => q[0] === nx && q[1] === ny)) { shake($('.cgr', r)); $('.cres', r).textContent = 'Oops! A rock or the edge is in the way. Fix your steps.'; mascot('thinking'); busy = false; return; } pos = [nx, ny]; tone('tap'); draw(); }
+      busy = false;
+      if (pos[0] === L.g[0] && pos[1] === L.g[1]) { $('.cres', r).textContent = 'The cat reached the star! Your algorithm works.'; tone('ok'); mascot('celebrate'); if (S.voice) speak('Great algorithm!', 'en'); setTimeout(() => { mascot('welcome'); prog = []; $('.cres', r).textContent = ''; if (++k < LV.length) reset(); else c.done(); }, 1300); }
+      else { $('.cres', r).textContent = 'Not there yet. Add or change some steps.'; mascot('thinking'); }
+    };
+    reset();
+  }
+},
+
+/* ---------- الكتابة على لوحة المفاتيح وتنسيق الخط ---------- */
+typing: {
+  html: (w) => `<p class="lead">Type this sentence. Use Caps Lock or Shift for the capital letter, Spacebar between words, and Backspace to fix mistakes.</p><p class="tmodel" dir="ltr">${esc(w.text)}</p><textarea class="tin" rows="2" dir="ltr" spellcheck="false" autocomplete="off"></textarea><div class="row"><span>Font size</span><button class="btn ghost sm" data-fs="-">A−</button><button class="btn ghost sm" data-fs="+">A+</button><span>Color</span>${['#1f2937', '#db2777', '#7c3aed', '#16a34a'].map(c => `<button class="pc" data-fc="${c}" style="background:${c}" aria-label="font color"></button>`).join('')}</div><p class="lead tres"></p>`,
+  init(r, w, c) {
+    const ta = $('.tin', r); let fs = 18, styled = false, typed = false;
+    const chk = () => { const ok = ta.value.trim() === w.text; if (ok && !typed) { typed = true; tone('ok'); mascot('celebrate'); if (S.voice) speak(w.text, 'en'); } $('.tres', r).textContent = !typed ? `${ta.value.length} / ${w.text.length} letters` : styled ? c.t.allRight : 'Now change the font size or color.'; if (typed && styled && !r._d) { r._d = 1; c.done(); } };
+    ta.addEventListener('input', chk);
+    r.addEventListener('click', e => { const f = e.target.closest('[data-fs]'), cc = e.target.closest('[data-fc]'); if (f) { fs = Math.max(14, Math.min(34, fs + (f.dataset.fs === '+' ? 4 : -4))); ta.style.fontSize = fs + 'px'; styled = true; tone('tap'); chk(); } if (cc) { ta.style.color = cc.dataset.fc; styled = true; tone('tap'); chk(); } });
+    chk();
+  }
+},
+
+/* ---------- عرض تقديمي بسيط: نص وصورة وصوت ---------- */
+slides: {
+  html: () => `<p class="lead">Make one slide: write a title, add a picture and add a sound.</p><div class="sldwrap"><div class="sld"><h4 class="stitle">Click to add title</h4><div class="spic"></div><span class="ssnd"></span></div><div class="sctl"><label class="col">Title<input class="sin" maxlength="30" dir="ltr" placeholder="My Garden"></label><div><b>Picture</b><div class="row">${['sun', 'tree', 'cat', 'star'].map(k => `<button class="btn ghost sm sp" data-pic="${k}" aria-label="${k}">${SVGI[k]}</button>`).join('')}</div></div><div><b>Sound</b><div class="row"><button class="btn ghost sm" data-snd="bell">Bell</button><button class="btn ghost sm" data-snd="clap">Clap</button></div></div><button class="btn" data-show>▶ Show the slide</button></div></div><p class="lead sres"></p>`,
+  init(r, w, c) {
+    const st = { t: '', p: '', s: '' };
+    const ok = () => st.t && st.p && st.s;
+    $('.sin', r).addEventListener('input', e => { st.t = e.target.value.trim(); $('.stitle', r).textContent = st.t || 'Click to add title'; });
+    r.addEventListener('click', e => {
+      const p = e.target.closest('[data-pic]'), s = e.target.closest('[data-snd]'), sh = e.target.closest('[data-show]');
+      if (p) { st.p = p.dataset.pic; $('.spic', r).innerHTML = SVGI[st.p]; tone('tap'); }
+      if (s) { st.s = s.dataset.snd; $('.ssnd', r).textContent = '♪ ' + s.textContent; tone('ok'); }
+      if (sh) { if (!ok()) { $('.sres', r).textContent = 'Add a title, a picture and a sound first.'; shake(sh); return; } $('.sld', r).classList.remove('play'); void $('.sld', r).offsetWidth; $('.sld', r).classList.add('play'); tone('ok'); if (S.voice) speak(st.t, 'en'); $('.sres', r).textContent = 'Your slide has text, a picture and a sound. That is multimedia!'; if (!r._d) { r._d = 1; c.done(); } }
+    });
+  }
+}
+});
+
+</script>
+<script>
 /* ===== الشاشات والتنقل ===== */
 const view = () => $('#view');
 let cleanup = null;
@@ -2782,10 +3716,13 @@ function route() {
   stopSpeak();
   const h = (location.hash || '#home').slice(1);
   const m = h.match(/^lesson-(\d+)$/), g = h.match(/^(sub|les|test)-([a-z]+)-([12])(?:-(\d+))?$/);
-  const subj = g ? SUBJECTS.find(s => s.id === g[2]) : null;
+  const subj = g ? ALLSUB().find(s => s.id === g[2]) : null;
+  if (subj && !DEMO) { const owner = SUBJECTS.includes(subj) ? 'rio' : 'lily'; if (owner !== PID) setProfile(owner); }
+  if (!DEMO && (m || ['ss1', 'map', 'exam', 'tasks'].includes(h)) && PID !== 'rio') setProfile('rio');
   const lang = subj ? subj.lang : 'ar';
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  const navKey = h === 'map' || h === 'badges' ? h : 'home';
+  if (h !== 'profiles') applyTheme();
+  const navKey = h === 'map' || h === 'badges' || h === 'profiles' ? h : 'home';
   $$('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + navKey));
   if (m && LESSONS[m[1]]) lessonScreen(+m[1]);
   else if (g && subj && CUR[g[2] + '-' + g[3]]) { const key = g[2] + '-' + g[3]; if (g[1] === 'sub') subjectScreen(subj, +g[3]); else if (g[1] === 'les') genLesson(subj, +g[3], +g[4] || 0); else genExamStart(subj, +g[3]); }
@@ -2794,10 +3731,21 @@ function route() {
   else if (h === 'exam') examScreen();
   else if (h === 'tasks') tasksScreen();
   else if (h === 'badges') badgesScreen();
+  else if (h === 'profiles' && !DEMO) profilesScreen();
+  else if (DEMO) demoHome();
   else hubScreen();
   window.scrollTo(0, 0);
 }
-const bubble = (txt, state = 'welcome') => `<div class="guide">${mascotImg(state)}<p class="bubble" data-say>${esc(txt)}</p></div>`;
+const bubble = (txt, state = 'welcome') => `<div class="guide">${mascotImg(state)}<p class="bubble" data-say>${esc(pz(txt))}</p></div>`;
+
+/* ---------- شاشة اختيار البطل ---------- */
+function profilesScreen() {
+  document.documentElement.dataset.p = 'both';
+  const card = pr => { const st = readState(pr.id), n = Object.values(st.sub || {}).reduce((a, d) => a + Object.values(d.st || {}).filter(x => x === 'done').length, 0) + Object.values(st.lessons || {}).filter(l => l.status === 'done').length;
+    return `<button class="pcard ${pr.id}" data-pick="${pr.id}"><img src="assets/${pr.img}-welcome.png" alt=""><span class="pinfo"><b dir="ltr">${pr.nick}</b><strong>${pr.name}</strong><small>${pr.grade}</small><small>${pr.nsub} مواد • ترم أول وثانٍ</small><span class="pst">${ICON.bolt}${st.xp} نقطة • ${n} درس مكتمل</span></span><span class="go">ادخل</span></button>`; };
+  view().innerHTML = `<section class="picker"><img class="plogo" src="assets/logo.png" alt="Rio & Lily"><h1>أكاديمية <bdi>Rio &amp; Lily</bdi> التعليمية</h1><p class="muted">مين هيذاكر دلوقتي؟ اختر البطل.</p><div class="pcards">${card(PROFILES.rio)}${card(PROFILES.lily)}</div></section>`;
+  $$('[data-pick]').forEach(b => b.onclick = () => { setProfile(b.dataset.pick); tone('ok'); go('home'); });
+}
 
 /* ---------- الشاشة الرئيسية ---------- */
 let homeUnit = 1;
@@ -2810,11 +3758,11 @@ function ssHome() {
     ${mascotImg('welcome', 'heroimg')}
     <div class="herotxt">
       <p class="hello" data-say>أهلاً بك يا مستكشف الجغرافيا والتاريخ! جاهز لمغامرة جديدة؟</p>
-      <h1>${STUDENT}</h1>
+      <h1>${P().name}</h1>
       <p class="lvl">المستوى ${level()}: ${levelName()}</p>
       <div class="progress"><i style="width:${progressPct()}%"></i></div>
       <p class="muted">أنجزت ${progressPct()}% من المنهج (${doneCount()} من 11 درساً)</p>
-      <div class="stats"><span>${ICON.star}<b>${stars()}</b> نجمة</span><span>${ICON.bolt}<b>${S.xp}</b> نقطة</span><span><b>${S.badges.length}</b> من ${BADGES.length} أوسمة</span></div>
+      <div class="stats"><span>${ICON.star}<b>${stars()}</b> نجمة</span><span>${ICON.bolt}<b>${S.xp}</b> نقطة</span><span><b>${S.badges.length}</b> من ${badgeList().length} أوسمة</span></div>
       <button class="btn ghost" id="installBtn" hidden>ثبّت التطبيق على الهاتف</button>
     </div>
   </section>
@@ -2921,7 +3869,7 @@ function finishLesson(id, btn) {
   celebrate('رائع! أنهيت الدرس وحصلت على نجمة ذهبية!');
   checkBadges();
   const all = UNITS.flatMap(u => u.lessons), nx = all.find(x => S.lessons[x]?.status !== 'done');
-  $('#fin').innerHTML = `<div class="fin-done"><div class="bigstar">${ICON.star}</div><p class="lead">أحسنت يا ${STUDENT}! أكملت درس «${esc(LESSONS[id].title)}».</p>${nx ? `<a class="btn" href="#lesson-${nx}">الدرس التالي: ${esc(LESSONS[nx].title)}</a>` : '<a class="btn" href="#exam">أكملت كل الدروس! ادخل محاكي الامتحان</a>'}</div>`;
+  $('#fin').innerHTML = `<div class="fin-done"><div class="bigstar">${ICON.star}</div><p class="lead">أحسنت يا ${P().name}! أكملت درس «${esc(LESSONS[id].title)}».</p>${nx ? `<a class="btn" href="#lesson-${nx}">الدرس التالي: ${esc(LESSONS[nx].title)}</a>` : '<a class="btn" href="#exam">أكملت كل الدروس! ادخل محاكي الامتحان</a>'}</div>`;
 }
 
 /* ---------- معمل الخرائط ---------- */
@@ -3075,8 +4023,8 @@ function examResult(score, log) {
     <div class="panel"><h4>مراجعة الإجابات</h4><ol class="review">${log.map(l => `<li class="${l.pts === l.m ? 'ok' : 'no'}"><span>${esc(l.q)}</span><b>${l.pts}/${l.m}</b>${l.note && l.pts < l.m ? `<small>${esc(l.note)}</small>` : ''}</li>`).join('')}</ol></div>`;
   celebrate('رائع! أنهيت الامتحان يا بطل!');
   drawCert(score, grade).then(url => {
-    $('#certBox').innerHTML = `<img src="${url}" alt="شهادة تقدير ${STUDENT}">`;
-    $('#certSave').onclick = () => saveImage(url, 'شهادة-تقدير-ريان-وليد.png');
+    $('#certBox').innerHTML = `<img src="${url}" alt="شهادة تقدير ${P().name}">`;
+    $('#certSave').onclick = () => saveImage(url, 'certificate-rayan-social-studies.png');
     $('#certPrint').onclick = () => printImage(url);
   });
   $('#again').onclick = () => runExam(makeExam());
@@ -3087,24 +4035,30 @@ const loadImg = src => new Promise(r => { const i = new Image(); i.onload = () =
 async function fontsReady() { try { await Promise.all([document.fonts.load('800 40px Cairo'), document.fonts.load('600 24px Cairo')]); } catch (e) { } }
 async function drawCert(score, grade, total = 30, subj = 'الدراسات الاجتماعية • الترم الأول') {
   await fontsReady();
+  const lily = PID === 'lily' && !DEMO, she = lily;
+  const K = lily ? { bg: '#fff5fb', frame: '#db2777', inner: '#8b5cf6', dot2: '#f472b6', title: '#7c3aed', name: '#db2777', score: '#8b5cf6', grade: '#be185d' }
+    : { bg: '#fffaf0', frame: '#c9971c', inner: '#059669', dot2: '#059669', title: '#065f46', name: '#c9971c', score: '#059669', grade: '#2e7d32' };
   const c = document.createElement('canvas'); c.width = 1400; c.height = 990; const x = c.getContext('2d');
-  x.fillStyle = '#fffaf0'; x.fillRect(0, 0, 1400, 990);
-  x.strokeStyle = '#c9971c'; x.lineWidth = 18; x.strokeRect(30, 30, 1340, 930); x.lineWidth = 3; x.strokeStyle = '#059669'; x.strokeRect(62, 62, 1276, 866);
-  for (let i = 0; i < 26; i++) { x.fillStyle = i % 2 ? '#059669' : '#c9971c'; x.beginPath(); x.arc(100 + i * 48, 940, 5, 0, 7); x.fill(); }
+  x.fillStyle = K.bg; x.fillRect(0, 0, 1400, 990);
+  x.strokeStyle = K.frame; x.lineWidth = 18; x.strokeRect(30, 30, 1340, 930); x.lineWidth = 3; x.strokeStyle = K.inner; x.strokeRect(62, 62, 1276, 866);
+  for (let i = 0; i < 26; i++) { x.fillStyle = i % 2 ? K.dot2 : (lily ? '#fbbf24' : '#c9971c'); x.beginPath(); x.arc(100 + i * 48, 940, 5, 0, 7); x.fill(); }
+  if (lily) for (let i = 0; i < 18; i++) starAt(x, 120 + Math.random() * 1160, 90 + Math.random() * 60, 6 + Math.random() * 7, i % 2 ? '#fbbf24' : '#f9a8d4');
   x.direction = 'rtl'; x.textAlign = 'center'; const C = 820, M = 720, F = 'Cairo, Tajawal, sans-serif';
   const T = (t, y, f, col) => { x.font = f + ' ' + F; x.fillStyle = col; x.fillText(t, C, y, M); };
-  T('شهادة تقدير', 185, '800 78px', '#065f46');
-  T('تُمنح هذه الشهادة للبطل المستكشف', 255, '600 30px', '#334');
-  T(STUDENT, 370, '800 92px', '#c9971c');
-  T('لاجتيازه محاكي امتحان: ' + subj, 450, '600 30px', '#334');
-  T('الصف الخامس الابتدائي • العام الدراسي 2026 / 2027', 500, '600 28px', '#334');
-  x.direction = 'ltr'; T(`${score} / ${total}`, 610, '800 66px', '#059669'); x.direction = 'rtl';
-  T('التقدير: ' + grade, 680, '700 40px', '#2e7d32');
+  const who = DEMO ? (window.demoName || 'طالب الصف الخامس') : P().name;
+  T('شهادة تقدير', 185, '800 78px', K.title);
+  T(she ? 'تُمنح هذه الشهادة للبطلة المستكشفة' : DEMO ? 'تُمنح هذه الشهادة للطالب المتميز' : 'تُمنح هذه الشهادة للبطل المستكشف', 255, '600 30px', '#334');
+  T(who, 370, '800 92px', K.name);
+  T((she ? 'لاجتيازها' : 'لاجتيازه') + ' محاكي امتحان: ' + subj, 450, '600 30px', '#334');
+  T((DEMO ? 'الصف الخامس الابتدائي' : P().g) + ' • العام الدراسي 2026 / 2027', 500, '600 28px', '#334');
+  x.direction = 'ltr'; T(`${score} / ${total}`, 610, '800 66px', K.score); x.direction = 'rtl';
+  T('التقدير: ' + grade, 680, '700 40px', K.grade);
   const pr = score / total, st = pr >= .9 ? 3 : pr >= .7 ? 2 : pr >= .5 ? 1 : 0;
-  for (let i = 0; i < 3; i++) starAt(x, C - 90 + i * 90, 735, 26, i < st ? '#f5b301' : '#ddd');
+  for (let i = 0; i < 3; i++) starAt(x, C - 90 + i * 90, 735, 26, i < st ? (lily ? '#fbbf24' : '#f5b301') : '#ddd');
   T('التاريخ: ' + new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }), 805, '600 26px', '#556');
-  T('أكاديمية ريان التعليمية', 850, '700 26px', '#556');
-  const img = await loadImg(IMG.celebrate); if (img) { const h = 560, w = img.width * h / img.height; x.drawImage(img, 80, 300, w, h); }
+  T(DEMO ? 'مشروع ريان وليد • نسخة تجريبية للرياضيات' : 'أكاديمية Rio & Lily التعليمية', 850, '700 26px', '#556');
+  const img = await loadImg(IMG.celebrate); if (img) { const h = 520, w = img.width * h / img.height; x.drawImage(img, 90, 340, w, h); }
+  const lg = DEMO ? null : await loadImg('assets/logo.png'); if (lg) x.drawImage(lg, 96, 96, 190, 190);
   return c.toDataURL('image/png');
 }
 function starAt(x, cx, cy, r, col) { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; x.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); } x.closePath(); x.fillStyle = col; x.fill(); }
@@ -3154,7 +4108,7 @@ function taskKing(box) {
     x.font = '700 30px Cairo, Tajawal, sans-serif'; x.fillText('العصر: ' + K.era, 300, 485);
     x.font = '600 26px Cairo, Tajawal, sans-serif'; wrap(x, 'أهم أعماله: ' + K.d, 300, 545, 480, 40);
     const msg = ($('#kMsg')?.value || '').trim(); if (msg) { x.font = 'italic 600 24px Cairo, Tajawal, sans-serif'; wrap(x, '«' + msg + '»', 300, 680, 480, 36); }
-    x.font = '600 20px Cairo, Tajawal, sans-serif'; x.fillText('تصميم: ' + STUDENT, 300, 770);
+    x.font = '600 20px Cairo, Tajawal, sans-serif'; x.fillText('تصميم: ' + P().name, 300, 770);
   }
   $('#kk').onclick = e => { const b = e.target.closest('button'); if (b) { st.k = +b.dataset.k; sync(); } };
   $('#kc').onclick = e => { const b = e.target.closest('button'); if (b) { st.crown = b.dataset.c; sync(); } };
@@ -3206,15 +4160,19 @@ function taskProject(box) {
 /* ---------- الأوسمة ---------- */
 function badgesScreen() {
   mascot('welcome');
-  const BC = { geo: '#c2410c', hist: '#b7791f', treasure: '#2e8b57', map: '#7b3fa0', exam: '#f5b301', builder: '#d63384', sci: '#2e9d5b', math: '#b45309', ict: '#6a3fb5', eng: '#e0662b', fr: '#2747a8', ar: '#9c2f2f', ss2: '#b7791f', star: '#f5b301' };
-  view().innerHTML = `<div class="pagehead">${bubble(S.badges.length ? `جمعت ${S.badges.length} أوسمة! استمر يا بطل.` : 'أكمل الدروس والتحديات لتجمع الأوسمة!')}<div><h2>أوسمة ${STUDENT}</h2><p class="muted">المستوى ${level()}: ${levelName()} • ${S.xp} نقطة • ${stars()} نجمة</p></div></div>
-  <div class="badges">${BADGES.map(b => { const on = S.badges.includes(b.id); return `<div class="badge ${on ? 'on' : ''}"><svg viewBox="0 0 100 110"><path d="M30,0 L50,30 L70,0 Z" fill="${on ? '#d63b3b' : '#bbb'}"/><circle cx="50" cy="62" r="40" fill="${on ? BC[b.id] : '#c8ccd2'}"/><circle cx="50" cy="62" r="31" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/><path d="M50,40 l6.5,13.2 14.5,2.1 -10.5,10.2 2.5,14.5 -13,-6.8 -13,6.8 2.5,-14.5 -10.5,-10.2 14.5,-2.1z" fill="${on ? '#ffe082' : '#e6e8eb'}"/></svg><b>${b.n}</b><small>${b.d}</small></div>`; }).join('')}</div>
-  <div class="panel"><h4>إحصائيات</h4><div class="bars">${UNITS.map(u => { const d = u.lessons.filter(id => S.lessons[id]?.status === 'done').length; return `<div class="bar"><span>${u.short}</span><div><i style="width:${d / u.lessons.length * 100}%;background:${u.color}"></i></div><b>${d}/${u.lessons.length}</b></div>`; }).join('')}
-  ${SUBJECTS.filter(x => x.id !== 'ss').map(x => `<div class="bar"><span>${x.n}</span><div><i style="width:${(subPct(x.id, 1) + subPct(x.id, 2)) / 2}%;background:${x.c}"></i></div><b>${(subPct(x.id, 1) + subPct(x.id, 2)) / 2}%</b></div>`).join('')}<div class="bar"><span>أفضل امتحان دراسات</span><div><i style="width:${S.examBest / 30 * 100}%"></i></div><b>${S.examBest}/30</b></div><div class="bar"><span>تحدي الخريطة</span><div><i style="width:${S.mapBest * 10}%"></i></div><b>${S.mapBest}/10</b></div></div></div>
-  <div class="panel"><h4>الحساب والمزامنة</h4><p class="muted">سجّل الدخول بنفس حساب جوجل على الموقع وعلى التطبيق، فيظهر نفس التقدم على كل الأجهزة.</p><div data-acct class="acctbox light"></div></div>
-  <div class="panel"><button class="btn ghost danger" id="reset">بدء المنهج من جديد</button><div id="rc"></div></div>`;
+  const lily = PID === 'lily';
+  const BC = { geo: '#c2410c', hist: '#b7791f', treasure: '#2e8b57', map: '#7b3fa0', exam: '#f5b301', builder: '#d63384', sci: '#2e9d5b', math: '#b45309', ict: '#6a3fb5', eng: '#e0662b', fr: '#2747a8', ar: '#9c2f2f', ss2: '#b7791f', star: '#f5b301',
+    lfirst: '#f472b6', lmath: '#db2777', leng: '#8b5cf6', lfr: '#6366f1', lar: '#be185d', ldis: '#ec4899', lict: '#a855f7', lexam: '#fbbf24', lstar: '#f59e0b', lall: '#c026d3' };
+  const list = badgeList();
+  const avgOf = x => (subPct(x.id, 1) + subPct(x.id, 2)) / 2;
+  view().innerHTML = `<div class="pagehead">${bubble(S.badges.length ? `جمعت ${S.badges.length} أوسمة! استمر يا بطل.` : 'أكمل الدروس والتحديات لتجمع الأوسمة!')}<div><h2>أوسمة ${P().name}</h2><p class="muted">${P().grade} • المستوى ${level()}: ${levelName()} • ${S.xp} نقطة • ${stars()} نجمة</p><a class="btn ghost" href="#profiles">تبديل الطالب</a></div></div>
+  <div class="badges">${list.map(b => { const on = S.badges.includes(b.id); return `<div class="badge ${on ? 'on' : ''}"><svg viewBox="0 0 100 110"><path d="M30,0 L50,30 L70,0 Z" fill="${on ? (lily ? '#db2777' : '#d63b3b') : '#bbb'}"/><circle cx="50" cy="62" r="40" fill="${on ? BC[b.id] : '#c8ccd2'}"/><circle cx="50" cy="62" r="31" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/><path d="M50,40 l6.5,13.2 14.5,2.1 -10.5,10.2 2.5,14.5 -13,-6.8 -13,6.8 2.5,-14.5 -10.5,-10.2 14.5,-2.1z" fill="${on ? '#ffe082' : '#e6e8eb'}"/></svg><b>${b.n}</b><small>${b.d}</small></div>`; }).join('')}</div>
+  <div class="panel"><h4>إحصائيات</h4><div class="bars">${lily ? '' : UNITS.map(u => { const d = u.lessons.filter(id => S.lessons[id]?.status === 'done').length; return `<div class="bar"><span>${u.short}</span><div><i style="width:${d / u.lessons.length * 100}%;background:${u.color}"></i></div><b>${d}/${u.lessons.length}</b></div>`; }).join('')}
+  ${SUBJ().filter(x => x.id !== 'ss').map(x => `<div class="bar"><span>${x.n}</span><div><i style="width:${avgOf(x)}%;background:${x.c}"></i></div><b>${avgOf(x)}%</b></div>`).join('')}${lily ? '' : `<div class="bar"><span>أفضل امتحان دراسات</span><div><i style="width:${S.examBest / 30 * 100}%"></i></div><b>${S.examBest}/30</b></div><div class="bar"><span>تحدي الخريطة</span><div><i style="width:${S.mapBest * 10}%"></i></div><b>${S.mapBest}/10</b></div>`}</div></div>
+  <div class="panel"><h4>الحساب والمزامنة</h4><p class="muted">سجّل الدخول بنفس حساب جوجل على الموقع وعلى التطبيق، فيظهر تقدم ريان وليليان على كل الأجهزة.</p><div data-acct class="acctbox light"></div></div>
+  <div class="panel"><button class="btn ghost danger" id="reset">بدء منهج ${P().name} من جديد</button><div id="rc"></div></div>`;
   accountUI();
-  $('#reset').onclick = () => { $('#rc').innerHTML = `<p class="lead">سيتم مسح كل النقاط والنجوم والأوسمة. هل أنت متأكد؟</p><div class="row"><button class="btn danger" id="rYes">نعم، امسح</button><button class="btn ghost" id="rNo">إلغاء</button></div>`; $('#rNo').onclick = () => $('#rc').innerHTML = ''; $('#rYes').onclick = () => { for (const k of Object.keys(S)) delete S[k]; const keep = { mute: S.mute, voice: S.voice }; Object.assign(S, { xp: 0, lessons: {}, checks: {}, badges: [], examBest: 0, mapBest: 0, explored: [], tasks: {}, wdone: {}, sub: {}, resetAt: Date.now() }, keep); save(); push(true); go('home'); }; };
+  $('#reset').onclick = () => { $('#rc').innerHTML = `<p class="lead">سيتم مسح كل نقاط ونجوم وأوسمة ${P().name} فقط. هل أنت متأكد؟</p><div class="row"><button class="btn danger" id="rYes">نعم، امسح</button><button class="btn ghost" id="rNo">إلغاء</button></div>`; $('#rNo').onclick = () => $('#rc').innerHTML = ''; $('#rYes').onclick = () => { const keep = { mute: S.mute, voice: S.voice }; for (const k of Object.keys(S)) delete S[k]; Object.assign(S, freshState(), { resetAt: Date.now() }, keep); save(); push(true); go('home'); }; };
 }
 
 
@@ -3236,6 +4194,10 @@ const I18 = {
     exIntro: 'Cet examen ressemble au vrai examen. Prends ton temps !', exStart: 'Nouvel examen', best: 'Meilleur score', exParts: ['Choisis la bonne réponse', 'Vrai ou faux avec correction', 'Complète', 'Questions'], mark1: '1 point', mark2: '2 points', tfQ: 'Mets (✓) ou (✗) et corrige :', yes: '✓ Vrai', no: '✗ Faux', corrQ: 'Choisis la correction :', showModel: 'Montre les réponses', whichModel: 'Quelle est la bonne réponse ?', writeHere: 'Écris ta réponse ici ou dans ton cahier :', ansIs: 'Réponse : ', result: 'Voir le résultat', score: 'Ton score', review: 'Révision', again: 'Nouvel examen', certSave: 'Enregistrer l\'image', print: 'Imprimer', typeAns: 'Écris la réponse', submit: 'Valider', selfQ: 'Tu as écrit la même idée ?', selfY: 'Oui (1 point)', selfN: 'Non (0)', grades: ['Excellent', 'Très bien', 'Bien', 'Passable', 'À revoir'], cert: 'Certificat', longPress: 'Sur le téléphone, appuie longtemps sur le certificat pour l\'enregistrer.' }
 };
 const avImg = s => `<img class="av" src="assets/${s.av}.png" alt="">`;
+const SUBJ = () => PID === 'lily' ? SUBJECTS_L : SUBJECTS;
+const ALLSUB = () => SUBJECTS.concat(typeof SUBJECTS_L === 'undefined' ? [] : SUBJECTS_L);
+const exMix = key => Object.assign({ mc: 6, tf: 4, fl: 4, es: 3 }, CUR[key].X || {});
+const exTotal = key => { const x = exMix(key); return x.mc + x.tf + x.fl + 2 * x.es; };
 const stOf = (key, k) => S.sub[key]?.st?.[k] || 'new';
 const subDone = key => CUR[key] ? CUR[key].L.filter((_, k) => stOf(key, k) === 'done').length : 0;
 function subPct(id, t) {
@@ -3248,23 +4210,23 @@ function sub(key) { S.sub[key] = S.sub[key] || { st: {}, step: {}, ck: {}, best:
 let hubTerm = 1;
 function hubScreen() {
   mascot('welcome');
-  const all = SUBJECTS.map(s => subPct(s.id, hubTerm)), avg = Math.round(all.reduce((a, b) => a + b, 0) / all.length);
+  const all = SUBJ().map(s => subPct(s.id, hubTerm)), avg = Math.round(all.reduce((a, b) => a + b, 0) / all.length);
   view().innerHTML = `
   <section class="hero">
     ${mascotImg('welcome', 'heroimg')}
     <div class="herotxt">
-      <p class="hello" data-say>أهلاً بك يا بطل! اختر مادة ونبدأ المغامرة.</p>
-      <h1>${STUDENT}</h1>
-      <p class="lvl">أكاديمية ريان التعليمية • الصف الخامس • المستوى ${level()}: ${levelName()}</p>
+      <p class="hello" data-say>${pz('أهلاً بك يا بطل! اختر مادة ونبدأ المغامرة.')}</p>
+      <h1>${P().name} <bdi class="nick">${P().nick}</bdi></h1>
+      <p class="lvl">${P().grade} • المستوى ${level()}: ${levelName()}</p>
       <div class="progress"><i style="width:${avg}%"></i></div>
       <p class="muted">أنجزت ${avg}% من مواد الترم ${hubTerm === 1 ? 'الأول' : 'الثاني'}</p>
-      <div class="stats"><span>${ICON.star}<b>${stars()}</b> نجمة</span><span>${ICON.bolt}<b>${S.xp}</b> نقطة</span><a href="#badges"><b>${S.badges.length}</b> من ${BADGES.length} أوسمة</a></div>
+      <div class="stats"><span>${ICON.star}<b>${stars()}</b> نجمة</span><span>${ICON.bolt}<b>${S.xp}</b> نقطة</span><a href="#badges"><b>${S.badges.length}</b> من ${badgeList().length} أوسمة</a></div>
       <button class="btn ghost" id="installBtn" hidden>ثبّت التطبيق على الهاتف</button>
     </div>
     <div data-acct class="acctbox wide"></div>
   </section>
   <div class="seg term" role="tablist"><button data-t="1" class="${hubTerm === 1 ? 'on' : ''}">الترم الأول</button><button data-t="2" class="${hubTerm === 2 ? 'on' : ''}">الترم الثاني</button></div>
-  <section class="subjects">${SUBJECTS.map((s, i) => {
+  <section class="subjects">${SUBJ().map((s, i) => {
     const href = s.id === 'ss' && hubTerm === 1 ? '#ss1' : `#sub-${s.id}-${hubTerm}`, n = s.id === 'ss' && hubTerm === 1 ? 11 : CUR[s.id + '-' + hubTerm].L.length;
     return `<a class="scard" href="${href}" style="--sc:${s.c}" dir="${s.lang === 'ar' ? 'rtl' : 'ltr'}">${avImg(s)}<div><b>${s.n}</b><small><bdi>${s.sub}</bdi> • ${n} ${s.lang === 'ar' ? 'دروس' : s.lang === 'fr' ? 'leçons' : 'lessons'}</small><div class="progress small"><i style="width:${all[i]}%"></i></div><span class="pct">${all[i]}%</span></div></a>`;
   }).join('')}</section>`;
@@ -3281,7 +4243,7 @@ function subjectScreen(s, t) {
   <div class="lhead" style="--uc:${s.c}"><a href="#home" class="iconbtn" aria-label="${T.back}">${ICON.back}</a><div><small>${t === 1 ? 'Term 1 • الترم الأول' : 'Term 2 • الترم الثاني'}</small><h2>${s.n}</h2></div>${avImg(s)}</div>
   <div class="progress"><i style="width:${subPct(s.id, t)}%"></i></div>
   <div class="lessons">${C.L.map((L, k) => { const st = stOf(key, k); return `<a class="lcard ${st}" href="#les-${key}-${k}" style="--uc:${s.c}"><span class="ln">${k + 1}</span><div><b>${esc(L.t)}</b></div><span class="state ${st}">${st === 'done' ? ICON.star : ''}${T.status[st]}</span></a>`; }).join('')}</div>
-  <a class="btn big wide" href="#test-${key}">${ICON.exam} ${T.exam} • ${T.best}: ${d.best} / 20</a>`;
+  <a class="btn big wide" href="#test-${key}">${ICON.exam} ${T.exam} • ${T.best}: ${d.best} / ${exTotal(key)}</a>`;
 }
 
 /* ---------- الدرس العام ---------- */
@@ -3348,11 +4310,12 @@ function genCheck(stage, s, key, k, ci, onOK) {
   if (solved) return onOK();
   $$('.opt', stage).forEach(b => b.onclick = () => {
     if (b.textContent === a) { $$('.opt', stage).forEach(x => x.disabled = true); b.classList.add('right'); $('#hint', stage).hidden = true; d.ck[ck] = 1; save(); addXP(10, b); celebrate(T.sayOK[ci % 3]); onOK(); }
-    else { b.classList.add('wrong'); shake(b); mascot('welcome'); const h = $('#hint', stage); h.hidden = false; h.innerHTML = `<b>${T.hint}</b> ${esc(hint)}`; say(T.sayBad); narrate(hint, s.lang); setTimeout(() => mascot('thinking'), 2200); }
+    else { b.classList.add('wrong'); shake(b); mascot('welcome'); const h = $('#hint', stage); h.hidden = false; h.innerHTML = `<b>${esc(pz(T.hint))}</b> ${esc(hint)}`; say(T.sayBad); narrate(hint, s.lang); setTimeout(() => mascot('thinking'), 2200); }
   });
 }
 
 /* ---------- مولد مسائل الرياضيات ---------- */
+const certName = () => DEMO ? (window.demoName || '') : P().name;
 const gcdN = (a, b) => b ? gcdN(b, a % b) : a;
 const fr = (n, d) => { const g = gcdN(Math.abs(n), Math.abs(d)); return `${n / g}/${d / g}`.replace(/\/1$/, ''); };
 function parseAns(s) {
@@ -3361,9 +4324,30 @@ function parseAns(s) {
   m = s.match(/^(-?\d+)\/(\d+)$/); if (m) return m[1] / m[2];
   return s === '' ? NaN : +s;
 }
-function mathProblems(t) {
+function mathProblems(t, n = 3) {
   const P = [];
-  if (t === 1) {
+  if (t === 'demo') {
+    const a = rnd(112, 489), b = rnd(13, 48); P.push([`${a} × ${b} = ?`, a * b]);
+    const dv = rnd(12, 35), q = rnd(11, 39), rm = rnd(1, dv - 1); P.push([`${q * dv + rm} ÷ ${dv} = ? R ?  Write the quotient only.`, q]);
+    const dv2 = rnd(3, 9), q2 = rnd(105, 260), rm2 = rnd(1, dv2 - 1); P.push([`${q2 * dv2 + rm2} ÷ ${dv2}: what is the remainder?`, rm2]);
+    const c = rnd(21, 64), e = rnd(21, 49); P.push([`Use the distributive property: ${c} × ${e} = ${c} × ${e - e % 10} + ${c} × ${e % 10} = ?`, c * e]);
+  } else if (t === 'l1') {
+    const a = rnd(125, 468), b = rnd(126, 399); P.push([`${a} + ${b} = ?`, a + b]);
+    const c = rnd(512, 940), d = rnd(118, 386); P.push([`${c} − ${d} = ?`, c - d]);
+    const h = rnd(1, 9), tn = rnd(0, 9), o = rnd(0, 9); P.push([`${h} hundreds + ${tn} tens + ${o} ones = ?`, h * 100 + tn * 10 + o]);
+    const x = rnd(3, 9); P.push([`Double ${x} = ?`, 2 * x]);
+    const m = rnd(1, 9); P.push([`${m} + ? = 10`, 10 - m]);
+    const cm = rnd(2, 5); P.push([`${cm} m = ? cm`, cm * 100]);
+    const kg = rnd(2, 5); P.push([`${kg} kg = ? g`, kg * 1000]);
+  } else if (t === 'l2') {
+    const n1 = rnd(2, 5), v1 = [5, 10, 20][rnd(0, 2)]; P.push([`${n1} notes of ${v1} LE = ? LE`, n1 * v1]);
+    const r = rnd(2, 5), cl = rnd(2, 5); P.push([`An array has ${r} rows of ${cl}. How many in all?`, r * cl]);
+    const t1 = rnd(11, 98); P.push([`Round ${t1} to the nearest 10.`, Math.round(t1 / 10) * 10]);
+    const t2 = rnd(110, 980); P.push([`Round ${t2} to the nearest 100.`, Math.round(t2 / 100) * 100]);
+    const a = rnd(215, 560), b = rnd(118, 399); P.push([`${a} + ${b} = ?`, a + b]);
+    const c = rnd(500, 900), d = rnd(120, 480); P.push([`${c} − ${d} = ?`, c - d]);
+    const w = [2, 4][rnd(0, 1)] * rnd(2, 6); P.push([`1/2 of ${w} = ?`, w / 2]);
+  } else if (t === 1) {
     const a = rnd(100, 999) / 100, b = rnd(10, 99) / 10; P.push([`${a} + ${b} = ?`, +(a + b).toFixed(3)]);
     const c = rnd(100, 999) / 1000, p = [10, 100, 1000][rnd(0, 2)]; P.push([`${c} × ${p} = ?`, +(c * p).toFixed(3)]);
     const x = rnd(120, 980), y = rnd(12, 48); P.push([`${x} × ${y} = ?`, x * y]);
@@ -3379,35 +4363,35 @@ function mathProblems(t) {
     const tot = [20, 40, 60, 80][rnd(0, 3)], pc = [25, 50, 10][rnd(0, 2)]; P.push([`A pie chart shows ${pc}% of ${tot} students like football. How many students?`, tot * pc / 100]);
     const q = [1, 2, 3][rnd(0, 2)]; P.push([`${q}/4 of an hour = ? minutes`, q * 15]);
   }
-  return shuffle(P).slice(0, 3);
+  return t === 'demo' ? P.slice(0, n) : shuffle(P).slice(0, n);
 }
 
 /* ---------- محاكي الامتحان العام (20 درجة) ---------- */
 function makeGenExam(s, t) {
-  const C = CUR[s.id + '-' + t], B = C.B, Q = [];
-  const mcqs = C.L.flatMap(L => L.q.map(q => ({ q: q[0], a: q[1], o: shuffle(q.slice(1, -1)) })));
-  pick(mcqs, 6).forEach(m => Q.push({ sec: 0, t: 'mc', m: 1, ...m }));
-  pick(B.tf, 4).forEach(([q, v, c]) => { const w = pick(B.tf.filter(x => x[2] && x[2] !== c).map(x => x[2]), 2); Q.push({ sec: 1, t: 'tf', m: 1, q, v, c, w }); });
-  pick(B.fl, 4).forEach(([q, a, ...w]) => Q.push({ sec: 2, t: 'mc', m: 1, q, a, o: shuffle([a, ...w]) }));
-  if (B.gen) mathProblems(B.gen).forEach(([q, a]) => Q.push({ sec: 3, t: 'num', m: 2, q, a }));
-  else pick(B.es, 3).forEach(([q, a]) => Q.push({ sec: 3, t: 'essay', m: 2, q, a, o: shuffle([a, ...pick(B.es.filter(x => x[1] !== a), 2).map(x => x[1])]) }));
+  const C = CUR[s.id + '-' + t], B = C.B, Q = [], X = exMix(s.id + '-' + t);
+  const mcqs = (B.mc || []).map(q => ({ q: q[0], a: q[1], o: shuffle(q.slice(1, -1)) })).concat(C.L.flatMap(L => L.q.map(q => ({ q: q[0], a: q[1], o: shuffle(q.slice(1, -1)) }))));
+  pick(mcqs, X.mc).forEach(m => Q.push({ sec: 0, t: 'mc', m: 1, ...m }));
+  pick(B.tf, X.tf).forEach(([q, v, c]) => { const w = pick(B.tf.filter(x => x[2] && x[2] !== c).map(x => x[2]), 2); Q.push({ sec: 1, t: 'tf', m: 1, q, v, c, w }); });
+  pick(B.fl, X.fl).forEach(([q, a, ...w]) => Q.push({ sec: 2, t: 'mc', m: 1, q, a, o: shuffle([a, ...w]) }));
+  if (B.gen) mathProblems(B.gen, X.es).forEach(([q, a]) => Q.push({ sec: 3, t: 'num', m: 2, q, a }));
+  else pick(B.es, X.es).forEach(([q, a]) => Q.push({ sec: 3, t: 'essay', m: 2, q, a, o: shuffle([a, ...pick(B.es.filter(x => x[1] !== a), 2).map(x => x[1])]) }));
   return Q;
 }
 function genExamStart(s, t) {
   const key = s.id + '-' + t, T = I18[s.lang], d = sub(key);
   mascot('welcome');
   view().innerHTML = `<div class="lhead" style="--uc:${s.c}"><a href="#sub-${key}" class="iconbtn" aria-label="${T.back}">${ICON.back}</a><div><small>${s.n} • ${t === 1 ? 'Term 1' : 'Term 2'}</small><h2>${T.exam}</h2></div>${avImg(s)}</div>
-  <div class="pagehead">${bubble(T.exIntro)}<div class="panel"><div class="bars">${[[T.exParts[0], 6], [T.exParts[1], 4], [T.exParts[2], 4], [T.exParts[3], 6]].map(([n, m]) => `<div class="bar"><span>${n}</span><div><i style="width:${m / 6 * 100}%"></i></div><b>${m}</b></div>`).join('')}</div>
-  <p class="muted">${T.best}: <b>${d.best}</b> / 20</p><button class="btn big" id="gStart">${T.exStart}</button></div></div>`;
+  <div class="pagehead">${bubble(T.exIntro)}<div class="panel"><div class="bars">${(X => [[T.exParts[0], X.mc], [T.exParts[1], X.tf], [T.exParts[2], X.fl], [T.exParts[3], X.es * 2]])(exMix(key)).map(([n, m]) => `<div class="bar"><span>${n}</span><div><i style="width:${m / 6 * 100}%"></i></div><b>${m}</b></div>`).join('')}</div>
+  <p class="muted">${T.best}: <b>${d.best}</b> / ${exTotal(key)}</p><button class="btn big" id="gStart">${T.exStart}</button></div></div>`;
   $('#gStart').onclick = () => runGenExam(s, t, makeGenExam(s, t));
 }
 function runGenExam(s, t, Q) {
-  const key = s.id + '-' + t, T = I18[s.lang]; let k = 0, score = 0; const log = [];
-  view().innerHTML = `<div class="exhead"><a href="#test-${key}" class="iconbtn" aria-label="${T.back}">${ICON.back}</a><div class="grow"><small id="exSec"></small><div class="progress small"><i id="exProg"></i></div></div><b class="pill" id="exScore">0 / 20</b></div>
+  const key = s.id + '-' + t, T = I18[s.lang], TOT = exTotal(key); let k = 0, score = 0; const log = [];
+  view().innerHTML = `<div class="exhead"><a href="#test-${key}" class="iconbtn" aria-label="${T.back}">${ICON.back}</a><div class="grow"><small id="exSec"></small><div class="progress small"><i id="exProg"></i></div></div><b class="pill" id="exScore">0 / ${TOT}</b></div>
   <div class="lbody"><aside class="side">${bubble('', 'thinking')}</aside><div class="stage" id="exStage"></div></div>
   <div class="lnav"><span></span><button class="btn" id="exNext" disabled>${T.next}</button></div>`;
   const stage = $('#exStage');
-  const done = (pts, it, note) => { score += pts; log.push({ q: it.q, pts, m: it.m, note }); $('#exScore').textContent = `${score} / 20`; $('#exNext').disabled = false; if (pts === it.m) celebrate(T.sayOK[k % 3]); else { mascot('welcome'); if (!pts) tone('bad'); } };
+  const done = (pts, it, note) => { score += pts; log.push({ q: it.q, pts, m: it.m, note }); $('#exScore').textContent = `${score} / ${TOT}`; $('#exNext').disabled = false; if (pts === it.m) celebrate(T.sayOK[k % 3]); else { mascot('welcome'); if (!pts) tone('bad'); } };
   const mcOpts = (it) => { $$('.opt', stage).forEach(b => b.onclick = () => { $$('.opt', stage).forEach(x => { x.disabled = true; if (x.textContent === it.a) x.classList.add('right'); }); if (b.textContent === it.a) done(1, it); else { b.classList.add('wrong'); done(0, it, T.ansIs + it.a); } }); };
   function show() {
     const it = Q[k]; $('#exNext').disabled = true; $('#exNext').textContent = k === Q.length - 1 ? T.result : T.next;
@@ -3449,13 +4433,13 @@ function runGenExam(s, t, Q) {
   show();
 }
 function genResult(s, t, score, log) {
-  const key = s.id + '-' + t, T = I18[s.lang], d = sub(key); d.best = Math.max(d.best, score); save(); addXP(score * 2); checkBadges();
-  const pct = score / 20, gi = pct >= .9 ? 0 : pct >= .8 ? 1 : pct >= .65 ? 2 : pct >= .5 ? 3 : 4, grade = I18.ar.grades[gi], st = pct >= .9 ? 3 : pct >= .7 ? 2 : pct >= .5 ? 1 : 0;
-  view().innerHTML = `<div class="result">${mascotImg('celebrate', 'heroimg')}<div><h2>${T.score}: ${score} / 20</h2><p class="lead">${T.grades[gi]}</p><div class="stars3">${[1, 2, 3].map(n => `<span class="${st >= n ? 'on' : ''}">${ICON.star}</span>`).join('')}</div></div></div>
+  const key = s.id + '-' + t, T = I18[s.lang], d = sub(key), TOT = exTotal(key); d.best = Math.max(d.best, score); save(); addXP(score * 2); checkBadges();
+  const pct = score / TOT, gi = pct >= .9 ? 0 : pct >= .8 ? 1 : pct >= .65 ? 2 : pct >= .5 ? 3 : 4, grade = I18.ar.grades[gi], st = pct >= .9 ? 3 : pct >= .7 ? 2 : pct >= .5 ? 1 : 0;
+  view().innerHTML = `<div class="result">${mascotImg('celebrate', 'heroimg')}<div><h2>${T.score}: ${score} / ${TOT}</h2><p class="lead">${T.grades[gi]}</p><div class="stars3">${[1, 2, 3].map(n => `<span class="${st >= n ? 'on' : ''}">${ICON.star}</span>`).join('')}</div></div></div>
   <div class="panel center"><h4>${T.cert}</h4><div id="certBox" class="cert"></div><div class="row"><button class="btn" id="certSave">${T.certSave}</button><button class="btn ghost" id="certPrint">${T.print}</button><button class="btn ghost" id="again">${T.again}</button></div><p class="muted">${T.longPress}</p></div>
   <div class="panel"><h4>${T.review}</h4><ol class="review">${log.map(l => `<li class="${l.pts === l.m ? 'ok' : 'no'}"><span>${esc(l.q)}</span><b>${l.pts}/${l.m}</b>${l.note && l.pts < l.m ? `<small>${esc(l.note)}</small>` : ''}</li>`).join('')}</ol></div>`;
-  celebrate(T.sayDone.split('!')[0] + '!');
-  drawCert(score, grade, 20, `${s.n} • ${t === 1 ? 'الترم الأول' : 'الترم الثاني'}`).then(url => { $('#certBox').innerHTML = `<img src="${url}" alt="${STUDENT}">`; $('#certSave').onclick = () => saveImage(url, 'certificate-rayan.png'); $('#certPrint').onclick = () => printImage(url); });
+  celebrate(DEMO ? T.sayOK[1] : T.sayDone.split('!')[0] + '!');
+  drawCert(score, grade, TOT, DEMO ? `${s.n} • ${CUR[key].L[0].t}` : `${s.n} • ${t === 1 ? 'الترم الأول' : 'الترم الثاني'}`).then(url => { $('#certBox').innerHTML = `<img src="${url}" alt="${esc(certName())}">`; $('#certSave').onclick = () => saveImage(url, `certificate-${DEMO ? 'math' : P().en.toLowerCase()}.png`); $('#certPrint').onclick = () => printImage(url); });
   $('#again').onclick = () => runGenExam(s, t, makeGenExam(s, t));
 }
 
@@ -3489,7 +4473,13 @@ function mergeState(a, b) {
   return Object.assign(m, keep);
 }
 function applyState(m) { for (const k of Object.keys(S)) delete S[k]; Object.assign(S, m); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } renderTop(); }
-const cloudJSON = () => { const c = { ...S }; delete c.mute; delete c.voice; return JSON.stringify(c); };
+/* كل طالب له حقل في نفس مستند الحساب: data لريان (كما كان)، و data_lily لليليان */
+const FIELD = { rio: 'data', lily: 'data_lily' };
+const stateOf = id => id === PID ? S : readState(id);
+function putState(id, m) { if (id === PID) applyState(m); else try { localStorage.setItem(PROFILES[id].key, JSON.stringify(m)); } catch (e) { } }
+const jsonOf = id => { const c = { ...stateOf(id) }; delete c.mute; delete c.voice; return JSON.stringify(c); };
+const cloudJSON = () => jsonOf('rio') + '|' + jsonOf('lily');
+function mergeCloud(d) { let changed = false; for (const id in FIELD) { const j = d[FIELD[id]]; if (!j) continue; const before = jsonOf(id); putState(id, mergeState(stateOf(id), JSON.parse(j))); if (jsonOf(id) !== before) changed = true; } return changed; }
 
 async function fbInit() {
   const cfg = window.FIREBASE_CONFIG;
@@ -3509,13 +4499,13 @@ async function startSync() {
   FB.ref = doc(FB.db, 'users', FB.user.uid);
   try {
     const snap = await getDoc(FB.ref);
-    if (snap.exists()) { applyState(mergeState(S, JSON.parse(snap.data().data || '{}'))); checkBadges(); refreshView(); }
+    if (snap.exists()) { mergeCloud(snap.data()); checkBadges(); refreshView(); }
     await push(true);
     if (FB.unsub) FB.unsub();
     FB.unsub = onSnapshot(FB.ref, s => {
       if (!s.exists() || s.metadata.hasPendingWrites) return;
-      const j = s.data().data; if (!j || j === FB.lastJSON) return;
-      applyState(mergeState(S, JSON.parse(j))); FB.lastJSON = cloudJSON(); FB.last = new Date(); accountUI(); refreshView();
+      const d = s.data(); if ((d.data || '') + '|' + (d.data_lily || '') === FB.lastJSON) return;
+      const ch = mergeCloud(d); FB.lastJSON = cloudJSON(); FB.last = new Date(); accountUI(); if (ch) refreshView();
     });
     FB.status = 'on'; FB.last = new Date();
   } catch (e) { FB.status = 'err'; }
@@ -3525,7 +4515,7 @@ async function push(now) {
   if (!FB.user || !FB.ref) return; clearTimeout(FB.timer);
   const go = async () => {
     const j = cloudJSON(); if (j === FB.lastJSON) return; FB.lastJSON = j;
-    try { await FB.mod.setDoc(FB.ref, { data: j, updatedAt: FB.mod.serverTimestamp(), name: FB.user.displayName || '' }); FB.status = 'on'; FB.last = new Date(); }
+    try { await FB.mod.setDoc(FB.ref, { data: jsonOf('rio'), data_lily: jsonOf('lily'), updatedAt: FB.mod.serverTimestamp(), name: FB.user.displayName || '' }); FB.status = 'on'; FB.last = new Date(); }
     catch (e) { FB.status = 'err'; FB.lastJSON = ''; }
     accountUI();
   };
@@ -3572,8 +4562,12 @@ window.addEventListener('hashchange', route);
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window._installEvt = e; const b = $('#installBtn'); if (b) { b.hidden = false; b.onclick = () => { e.prompt(); window._installEvt = null; b.hidden = true; }; } });
 $('#tMute').onclick = () => { S.mute = !S.mute; save(); };
 $('#tVoice').onclick = () => { S.voice = !S.voice; save(); if (!S.voice) stopSpeak(); toast(S.voice ? 'الشرح الصوتي يعمل: سيقرأ ريان الشرح بلغة المادة.' : 'تم إيقاف الشرح الصوتي التلقائي. يمكنك الضغط على «استمع» في أي وقت.'); };
-renderTop(); route(); fbInit();
-if (!NATIVE && 'serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('./sw.js').catch(() => { }); }
+applyTheme();
+const tp = $('#tProf'); if (tp) tp.onclick = () => go('profiles');
+/* عند فتح التطبيق تظهر شاشة اختيار البطل أولاً */
+if (!DEMO && (!location.hash || location.hash === '#home')) history.replaceState(null, '', '#profiles');
+renderTop(); route(); if (!DEMO) fbInit();
+if (!NATIVE && !DEMO && 'serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('./sw.js').catch(() => { }); }
 
 </script>
 </body>
