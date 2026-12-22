@@ -71,7 +71,7 @@ main{max-width:1100px;margin:0 auto;padding:14px 14px 30px}
 .hello{display:inline-block;background:#fff;color:var(--deep);border-radius:18px;padding:6px 12px;font-weight:700;margin:0 0 8px;position:relative}
 .lvl{margin:.2em 0;font-weight:600;opacity:.95}.hero .muted{color:#d6f5e8}
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.stats span,.stats a{display:inline-flex;align-items:center;gap:4px;background:#ffffff26;border-radius:99px;padding:4px 10px;text-decoration:none}.stats svg{width:18px;height:18px;color:var(--gold)}
-.progress{height:14px;border-radius:99px;background:light-dark(#e9e2d0,var(--soft));overflow:hidden}.hero .progress{background:#ffffff33}
+.progress:where(:not(.lcard,.state)){height:14px;border-radius:99px;background:light-dark(#e9e2d0,var(--soft));overflow:hidden}.hero .progress{background:#ffffff33}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,#f5b301,#ffd54f);border-radius:99px;transition:width .6s}
 .progress.small{height:9px}
 .muted{color:var(--mute);font-size:14px;margin:.3em 0}
@@ -93,6 +93,10 @@ main{max-width:1100px;margin:0 auto;padding:14px 14px 30px}
 .qk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:14px 6px;border-radius:20px;text-decoration:none;color:#fff;min-height:110px;justify-content:center}
 .qk svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2}.qk b{font-size:15px}.qk small{opacity:.9;font-size:12px}
 .q1{background:#2e8b57}.q2{background:#b7791f}.q3{background:#c2307a}
+.lhead+.progress+.quick,.progress+.quick{margin-top:14px}.qk b{overflow-wrap:anywhere;line-height:1.3}
+.tabs button{overflow-wrap:anywhere;color:var(--ink)}.tabs button:not(.on){border-color:color-mix(in srgb,var(--uc) 45%,var(--card));background:color-mix(in srgb,var(--uc) 9%,var(--card));box-shadow:inset 0 5px 0 var(--uc)}.tabs.nums{grid-template-columns:repeat(5,minmax(0,1fr))}.tabs.nums button{min-height:48px;font-size:17px;padding:4px}.uname{margin:4px 0 10px;padding-inline-start:12px;border-inline-start:6px solid var(--uc);line-height:1.35}.uname small{display:block;color:var(--mute);font-size:14px}
+.rev summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:44px}.rev summary::-webkit-details-marker{display:none}.rev summary b{flex:1;font-size:17px;line-height:1.35}.rev summary::after{content:"+";font-weight:800;font-size:22px;color:var(--mute)}.rev[open] summary::after{content:"−"}.rev .ln{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--uc);color:#fff;font-weight:800}.rev .facts{margin:12px 0}.rev .row{align-items:center}
+.acts>b{display:block;font-size:17px;margin-bottom:6px}.actrow{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;margin-top:8px;border:2px solid var(--line);border-radius:14px;text-decoration:none;color:inherit}.actrow em{flex:1;font-style:normal;line-height:1.35}.actrow svg{width:20px;height:20px;fill:var(--brand,#c2307a);display:block}.actrow.ok{border-color:#16a34a}.actrow small{color:#15803d;font-weight:800;white-space:nowrap}[dir=rtl] .actrow svg{transform:scaleX(-1)}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .tabs button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px;font-weight:800;cursor:pointer;min-height:64px}
 .tabs button small{display:block;font-weight:600;font-size:12px;color:var(--mute);line-height:1.3}
@@ -10805,8 +10809,8 @@ const arNum = n => String(n);
 
 /* ===== ملفّا Rio & Lily: لكل طالب تقدّم منفصل وثيم خاص ===== */
 const PROFILES = {
-  rio: { id: 'rio', nick: 'Rio', name: 'ريان وليد', short: 'ريان', en: 'Rayan', grade: 'الصف الخامس الابتدائي لغات', g: 'الصف الخامس الابتدائي', nsub: 9, img: 'rayan', key: 'rio_progress', old: 'rayan-ss5-term1-v1', theme: '#065f46', she: false },
-  lily: { id: 'lily', nick: 'Lily', name: 'ليليان وليد', short: 'ليليان', en: 'Lilian', grade: 'الصف الثاني الابتدائي لغات', g: 'الصف الثاني الابتدائي', nsub: 8, img: 'lilian', key: 'lily_progress', theme: '#7c3aed', she: true }
+  rio: { id: 'rio', nick: 'Rio', name: 'ريان وليد', short: 'ريان', en: 'Rayan', grade: 'الصف الخامس الابتدائي لغات', g: 'الصف الخامس الابتدائي', nsub: 10, img: 'rayan', key: 'rio_progress', old: 'rayan-ss5-term1-v1', theme: '#065f46', she: false },
+  lily: { id: 'lily', nick: 'Lily', name: 'ليليان وليد', short: 'ليليان', en: 'Lilian', grade: 'الصف الثاني الابتدائي لغات', g: 'الصف الثاني الابتدائي', nsub: 9, img: 'lilian', key: 'lily_progress', theme: '#7c3aed', she: true }
 };
 const DEMO = !!window.DEMO_MODE;
 let PID = DEMO ? 'rio' : (() => { try { return PROFILES[localStorage.getItem('rl_profile')] ? localStorage.getItem('rl_profile') : 'rio'; } catch (e) { return 'rio'; } })();
@@ -11007,6 +11011,8 @@ const ICON = {
   exam: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h4"/></svg>',
   task: '<svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg>',
   medal: '<svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M8 3l4 6 4-6M12 12l1 2h2l-1.5 1.5.5 2-2-1-2 1 .5-2L9 14h2z"/></svg>',
+  book: '<svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg>',
+  play2: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',
   back: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
   sound: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
   mute: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6"/></svg>',
@@ -11878,7 +11884,7 @@ factortree: {
     <h5>G.C.F. and L.C.M. with a Venn diagram</h5><div class="row"><select class="va">${[12, 18, 24, 30, 36].map(n => `<option>${n}</option>`).join('')}</select><span>and</span><select class="vb">${[18, 8, 20, 45, 16].map(n => `<option>${n}</option>`).join('')}</select></div><svg viewBox="0 0 320 160" class="venn"></svg><p class="lead vinfo"></p>`,
   init(r, w, c) {
     const pf = n => { const f = []; let d = 2; while (n > 1) { while (n % d === 0) { f.push(d); n /= d; } d++; } return f; };
-    const did = new Set();
+    const did = new Set(); let live = false;
     const tree = n => {
       let h = '', y = 22, x = 160, cur = n, lx = 60;
       h += `<circle cx="${x}" cy="${y}" r="17" class="ftc"/><text x="${x}" y="${y + 5}" class="ftt">${cur}</text>`;
@@ -11889,7 +11895,7 @@ factortree: {
         cur = rest; x += 40; y = ny; lx = x - 60;
       }
       $('.ftree', r).innerHTML = h; $('.ftinfo', r).textContent = `${n} = ${pf(n).join(' × ')} (prime factors are in green circles).`;
-      did.add('t'); if (did.size === 2) c.done();
+      if (live) { did.add('t'); if (did.size === 2) c.done(); }
     };
     const venn = () => {
       const a = +$('.va', r).value, b = +$('.vb', r).value, A = pf(a), B = pf(b), both = [], ra = [...A], rb = [...B];
@@ -11897,10 +11903,10 @@ factortree: {
       const g = both.reduce((p, q) => p * q, 1), l = [...ra, ...both, ...rb].reduce((p, q) => p * q, 1);
       $('.venn', r).innerHTML = `<circle cx="120" cy="80" r="70" class="vA"/><circle cx="200" cy="80" r="70" class="vB"/><text x="80" y="20" class="xt b">${a}</text><text x="230" y="20" class="xt b">${b}</text><text x="88" y="88" class="vt">${ra.join(' ') || '-'}</text><text x="160" y="88" class="vt" text-anchor="middle">${both.join(' ') || '1'}</text><text x="232" y="88" class="vt" text-anchor="middle">${rb.join(' ') || '-'}</text>`;
       $('.vinfo', r).textContent = `G.C.F. = ${both.join(' × ') || '1'} = ${g}.   L.C.M. = ${[...ra, ...both, ...rb].join(' × ')} = ${l}.`;
-      did.add('v'); if (did.size === 2) c.done();
+      if (live) { did.add('v'); if (did.size === 2) c.done(); }
     };
     $('.ftn', r).onclick = e => { const b = e.target.closest('button'); if (b) { $$('.ftn button', r).forEach(x => x.classList.toggle('on', x === b)); tree(+b.dataset.n); tone('tap'); } };
-    $('.va', r).onchange = venn; $('.vb', r).onchange = venn; venn(); tree(24); did.clear(); $$('.ftn button', r).forEach(x => x.classList.toggle('on', x.dataset.n === '24'));
+    $('.va', r).onchange = venn; $('.vb', r).onchange = venn; venn(); tree(24); did.clear(); $$('.ftn button', r).forEach(x => x.classList.toggle('on', x.dataset.n === '24')); live = true;
   }
 },
 areamodel: {
@@ -12464,7 +12470,7 @@ function route() {
   if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
   stopSpeak();
   const h = (location.hash || '#home').slice(1);
-  const m = h.match(/^lesson-(\d+)$/), g = h.match(/^(sub|les|test)-([a-z]+)-([12])(?:-(\d+))?$/);
+  const m = h.match(/^lesson-(\d+)$/), g = h.match(/^(sub|les|test|rev|act|play)-([a-z]+)-([12])(?:-(\d+))?$/);
   if (g && CUR[g[2] + '-' + g[3]]?.off) return go('home');
   const subj = g ? ALLSUB().find(s => s.id === g[2]) : null;
   if (subj && !DEMO) { const owner = SUBJECTS.includes(subj) ? 'rio' : 'lily'; if (owner !== PID) setProfile(owner); }
@@ -12475,7 +12481,7 @@ function route() {
   const navKey = h === 'map' || h === 'badges' || h === 'profiles' ? h : 'home';
   $$('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + navKey));
   if (m && LESSONS[m[1]]) lessonScreen(+m[1]);
-  else if (g && subj && CUR[g[2] + '-' + g[3]]) { const key = g[2] + '-' + g[3]; if (g[1] === 'sub') subjectScreen(subj, +g[3]); else if (g[1] === 'les') genLesson(subj, +g[3], +g[4] || 0); else genExamStart(subj, +g[3]); }
+  else if (g && subj && CUR[g[2] + '-' + g[3]]) { const key = g[2] + '-' + g[3]; if (g[1] === 'sub') subjectScreen(subj, +g[3]); else if (g[1] === 'les') genLesson(subj, +g[3], +g[4] || 0); else if (!DEMO && g[1] === 'rev') key === 'ss-1' ? go('ss1') : reviewScreen(subj, +g[3]); else if (!DEMO && g[1] === 'act') key === 'ss-1' ? go('ss1') : activitiesScreen(subj, +g[3]); else if (!DEMO && g[1] === 'play') key === 'ss-1' ? go('ss1') : playScreen(subj, +g[3], +g[4] || 0); else genExamStart(subj, +g[3]); }
   else if (h === 'ss1') ssHome();
   else if (h === 'map') mapScreen();
   else if (h === 'exam') genExamStart(SUBJECTS.find(x => x.id === 'ss'), 1);
@@ -12492,7 +12498,7 @@ const bubble = (txt, state = 'welcome') => `<div class="guide">${mascotImg(state
 function profilesScreen() {
   document.documentElement.dataset.p = 'both';
   const card = pr => { const st = readState(pr.id), n = Object.values(st.sub || {}).reduce((a, d) => a + Object.values(d.st || {}).filter(x => x === 'done').length, 0) + Object.values(st.lessons || {}).filter(l => l.status === 'done').length;
-    return `<button class="pcard ${pr.id}" data-pick="${pr.id}"><img src="assets/${pr.img}-welcome.png" alt=""><span class="pinfo"><b dir="ltr">${pr.nick}</b><strong>${pr.name}</strong><small>${pr.grade}</small><small>${pr.nsub} مواد • ترم أول وثانٍ</small><span class="pst">${ICON.bolt}${st.xp} نقطة • ${n} درس مكتمل</span></span><span class="go">ادخل</span></button>`; };
+    return `<button class="pcard ${pr.id}" data-pick="${pr.id}"><img src="assets/${pr.img}-welcome.png" alt=""><span class="pinfo"><b dir="ltr">${pr.nick}</b><strong>${pr.name}</strong><small>${pr.grade}</small><small>${pr.nsub} مواد • ${TERM2_OPEN ? 'ترم أول وثانٍ' : 'الترم الأول'}</small><span class="pst">${ICON.bolt}${st.xp} نقطة • ${n} درس مكتمل</span></span><span class="go">ادخل</span></button>`; };
   view().innerHTML = `<section class="picker"><img class="plogo" src="assets/logo.png" alt="Rio & Lily"><h1>أكاديمية <bdi>Rio &amp; Lily</bdi> التعليمية</h1><p class="muted">مين هيذاكر دلوقتي؟ اختر البطل.</p><div class="pcards">${card(PROFILES.rio)}${card(PROFILES.lily)}</div></section>`;
   $$('[data-pick]').forEach(b => b.onclick = () => { setProfile(b.dataset.pick); tone('ok'); go('home'); });
 }
@@ -12527,7 +12533,7 @@ function ssHome() {
       const L = LESSONS[id], s = st(id);
       return `<a class="lcard ${s}" href="#lesson-${id}" style="--uc:${UNITS[L.unit - 1].color}"><span class="ln">${id}</span><div><small>${L.n}</small><b>${L.title}</b></div><span class="state ${s}">${s === 'done' ? ICON.star : ''}${STL[s]}</span></a>`;
     }).join('')}</div>
-  </section>${unitsHTML(SUBJECTS.find(x => x.id === 'ss'), 1)}`;
+  </section>${unitsHTML(SUBJECTS.find(x => x.id === 'ss'), 1, homeUnit)}`;
   bindUnits(SUBJECTS.find(x => x.id === 'ss'), 1);
   $$('.tabs button').forEach(b => b.addEventListener('click', () => { homeUnit = +b.dataset.u; ssHome(); }));
   if (window._installEvt) { const b = $('#installBtn'); b.hidden = false; b.onclick = () => { window._installEvt.prompt(); window._installEvt = null; b.hidden = true; }; }
@@ -13021,9 +13027,9 @@ function subjectScreen(s, t) {
   view().innerHTML = `
   <div class="lhead" style="--uc:${s.c}"><a href="#home" class="iconbtn" aria-label="${T.back}">${ICON.back}</a><div><small>${DEMO ? 'Term 1' : t === 1 ? 'Term 1 • الترم الأول' : 'Term 2 • الترم الثاني'}</small><h2>${s.n}</h2></div>${avImg(s)}</div>
   <div class="progress"><i style="width:${subPct(s.id, t)}%"></i></div>
-  <div class="lessons">${C.L.map((L, k) => { const st = stOf(key, k); return `<a class="lcard ${st}" href="#les-${key}-${k}" style="--uc:${s.c}"><span class="ln">${k + 1}</span><div><b>${esc(L.t)}</b></div><span class="state ${st}">${st === 'done' ? ICON.star : ''}${T.status[st]}</span></a>`; }).join('')}</div>
-  <a class="btn big wide" href="#test-${key}">${ICON.exam} ${T.exam} • ${T.best}: ${d.best} / ${exTotal(key)}</a>${unitsHTML(s, t)}`;
-  bindUnits(s, t); window.scrollTo({ top: 0 });
+  ${DEMO ? `<div class="lessons">${C.L.map((L, k) => { const st = stOf(key, k); return `<a class="lcard ${st}" href="#les-${key}-${k}" style="--uc:${s.c}"><span class="ln">${k + 1}</span><div><b>${esc(L.t)}</b></div><span class="state ${st}">${st === 'done' ? ICON.star : ''}${T.status[st]}</span></a>`; }).join('')}</div>
+  <a class="btn big wide" href="#test-${key}">${ICON.exam} ${T.exam} • ${T.best}: ${d.best} / ${exTotal(key)}</a>${unitsHTML(s, t)}` : toolsHTML(s, t) + '<div id="uBody"></div>'}`;
+  if (DEMO) bindUnits(s, t); else subjectUnits(s, t); window.scrollTo({ top: 0 });
 }
 
 /* ---------- الدرس العام ---------- */
@@ -13045,6 +13051,7 @@ function genSteps(L) {
 function genLesson(s, t, k) {
   const key = s.id + '-' + t, C = CUR[key], L = C.L[k], T = I18[s.lang], d = sub(key);
   if (!L) return go('sub-' + key);
+  if (!DEMO && C.K) unitSel[key] = unitNo(key, L);
   const steps = genSteps(L);
   if (stOf(key, k) === 'new') { d.st[k] = 'progress'; save(); }
   let i = Math.min(d.step[k] || 0, steps.length - 1);
@@ -13078,7 +13085,7 @@ function genLesson(s, t, k) {
       $('#finish').onclick = () => {
         const first = stOf(key, k) !== 'done'; d.st[k] = 'done'; save(); if (first) addXP(30, $('#finish')); celebrate(T.sayDone); checkBadges();
         const nx = C.L.findIndex((_, j) => stOf(key, j) !== 'done');
-        const uOf = l => l ? l.u || +(l.t.match(/\d+/) || [0])[0] : 0, un = C.K && C.K.units.find(u => u.c === uOf(L)) && uOf(C.L[k + 1]) !== uOf(L) ? uOf(L) : '', X = MT[s.lang];
+        const uOf = l => !l ? 0 : C.K && !DEMO ? unitNo(key, l) : l.u || +(l.t.match(/\d+/) || [0])[0], un = C.K && C.K.units.find(u => u.c === uOf(L)) && uOf(C.L[k + 1]) !== uOf(L) ? uOf(L) : '', X = MT[s.lang];
         $('#fin').innerHTML = `<div class="fin-done"><div class="bigstar">${ICON.star}</div>${un ? `<div class="row"><button class="btn" data-mr="u${un}">${X.quiz}</button><button class="btn ghost" data-hw="${un}">${X.hw}</button></div>` : ''}${nx >= 0 ? `<a class="btn" href="#les-${key}-${nx}">${T.nextLesson}: ${esc(C.L[nx].t)}</a>` : `<a class="btn" href="#test-${key}">${T.allDone}</a>`}</div>`; if (un) bindUnits(s, t);
       };
     }
@@ -13329,11 +13336,11 @@ function summaryCard(stage, L, s) { const X = MT[s.lang]; mascot('celebrate'); s
 
 /* ---------- اختبارات الوحدات والواجبات ---------- */
 const hwStat = (d, id, n) => { const h = Object.values((d.hw || {})[id] || {}); return { done: h.length, rev: h.filter(x => x === 1).length, n }; };
-function unitsHTML(s, t) {
+function unitsHTML(s, t, only) {
   const key = s.id + '-' + t, K = CUR[key].K, X = MT[s.lang], d = sub(key); if (!K) return '';
   const hw = (id, a) => { const h = hwStat(d, id, a.length); return `<button class="btn ghost ${h.done === h.n ? 'full' : ''}" data-hw="${id}">${X.hw} <small>${h.done}/${h.n}</small></button>`; };
-  return `<h3>${X.unitW}</h3><div class="units">${K.units.map(u => { const z = d.qz && d.qz[u.c]; return `<div class="panel unit"><b>${esc(u.n)}</b><div class="row"><button class="btn" data-mr="u${u.c}">${X.quiz}${z != null ? ` <small>${z}%</small>` : ''}</button>${hw(u.c, u.a)}<button class="btn ghost" data-mt="u${u.c}">${X.prac}</button></div></div>`; }).join('')}
-  <div class="panel unit term"><b>${X.term}</b><div class="row"><a class="btn" href="#test-${key}">${X.termEx} <small>${CUR[key].M.length}</small></a>${hw('term', K.term)}</div></div></div>`;
+  return `<h3>${X.unitW}</h3><div class="units">${K.units.filter(u => !only || u.c === only).map(u => { const z = d.qz && d.qz[u.c]; return `<div class="panel unit"><b>${esc(u.n)}</b><div class="row"><button class="btn" data-mr="u${u.c}">${X.quiz}${z != null ? ` <small>${z}%</small>` : ''}</button>${hw(u.c, u.a)}<button class="btn ghost" data-mt="u${u.c}">${X.prac}</button></div></div>`; }).join('')}
+  <div class="panel unit term"><b>${X.term}</b><div class="row">${DEMO ? `<a class="btn" href="#test-${key}">${X.termEx} <small>${CUR[key].M.length}</small></a>` : ''}${hw('term', K.term)}</div></div></div>`;
 }
 function bindUnits(s, t) { bindModels(s, t); $$('[data-hw]').forEach(b => b.onclick = () => runHW(s, t, b.dataset.hw)); }
 const toSub = (s, t) => { const h = s.id === 'ss' && t === 1 ? '#ss1' : '#sub-' + s.id + '-' + t; if (h === '#ss1' && location.hash === h) ssHome(); else if (h !== '#ss1' && (location.hash === h || window.PREVIEW)) subjectScreen(s, t); else location.hash = h; };
@@ -13354,6 +13361,70 @@ function runHW(s, t, id) {
     }, cl = () => { c.classList.toggle('hdone', H[i] === 2); c.classList.toggle('hrev', H[i] === 1); };
     $('.hchk', c).onclick = go2; if (num) $('input', c).onkeydown = e => { if (e.key === 'Enter') go2(); }; });
   $('#hBack').onclick = $('#hEnd').onclick = () => toSub(s, t); window.scrollTo({ top: 0 });
+}
+
+</script>
+<script>
+/* ===== مربعات المادة: محاكي الامتحان، المراجعة السريعة، الأنشطة التفاعلية (من محتوى الدروس نفسه) ===== */
+const TL = {
+  ar: { rev: 'مراجعة سريعة', act: 'الأنشطة التفاعلية', models: n => `${n} نماذج`, best: 'أفضل درجة', revS: n => `ملخص ${n} ${n > 10 ? "درساً" : "دروس"}`, actS: (d, n) => `${d} من ${n}`, revSay: 'اضغط على أي درس لتراجع ملخصه.', actSay: 'اختر نشاطاً وابدأ اللعب!', open: 'افتح الدرس', done: 'تم', next: 'النشاط التالي', prev: 'السابق', all: 'كل الأنشطة', one: 'نشاط', prog: (d, n) => `أنجزت ${d} من ${n} نشاطاً.`,
+    ty: { match: 'توصيل', order: 'ترتيب', sort: 'تصنيف', gap: 'أكمل', irab: 'إعراب', build: 'كوّن' } },
+  en: { rev: 'Quick review', act: 'Activities', models: n => `${n} exams`, best: 'Best', revS: n => `${n} lesson summaries`, actS: (d, n) => `${d} of ${n}`, revSay: 'Tap a lesson to review its summary.', actSay: 'Choose an activity and play!', open: 'Open the lesson', done: 'Done', next: 'Next activity', prev: 'Back', all: 'All activities', one: 'Activity', prog: (d, n) => `You finished ${d} of ${n} activities.`,
+    ty: { match: 'Match', order: 'Put in order', sort: 'Sort', gap: 'Complete', build: 'Build', figq: 'Look and answer', vadd: 'Add', vcol: 'Add and subtract', placevalue: 'Place value', factortree: 'Factor tree', areamodel: 'Area model', longdiv: 'Long division', decshift: 'Move the digits', pemdas: 'Order of operations', pattern: 'Pattern', arm: 'Move the arm' } },
+  fr: { rev: 'Révision rapide', act: 'Activités', models: n => `${n} examens`, best: 'Meilleur', revS: n => `${n} résumés`, actS: (d, n) => `${d} sur ${n}`, revSay: 'Touche une leçon pour revoir le résumé.', actSay: 'Choisis une activité et joue !', open: 'Ouvrir la leçon', done: 'Fini', next: 'Activité suivante', prev: 'Retour', all: 'Toutes les activités', one: 'Activité', prog: (d, n) => `Tu as fini ${d} activités sur ${n}.`,
+    ty: { match: 'Relie', order: 'Mets en ordre', sort: 'Classe', gap: 'Complète', build: 'Construis', clockfr: 'L\'heure' } }
+};
+const actList = key => CUR[key].L.flatMap((L, k) => (L.w || []).map((w, j) => ({ w, k, id: k + '-' + j })));
+const actName = (w, X) => w.prompt || X.ty[w.type] || X.one;
+function toolsHTML(s, t) {
+  const key = s.id + '-' + t, C = CUR[key], X = TL[s.lang], d = sub(key), A = actList(key);
+  return `<section class="quick">
+    <a href="#rev-${key}" class="qk q1">${ICON.book}<b>${X.rev}</b><small>${X.revS(C.L.length)}</small></a>
+    <a href="#test-${key}" class="qk q2">${ICON.exam}<b>${I18[s.lang].exam}</b><small>${d.best ? `${X.best}: <bdi>${d.best} / ${exTotal(key)}</bdi>` : X.models(C.M.length)}</small></a>
+    <a href="#act-${key}" class="qk q3">${ICON.play2}<b>${X.act}</b><small>${X.actS(A.filter(a => d.wd[a.id]).length, A.length)}</small></a>
+  </section>`;
+}
+const toolHead = (s, href, small, h) => `<div class="lhead" style="--uc:${s.c}"><a href="${href}" class="iconbtn" aria-label="${I18[s.lang].back}">${ICON.back}</a><div><small>${small}</small><h2>${h}</h2></div>${avImg(s)}</div>`;
+function reviewScreen(s, t) {
+  const key = s.id + '-' + t, X = TL[s.lang];
+  view().innerHTML = `${toolHead(s, '#sub-' + key, s.n, X.rev)}<p class="lead">${X.revSay}</p>${CUR[key].L.map((L, k) => `<details class="panel rev"${k ? '' : ' open'}><summary><span class="ln" style="--uc:${s.c}">${k + 1}</span><b>${esc(L.t)}</b></summary><ul class="facts">${L.sum.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="row">${listenBtn(L.sum.join(' '), s.lang)}<a class="btn ghost" href="#les-${key}-${k}">${X.open}</a></div></details>`).join('')}`;
+}
+function activitiesScreen(s, t) {
+  const key = s.id + '-' + t, C = CUR[key], X = TL[s.lang], d = sub(key), A = actList(key), n = A.filter(a => d.wd[a.id]).length;
+  view().innerHTML = `${toolHead(s, '#sub-' + key, s.n, X.act)}<div class="progress"><i style="width:${n / A.length * 100}%"></i></div><p class="lead">${X.actSay} ${X.prog(n, A.length)}</p>${C.L.map((L, k) => { const R = A.map((a, i) => ({ ...a, i })).filter(a => a.k === k); return R.length ? `<div class="panel acts"><b>${esc(L.t)}</b>${R.map(a => `<a class="actrow ${d.wd[a.id] ? 'ok' : ''}" href="#play-${key}-${a.i}"><span>${ICON.play2}</span><em>${esc(actName(a.w, X))}</em>${d.wd[a.id] ? `<small>✓ ${X.done}</small>` : ''}</a>`).join('')}</div>` : ''; }).join('')}`;
+}
+function playScreen(s, t, i) {
+  const key = s.id + '-' + t, X = TL[s.lang], T = I18[s.lang], d = sub(key), A = actList(key), a = A[i]; if (!a) return go('act-' + key);
+  const E = W2[a.w.type];
+  view().innerHTML = `${toolHead(s, '#act-' + key, `${X.act} • <bdi>${i + 1} / ${A.length}</bdi>`, esc(CUR[key].L[a.k].t))}
+  <div class="lbody"><aside class="side">${bubble(T.sayW)}</aside><div class="stage"><div class="card widget"><span class="tag">${X.ty[a.w.type] || X.one}</span><div class="wroot" id="wroot">${E.html(a.w, TX[s.lang])}</div></div></div></div>
+  <div class="lnav"><a class="btn ghost" id="pPrev" href="#${i ? `play-${key}-${i - 1}` : 'act-' + key}">${i ? X.prev : X.all}</a><a class="btn" id="pNext" href="#${i < A.length - 1 ? `play-${key}-${i + 1}` : 'act-' + key}">${i < A.length - 1 ? X.next : X.all}</a></div>`;
+  const r = $('#wroot');
+  E.init(r, a.w, { t: TX[s.lang], done: () => { $('#pNext').classList.add('pulse'); if (d.wd[a.id]) { mascot('celebrate'); return; } d.wd[a.id] = 1; save(); addXP(10, r); celebrate(T.wDone); } });
+  cleanup = () => { if (r._cleanup) r._cleanup(); };
+  narrate(T.sayW + ' ' + (a.w.prompt || ''), s.lang);
+}
+/* ---------- وحدات ملونة لكل مادة، مثل الدراسات ---------- */
+const UCOL = ['#c2410c', '#a16207', '#2e8b57', '#be185d', '#7e22ce', '#0f766e', '#b91c1c'];
+const unitSel = {};
+const cut = n => { const i = n.indexOf(':'); return i < 0 ? [n, ''] : [n.slice(0, i), n.slice(i + 1).trim()]; };
+function unitNo(key, L) { /* رقم وحدة الدرس، وإن لم يوجد رقم نطابق الاسم (مثل Révision) */
+  const U = CUR[key].K.units, n = L.u || +(L.t.match(/\d+/) || [0])[0];
+  return (U.find(u => u.c === n) || U.find(u => cut(u.n)[0] === cut(L.t)[0]) || U[0]).c;
+}
+function subjectUnits(s, t) {
+  const key = s.id + '-' + t, C = CUR[key], T = I18[s.lang], U = C.K.units, small = U.length > 7, no = C.L.map(L => unitNo(key, L));
+  const left = c => C.L.some((_, k) => no[k] === c && stOf(key, k) !== 'done');
+  if (!U.some(u => u.c === unitSel[key])) unitSel[key] = (U.find(u => left(u.c)) || U[0]).c;
+  const draw = () => {
+    const cur = unitSel[key], ui = U.findIndex(u => u.c === cur), col = UCOL[ui % UCOL.length], [sh, ti] = cut(U[ui].n), mine = C.L.map((L, k) => ({ L, k })).filter(x => no[x.k] === cur), word = U.some(u => u.n.startsWith(T.unit)) ? T.part : T.unit;
+    $('#uBody').innerHTML = `<div class="tabs ${small ? 'nums' : ''}" role="tablist">${U.map((u, i) => { const [a, b] = cut(u.n), dn = !left(u.c); return `<button role="tab" aria-selected="${i === ui}" aria-label="${esc(u.n)}" data-u="${u.c}" class="${i === ui ? 'on' : ''}" style="--uc:${UCOL[i % UCOL.length]}">${small ? i + 1 : esc(a)}${dn ? ' ✓' : ''}${small || !b ? '' : `<small>${esc(b)}</small>`}</button>`; }).join('')}</div>
+    ${small ? `<h3 class="uname" style="--uc:${col}"><small>${esc(sh)}</small>${esc(ti)}</h3>` : ''}
+    <div class="lessons">${mine.map(({ L, k }, i) => { const st = stOf(key, k), tt = cut(L.t); return `<a class="lcard ${st}" href="#les-${key}-${k}" style="--uc:${col}"><span class="ln">${i + 1}</span><div>${mine.length > 1 ? `<small>${word} ${i + 1}</small>` : ''}<b>${esc(tt[1] || tt[0])}</b></div><span class="state ${st}">${st === 'done' ? ICON.star : ''}${T.status[st]}</span></a>`; }).join('')}</div>${unitsHTML(s, t, cur)}`;
+    $$('#uBody .tabs button').forEach(b => b.onclick = () => { unitSel[key] = +b.dataset.u; tone('tap'); draw(); });
+    bindUnits(s, t);
+  };
+  draw();
 }
 
 </script>
