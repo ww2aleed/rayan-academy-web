@@ -13501,7 +13501,7 @@ async function push(now) {
   if (!FB.user || !FB.ref) return; clearTimeout(FB.timer);
   const go = async () => {
     const j = cloudJSON(); if (j === FB.lastJSON) return; FB.lastJSON = j;
-    try { await FB.mod.setDoc(FB.ref, { data: jsonOf('rio'), data_lily: jsonOf('lily'), updatedAt: FB.mod.serverTimestamp(), name: FB.user.displayName || '' }); FB.status = 'on'; FB.last = new Date(); }
+    try { await FB.mod.setDoc(FB.ref, { data: jsonOf('rio'), data_lily: jsonOf('lily'), updatedAt: FB.mod.serverTimestamp(), name: FB.user.displayName || '' }, { merge: true }); FB.status = 'on'; FB.last = new Date(); }
     catch (e) { FB.status = 'err'; FB.lastJSON = ''; }
     accountUI();
   };
