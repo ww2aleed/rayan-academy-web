@@ -11,7 +11,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.pathname.startsWith('/__/')) return;
+  if (url.pathname.startsWith('/__/') || url.pathname.includes('/app/')) return;
   if (url.origin !== location.origin && !url.hostname.includes('fonts.g')) return;
   const same = url.origin === location.origin;
   const put = res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(req.mode === 'navigate' ? './index.html' : req, cp)); } return res; };
